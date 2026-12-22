@@ -26,6 +26,7 @@ public class VPULootTableProvider extends FabricBlockLootTableProvider {
     public void generate() {
         dropSelf(VPUBlocks.CHARCOAL_BLOCK.asBlock());
         dropSelf(VPUBlocks.SCONCE.asBlock());
+        dropSelf(VPUBlocks.KILN.asBlock());
         VPUBlocks.WOOD_VERTICAL_SLABS.keySet().forEach(slab -> add(slab.asBlock(), createVerticalSlabItemTable(slab.asBlock())));
         VPUBlocks.STONE_VERTICAL_SLABS.keySet().forEach(slab -> add(slab.asBlock(), createVerticalSlabItemTable(slab.asBlock())));
         VPUBlocks.WOOD_WALLS.keySet().forEach(wall -> dropSelf(wall.asBlock()));

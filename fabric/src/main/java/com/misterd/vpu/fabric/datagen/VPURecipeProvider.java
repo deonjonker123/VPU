@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 
@@ -30,6 +31,13 @@ public class VPURecipeProvider extends FabricRecipeProvider {
         shapeless(RecipeCategory.MISC, Items.CHARCOAL, 9)
                 .requires(VPUBlocks.CHARCOAL_BLOCK)
                 .unlockedBy("has_charcoal_block", has(VPUBlocks.CHARCOAL_BLOCK)).save(output, Vanillaplusutils.id("charcoal_from_charcoal_block"));
+
+        shaped(RecipeCategory.MISC, VPUBlocks.KILN)
+                .pattern("BBB").pattern("BFB").pattern("SSS")
+                .define('B', Items.IRON_INGOT)
+                .define('F', Items.FURNACE)
+                .define('S', ItemTags.TERRACOTTA)
+                .unlockedBy("has_furnace", has(Items.FURNACE)).save(output);
 
         shaped(RecipeCategory.DECORATIONS, VPUBlocks.SCONCE, 4)
                 .pattern("NIN").pattern(" I ")

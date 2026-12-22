@@ -26,6 +26,7 @@ public class VPUBlockTagsProvider extends FabricTagProvider.BlockTagProvider {
         var pickaxe = getOrCreateTagBuilder(BlockTags.MINEABLE_WITH_PICKAXE);
         pickaxe.add(VPUBlocks.CHARCOAL_BLOCK.asBlock());
         pickaxe.add(VPUBlocks.SCONCE.asBlock());
+        pickaxe.add(VPUBlocks.KILN.asBlock());
         VPUBlocks.STONE_VERTICAL_SLABS.keySet().forEach(slab -> pickaxe.add(slab.asBlock()));
         VPUCobblemonBlocks.STONE_VERTICAL_SLABS.keySet().forEach(slab -> pickaxe.addOptional(Vanillaplusutils.id(slab)));
 

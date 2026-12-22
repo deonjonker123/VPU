@@ -3,10 +3,12 @@ package com.misterd.vpu.fabric.datagen;
 import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.block.VPUBlocks;
 import com.misterd.vpu.block.VPUCobblemonBlocks;
+import com.misterd.vpu.tag.VPUItemTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.Items;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -30,5 +32,39 @@ public class VPUItemTagsProvider extends FabricTagProvider.ItemTagProvider {
                 .add(VPUBlocks.WARPED_VERTICAL_SLAB.asItem())
                 .add(VPUBlocks.CRIMSON_WALL.asItem())
                 .add(VPUBlocks.WARPED_WALL.asItem());
+
+        getOrCreateTagBuilder(VPUItemTags.KILN_SMELTABLES)
+                .addOptionalTag(ItemTags.SMELTS_TO_GLASS)
+                .add(Items.COBBLESTONE)
+                .add(Items.STONE)
+                .add(Items.STONE_BRICKS)
+                .add(Items.COBBLED_DEEPSLATE)
+                .add(Items.DEEPSLATE_BRICKS)
+                .add(Items.DEEPSLATE_TILES)
+                .add(Items.POLISHED_BLACKSTONE_BRICKS)
+                .add(Items.NETHERRACK)
+                .add(Items.NETHER_BRICKS)
+                .add(Items.BASALT)
+                .add(Items.SANDSTONE)
+                .add(Items.RED_SANDSTONE)
+                .add(Items.QUARTZ_BLOCK)
+                .add(Items.CLAY)
+                .add(Items.CLAY_BALL)
+                .add(Items.WHITE_TERRACOTTA)
+                .add(Items.ORANGE_TERRACOTTA)
+                .add(Items.MAGENTA_TERRACOTTA)
+                .add(Items.LIGHT_BLUE_TERRACOTTA)
+                .add(Items.YELLOW_TERRACOTTA)
+                .add(Items.LIME_TERRACOTTA)
+                .add(Items.PINK_TERRACOTTA)
+                .add(Items.GRAY_TERRACOTTA)
+                .add(Items.LIGHT_GRAY_TERRACOTTA)
+                .add(Items.CYAN_TERRACOTTA)
+                .add(Items.PURPLE_TERRACOTTA)
+                .add(Items.BLUE_TERRACOTTA)
+                .add(Items.BROWN_TERRACOTTA)
+                .add(Items.GREEN_TERRACOTTA)
+                .add(Items.RED_TERRACOTTA)
+                .add(Items.BLACK_TERRACOTTA);
     }
 }

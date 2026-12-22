@@ -1,6 +1,7 @@
 package com.misterd.vpu;
 
 import com.misterd.vpu.block.VPUBlocks;
+import com.misterd.vpu.blockentity.VPUBlockEntities;
 import com.misterd.vpu.item.VPUCreativeTabs;
 import com.misterd.vpu.item.VPUItems;
 import net.blay09.mods.balm.api.Balm;
@@ -8,6 +9,7 @@ import net.blay09.mods.balm.core.BalmRegistrars;
 import net.blay09.mods.balm.world.item.BalmCreativeModeTabRegistrar;
 import net.blay09.mods.balm.world.item.BalmItemRegistrar;
 import net.blay09.mods.balm.world.level.block.BalmBlockRegistrar;
+import net.blay09.mods.balm.world.level.block.entity.BalmBlockEntityTypeRegistrar;
 import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -17,6 +19,7 @@ public class Vanillaplusutils {
     public static final Logger logger = LoggerFactory.getLogger(MOD_ID);
 
     public static BalmBlockRegistrar blocks;
+    public static BalmBlockEntityTypeRegistrar blockEntityTypes;
     public static BalmItemRegistrar items;
     public static BalmCreativeModeTabRegistrar creativeTabs;
 
@@ -34,6 +37,10 @@ public class Vanillaplusutils {
         registrars.blocks(registrar -> {
             blocks = registrar;
             VPUBlocks.register();
+        });
+        registrars.blockEntityTypes(registrar -> {
+            blockEntityTypes = registrar;
+            VPUBlockEntities.register();
         });
         registrars.items(registrar -> {
             items = registrar;

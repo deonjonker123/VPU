@@ -13,6 +13,7 @@ public class VPUCreativeTabs {
             builder -> builder.icon(() -> new ItemStack(VPUBlocks.CHARCOAL_BLOCK))
                     .title(Component.translatable("creativetab.vpu"))
                     .displayItems((parameters, output) -> {
+                        output.accept(VPUBlocks.KILN);
                         output.accept(VPUBlocks.CHARCOAL_BLOCK);
                         output.accept(VPUBlocks.SCONCE);
                     })).asHolder();
