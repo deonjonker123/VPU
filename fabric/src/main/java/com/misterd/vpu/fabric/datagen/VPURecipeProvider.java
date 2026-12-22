@@ -31,6 +31,12 @@ public class VPURecipeProvider extends FabricRecipeProvider {
                 .requires(VPUBlocks.CHARCOAL_BLOCK)
                 .unlockedBy("has_charcoal_block", has(VPUBlocks.CHARCOAL_BLOCK)).save(output, Vanillaplusutils.id("charcoal_from_charcoal_block"));
 
+        shaped(RecipeCategory.DECORATIONS, VPUBlocks.SCONCE, 4)
+                .pattern("NIN").pattern(" I ")
+                .define('N', Items.IRON_NUGGET)
+                .define('I', Items.IRON_INGOT)
+                .unlockedBy("has_iron_ingot", has(Items.IRON_INGOT)).save(output);
+
         VPUBlocks.WOOD_VERTICAL_SLABS.forEach((slab, fullBlock) -> verticalSlab(slab, fullBlock, output));
         VPUBlocks.STONE_VERTICAL_SLABS.forEach((slab, fullBlock) -> {
             verticalSlab(slab, fullBlock, output);

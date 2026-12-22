@@ -1,6 +1,7 @@
 package com.misterd.vpu.block;
 
 import com.misterd.vpu.Vanillaplusutils;
+import com.misterd.vpu.block.custom.SconceBlock;
 import com.misterd.vpu.block.custom.VerticalSlabBlock;
 import net.blay09.mods.balm.world.level.block.DeferredBlock;
 import net.minecraft.world.level.block.Block;
@@ -8,6 +9,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.PushReaction;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -20,6 +22,9 @@ public class VPUBlocks {
 
     public static final DeferredBlock CHARCOAL_BLOCK = registerBlock("charcoal_block",
             p -> new Block(p.strength(3F, 6F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock SCONCE = registerBlock("sconce",
+            p -> new SconceBlock(p.strength(2F, 6F).sound(SoundType.METAL).noOcclusion().pushReaction(PushReaction.DESTROY)));
 
     public static final DeferredBlock ACACIA_VERTICAL_SLAB = registerVerticalSlab("acacia_vertical_slab", Blocks.ACACIA_PLANKS, WOOD_VERTICAL_SLABS);
     public static final DeferredBlock BAMBOO_VERTICAL_SLAB = registerVerticalSlab("bamboo_vertical_slab", Blocks.BAMBOO_PLANKS, WOOD_VERTICAL_SLABS);

@@ -14,6 +14,7 @@ public class VPUCreativeTabs {
                     .title(Component.translatable("creativetab.vpu"))
                     .displayItems((parameters, output) -> {
                         output.accept(VPUBlocks.CHARCOAL_BLOCK);
+                        output.accept(VPUBlocks.SCONCE);
                     })).asHolder();
 
     public static final Holder<CreativeModeTab> VPU_BUILDING = Vanillaplusutils.creativeTabs.register("vpu_building_creativetab",
