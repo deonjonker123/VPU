@@ -7,8 +7,6 @@ import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.world.item.Items;
 import com.misterd.vpu.Vanillaplusutils;
-import com.misterd.vpu.block.ModBlocks;
-import com.misterd.vpu.item.ModItems;
 
 import java.util.concurrent.CompletableFuture;
 

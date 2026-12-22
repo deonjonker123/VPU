@@ -1,18 +1,24 @@
 package com.misterd.vpu;
 
+import com.misterd.vpu.block.VPUBlocks;
+import com.misterd.vpu.item.VPUCreativeTabs;
+import com.misterd.vpu.item.VPUItems;
 import net.blay09.mods.balm.api.Balm;
-import net.minecraft.resources.ResourceLocation;
 import net.blay09.mods.balm.core.BalmRegistrars;
+import net.blay09.mods.balm.world.item.BalmCreativeModeTabRegistrar;
+import net.blay09.mods.balm.world.item.BalmItemRegistrar;
+import net.blay09.mods.balm.world.level.block.BalmBlockRegistrar;
+import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import com.misterd.vpu.block.ModBlocks;
-import com.misterd.vpu.item.ModItems;
 
 public class Vanillaplusutils {
-
-    public static final Logger logger = LoggerFactory.getLogger(Vanillaplusutils.class);
-
     public static final String MOD_ID = "vpu";
+    public static final Logger logger = LoggerFactory.getLogger(MOD_ID);
+
+    public static BalmBlockRegistrar blocks;
+    public static BalmItemRegistrar items;
+    public static BalmCreativeModeTabRegistrar creativeTabs;
 
     public static ResourceLocation id(String path) {
         return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
@@ -25,9 +31,17 @@ public class Vanillaplusutils {
     public static void initialize(BalmRegistrars registrars) {
         Balm.getConfig().registerConfig(VanillaplusutilsConfig.class);
 
-        registrars.blocks(ModBlocks::initialize);
-        registrars.items(ModItems::initialize);
-        registrars.creativeModeTabs(ModItems::initialize);
+        registrars.blocks(registrar -> {
+            blocks = registrar;
+            VPUBlocks.register();
+        });
+        registrars.items(registrar -> {
+            items = registrar;
+            VPUItems.register();
+        });
+        registrars.creativeModeTabs(registrar -> {
+            creativeTabs = registrar;
+            VPUCreativeTabs.register();
+        });
     }
-
 }

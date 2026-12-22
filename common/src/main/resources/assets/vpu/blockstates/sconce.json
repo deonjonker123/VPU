@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=north,mount=block": {
+      "model": "vpu:block/sconce"
+    },
+    "facing=east,mount=block": {
+      "model": "vpu:block/sconce",
+      "y": 90
+    },
+    "facing=south,mount=block": {
+      "model": "vpu:block/sconce",
+      "y": 180
+    },
+    "facing=west,mount=block": {
+      "model": "vpu:block/sconce",
+      "y": 270
+    },
+    "facing=north,mount=wall": {
+      "model": "vpu:block/sconce_wall"
+    },
+    "facing=east,mount=wall": {
+      "model": "vpu:block/sconce_wall",
+      "y": 90
+    },
+    "facing=south,mount=wall": {
+      "model": "vpu:block/sconce_wall",
+      "y": 180
+    },
+    "facing=west,mount=wall": {
+      "model": "vpu:block/sconce_wall",
+      "y": 270
+    },
+    "facing=north,mount=fence": {
+      "model": "vpu:block/sconce_fence"
+    },
+    "facing=east,mount=fence": {
+      "model": "vpu:block/sconce_fence",
+      "y": 90
+    },
+    "facing=south,mount=fence": {
+      "model": "vpu:block/sconce_fence",
+      "y": 180
+    },
+    "facing=west,mount=fence": {
+      "model": "vpu:block/sconce_fence",
+      "y": 270
+    }
+  }
+}

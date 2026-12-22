@@ -3,7 +3,6 @@ package com.misterd.vpu.fabric.datagen;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootTableProvider;
 import net.minecraft.core.HolderLookup;
-import com.misterd.vpu.block.ModBlocks;
 
 import java.util.concurrent.CompletableFuture;
 
