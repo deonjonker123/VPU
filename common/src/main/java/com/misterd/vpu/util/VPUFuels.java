@@ -1,10 +1,16 @@
 package com.misterd.vpu.util;
 
 import com.misterd.vpu.block.VPUBlocks;
+import com.misterd.vpu.block.VPUCobblemonBlocks;
 import net.blay09.mods.balm.api.Balm;
 
 public class VPUFuels {
     public static void register() {
         Balm.getHooks().setBurnTime(VPUBlocks.CHARCOAL_BLOCK.asItem(), 16000);
+
+        VPUBlocks.WOOD_WALLS.keySet().stream()
+                .filter(wall -> wall != VPUBlocks.CRIMSON_WALL && wall != VPUBlocks.WARPED_WALL)
+                .forEach(wall -> Balm.getHooks().setBurnTime(wall.asItem(), 300));
+        VPUCobblemonBlocks.WALLS.forEach(wall -> Balm.getHooks().setBurnTime(wall.asItem(), 300));
     }
 }

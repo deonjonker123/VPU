@@ -1,0 +1,23 @@
+{
+  "values": [
+    "vpu:acacia_wall",
+    "vpu:bamboo_wall",
+    "vpu:birch_wall",
+    "vpu:cherry_wall",
+    "vpu:crimson_wall",
+    "vpu:dark_oak_wall",
+    "vpu:jungle_wall",
+    "vpu:mangrove_wall",
+    "vpu:oak_wall",
+    "vpu:spruce_wall",
+    "vpu:warped_wall",
+    {
+      "id": "vpu:apricorn_wall",
+      "required": false
+    },
+    {
+      "id": "vpu:saccharine_wall",
+      "required": false
+    }
+  ]
+}

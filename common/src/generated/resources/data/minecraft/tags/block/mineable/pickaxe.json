@@ -1,0 +1,68 @@
+{
+  "values": [
+    "vpu:charcoal_block",
+    "vpu:stone_vertical_slab",
+    "vpu:smooth_stone_vertical_slab",
+    "vpu:cobblestone_vertical_slab",
+    "vpu:mossy_cobblestone_vertical_slab",
+    "vpu:stone_brick_vertical_slab",
+    "vpu:mossy_stone_brick_vertical_slab",
+    "vpu:granite_vertical_slab",
+    "vpu:polished_granite_vertical_slab",
+    "vpu:diorite_vertical_slab",
+    "vpu:polished_diorite_vertical_slab",
+    "vpu:andesite_vertical_slab",
+    "vpu:polished_andesite_vertical_slab",
+    "vpu:cobbled_deepslate_vertical_slab",
+    "vpu:polished_deepslate_vertical_slab",
+    "vpu:deepslate_brick_vertical_slab",
+    "vpu:deepslate_tile_vertical_slab",
+    "vpu:tuff_vertical_slab",
+    "vpu:polished_tuff_vertical_slab",
+    "vpu:tuff_brick_vertical_slab",
+    "vpu:brick_vertical_slab",
+    "vpu:mud_brick_vertical_slab",
+    "vpu:sandstone_vertical_slab",
+    "vpu:cut_sandstone_vertical_slab",
+    "vpu:smooth_sandstone_vertical_slab",
+    "vpu:red_sandstone_vertical_slab",
+    "vpu:cut_red_sandstone_vertical_slab",
+    "vpu:smooth_red_sandstone_vertical_slab",
+    "vpu:prismarine_vertical_slab",
+    "vpu:prismarine_brick_vertical_slab",
+    "vpu:dark_prismarine_vertical_slab",
+    "vpu:nether_brick_vertical_slab",
+    "vpu:red_nether_brick_vertical_slab",
+    "vpu:blackstone_vertical_slab",
+    "vpu:polished_blackstone_vertical_slab",
+    "vpu:polished_blackstone_brick_vertical_slab",
+    "vpu:end_stone_brick_vertical_slab",
+    "vpu:purpur_vertical_slab",
+    "vpu:quartz_vertical_slab",
+    "vpu:smooth_quartz_vertical_slab",
+    {
+      "id": "vpu:polished_tumblestone_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "vpu:tumblestone_brick_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "vpu:polished_black_tumblestone_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "vpu:black_tumblestone_brick_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "vpu:polished_sky_tumblestone_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "vpu:sky_tumblestone_brick_vertical_slab",
+      "required": false
+    }
+  ]
+}

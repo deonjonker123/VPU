@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "type=double": {
+      "model": "minecraft:block/smooth_sandstone"
+    },
+    "type=east": {
+      "model": "vpu:block/smooth_sandstone_vertical_slab",
+      "y": 90
+    },
+    "type=north": {
+      "model": "vpu:block/smooth_sandstone_vertical_slab"
+    },
+    "type=south": {
+      "model": "vpu:block/smooth_sandstone_vertical_slab",
+      "y": 180
+    },
+    "type=west": {
+      "model": "vpu:block/smooth_sandstone_vertical_slab",
+      "y": 270
+    }
+  }
+}

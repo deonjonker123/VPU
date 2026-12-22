@@ -1,19 +1,92 @@
 package com.misterd.vpu.fabric.datagen;
 
+import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.block.VPUBlocks;
+import com.misterd.vpu.util.VPUBlockStateProperties;
+import com.misterd.vpu.util.VerticalSlabType;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
 import net.minecraft.data.models.BlockModelGenerators;
 import net.minecraft.data.models.ItemModelGenerators;
+import net.minecraft.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.data.models.blockstates.PropertyDispatch;
+import net.minecraft.data.models.blockstates.Variant;
+import net.minecraft.data.models.blockstates.VariantProperties;
+import net.minecraft.data.models.model.ModelLocationUtils;
+import net.minecraft.data.models.model.ModelTemplate;
+import net.minecraft.data.models.model.ModelTemplates;
+import net.minecraft.data.models.model.TextureMapping;
+import net.minecraft.data.models.model.TextureSlot;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+
+import java.util.Map;
+import java.util.Optional;
 
 public class VPUModelProvider extends FabricModelProvider {
+    private static final ModelTemplate VERTICAL_SLAB_TEMPLATE = new ModelTemplate(
+            Optional.of(Vanillaplusutils.id("block/vertical_slab")),
+            Optional.empty(),
+            TextureSlot.BOTTOM, TextureSlot.TOP, TextureSlot.SIDE
+    );
+
+    private static final Map<Block, TextureMapping> VERTICAL_SLAB_TEXTURES = Map.of(
+            Blocks.SANDSTONE, textures("sandstone", "sandstone_top", "sandstone_bottom"),
+            Blocks.RED_SANDSTONE, textures("red_sandstone", "red_sandstone_top", "red_sandstone_bottom"),
+            Blocks.CUT_SANDSTONE, textures("cut_sandstone", "sandstone_top", "sandstone_top"),
+            Blocks.CUT_RED_SANDSTONE, textures("cut_red_sandstone", "red_sandstone_top", "red_sandstone_top"),
+            Blocks.SMOOTH_SANDSTONE, textures("sandstone_top", "sandstone_top", "sandstone_top"),
+            Blocks.SMOOTH_RED_SANDSTONE, textures("red_sandstone_top", "red_sandstone_top", "red_sandstone_top"),
+            Blocks.QUARTZ_BLOCK, textures("quartz_block_side", "quartz_block_top", "quartz_block_top"),
+            Blocks.SMOOTH_QUARTZ, textures("quartz_block_bottom", "quartz_block_bottom", "quartz_block_bottom"),
+            Blocks.BLACKSTONE, textures("blackstone", "blackstone_top", "blackstone_top")
+    );
+
     public VPUModelProvider(FabricDataOutput output) {
         super(output);
+    }
+
+    private static TextureMapping textures(String side, String top, String bottom) {
+        return new TextureMapping()
+                .put(TextureSlot.SIDE, ResourceLocation.withDefaultNamespace("block/" + side))
+                .put(TextureSlot.TOP, ResourceLocation.withDefaultNamespace("block/" + top))
+                .put(TextureSlot.BOTTOM, ResourceLocation.withDefaultNamespace("block/" + bottom));
+    }
+
+    private static Variant variant(ResourceLocation model, VariantProperties.Rotation rotation) {
+        return Variant.variant().with(VariantProperties.MODEL, model).with(VariantProperties.Y_ROT, rotation);
+    }
+
+    private void createVerticalSlab(BlockModelGenerators gen, Block slabBlock, Block fullBlock) {
+        TextureMapping mapping = VERTICAL_SLAB_TEXTURES.getOrDefault(fullBlock, TextureMapping.cube(fullBlock));
+        ResourceLocation modelId = VERTICAL_SLAB_TEMPLATE.create(slabBlock, mapping, gen.modelOutput);
+        gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(slabBlock)
+                .with(PropertyDispatch.property(VPUBlockStateProperties.VERTICAL_SLAB_TYPE)
+                        .select(VerticalSlabType.NORTH, Variant.variant().with(VariantProperties.MODEL, modelId))
+                        .select(VerticalSlabType.SOUTH, variant(modelId, VariantProperties.Rotation.R180))
+                        .select(VerticalSlabType.EAST, variant(modelId, VariantProperties.Rotation.R90))
+                        .select(VerticalSlabType.WEST, variant(modelId, VariantProperties.Rotation.R270))
+                        .select(VerticalSlabType.DOUBLE, Variant.variant().with(VariantProperties.MODEL, ModelLocationUtils.getModelLocation(fullBlock)))));
+        gen.delegateItemModel(slabBlock, modelId);
+    }
+
+    private void createWoodWall(BlockModelGenerators gen, Block wall, Block planks) {
+        TextureMapping mapping = new TextureMapping().put(TextureSlot.WALL, TextureMapping.getBlockTexture(planks));
+        ResourceLocation post = ModelTemplates.WALL_POST.create(wall, mapping, gen.modelOutput);
+        ResourceLocation lowSide = ModelTemplates.WALL_LOW_SIDE.create(wall, mapping, gen.modelOutput);
+        ResourceLocation tallSide = ModelTemplates.WALL_TALL_SIDE.create(wall, mapping, gen.modelOutput);
+        ResourceLocation inventory = ModelTemplates.WALL_INVENTORY.create(wall, mapping, gen.modelOutput);
+        gen.blockStateOutput.accept(BlockModelGenerators.createWall(wall, post, lowSide, tallSide));
+        gen.delegateItemModel(wall, inventory);
     }
 
     @Override
     public void generateBlockStateModels(BlockModelGenerators gen) {
         gen.createTrivialCube(VPUBlocks.CHARCOAL_BLOCK.asBlock());
+        VPUBlocks.WOOD_VERTICAL_SLABS.forEach((slab, fullBlock) -> createVerticalSlab(gen, slab.asBlock(), fullBlock));
+        VPUBlocks.STONE_VERTICAL_SLABS.forEach((slab, fullBlock) -> createVerticalSlab(gen, slab.asBlock(), fullBlock));
+        VPUBlocks.WOOD_WALLS.forEach((wall, planks) -> createWoodWall(gen, wall.asBlock(), planks));
     }
 
     @Override

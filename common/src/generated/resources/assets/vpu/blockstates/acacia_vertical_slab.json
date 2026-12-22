@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "type=double": {
+      "model": "minecraft:block/acacia_planks"
+    },
+    "type=east": {
+      "model": "vpu:block/acacia_vertical_slab",
+      "y": 90
+    },
+    "type=north": {
+      "model": "vpu:block/acacia_vertical_slab"
+    },
+    "type=south": {
+      "model": "vpu:block/acacia_vertical_slab",
+      "y": 180
+    },
+    "type=west": {
+      "model": "vpu:block/acacia_vertical_slab",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "type=double": {
+      "model": "cobblemon:block/tumblestone_bricks"
+    },
+    "type=east": {
+      "model": "vpu:block/tumblestone_brick_vertical_slab",
+      "y": 90
+    },
+    "type=north": {
+      "model": "vpu:block/tumblestone_brick_vertical_slab"
+    },
+    "type=south": {
+      "model": "vpu:block/tumblestone_brick_vertical_slab",
+      "y": 180
+    },
+    "type=west": {
+      "model": "vpu:block/tumblestone_brick_vertical_slab",
+      "y": 270
+    }
+  }
+}

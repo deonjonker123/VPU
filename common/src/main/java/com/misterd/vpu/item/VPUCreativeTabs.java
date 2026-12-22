@@ -2,6 +2,7 @@ package com.misterd.vpu.item;
 
 import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.block.VPUBlocks;
+import com.misterd.vpu.block.VPUCobblemonBlocks;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -13,6 +14,17 @@ public class VPUCreativeTabs {
                     .title(Component.translatable("creativetab.vpu"))
                     .displayItems((parameters, output) -> {
                         output.accept(VPUBlocks.CHARCOAL_BLOCK);
+                    })).asHolder();
+
+    public static final Holder<CreativeModeTab> VPU_BUILDING = Vanillaplusutils.creativeTabs.register("vpu_building_creativetab",
+            builder -> builder.icon(() -> new ItemStack(VPUBlocks.OAK_VERTICAL_SLAB))
+                    .title(Component.translatable("creativetab.vpu.building"))
+                    .displayItems((parameters, output) -> {
+                        VPUBlocks.WOOD_VERTICAL_SLABS.keySet().forEach(output::accept);
+                        VPUBlocks.STONE_VERTICAL_SLABS.keySet().forEach(output::accept);
+                        VPUCobblemonBlocks.VERTICAL_SLABS.forEach(output::accept);
+                        VPUBlocks.WOOD_WALLS.keySet().forEach(output::accept);
+                        VPUCobblemonBlocks.WALLS.forEach(output::accept);
                     })).asHolder();
 
     public static void register() {}

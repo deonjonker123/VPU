@@ -1,0 +1,24 @@
+{
+  "values": [
+    "vpu:acacia_vertical_slab",
+    "vpu:bamboo_vertical_slab",
+    "vpu:bamboo_mosaic_vertical_slab",
+    "vpu:birch_vertical_slab",
+    "vpu:cherry_vertical_slab",
+    "vpu:crimson_vertical_slab",
+    "vpu:dark_oak_vertical_slab",
+    "vpu:jungle_vertical_slab",
+    "vpu:mangrove_vertical_slab",
+    "vpu:oak_vertical_slab",
+    "vpu:spruce_vertical_slab",
+    "vpu:warped_vertical_slab",
+    {
+      "id": "vpu:apricorn_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "vpu:saccharine_vertical_slab",
+      "required": false
+    }
+  ]
+}

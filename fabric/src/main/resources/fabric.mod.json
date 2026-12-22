@@ -26,7 +26,7 @@
       "com.misterd.vpu.fabric.client.FabricVanillaplusutilsClient"
     ],
     "fabric-datagen": [
-      "com.misterd.vpu.fabric.VanillaplusutilsDataGenerator"
+      "com.misterd.vpu.fabric.DataGenerators"
     ]
   },
   "mixins": [

@@ -1,5 +1,6 @@
 package com.misterd.vpu.fabric;
 
+import com.misterd.vpu.fabric.datagen.*;
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 
@@ -13,5 +14,6 @@ public class DataGenerators implements DataGeneratorEntrypoint {
         pack.addProvider(VPUItemTagsProvider::new);
         pack.addProvider(VPULootTableProvider::new);
         pack.addProvider(VPURecipeProvider::new);
+        pack.addProvider(VPUCobblemonProvider::new);
     }
 }

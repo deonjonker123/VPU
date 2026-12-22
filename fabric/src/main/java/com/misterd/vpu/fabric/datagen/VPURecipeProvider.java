@@ -8,6 +8,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ItemLike;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -29,6 +30,27 @@ public class VPURecipeProvider extends FabricRecipeProvider {
         shapeless(RecipeCategory.MISC, Items.CHARCOAL, 9)
                 .requires(VPUBlocks.CHARCOAL_BLOCK)
                 .unlockedBy("has_charcoal_block", has(VPUBlocks.CHARCOAL_BLOCK)).save(output, Vanillaplusutils.id("charcoal_from_charcoal_block"));
+
+        VPUBlocks.WOOD_VERTICAL_SLABS.forEach((slab, fullBlock) -> verticalSlab(slab, fullBlock, output));
+        VPUBlocks.STONE_VERTICAL_SLABS.forEach((slab, fullBlock) -> {
+            verticalSlab(slab, fullBlock, output);
+            stonecutterResultFromBase(output, RecipeCategory.BUILDING_BLOCKS, slab, fullBlock, 2);
+        });
+        VPUBlocks.WOOD_WALLS.forEach((wall, planks) -> woodWall(wall, planks, output));
+    }
+
+    private static void verticalSlab(ItemLike slab, ItemLike fullBlock, RecipeOutput output) {
+        shaped(RecipeCategory.BUILDING_BLOCKS, slab, 6)
+                .pattern("#").pattern("#").pattern("#")
+                .define('#', fullBlock)
+                .unlockedBy(getHasName(fullBlock), has(fullBlock)).save(output);
+    }
+
+    private static void woodWall(ItemLike wall, ItemLike planks, RecipeOutput output) {
+        shaped(RecipeCategory.BUILDING_BLOCKS, wall, 4)
+                .pattern(" # ").pattern("###")
+                .define('#', planks)
+                .unlockedBy(getHasName(planks), has(planks)).save(output);
     }
 
     @Override
