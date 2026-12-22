@@ -39,6 +39,24 @@ public class VPURecipeProvider extends FabricRecipeProvider {
                 .define('S', ItemTags.TERRACOTTA)
                 .unlockedBy("has_furnace", has(Items.FURNACE)).save(output);
 
+        shaped(RecipeCategory.MISC, VPUBlocks.FILTERED_HOPPER)
+                .pattern("ICI")
+                .pattern("IHI")
+                .pattern(" I ")
+                .define('I', Items.IRON_INGOT)
+                .define('C', Items.COMPARATOR)
+                .define('H', Items.HOPPER)
+                .unlockedBy("has_hopper", has(Items.HOPPER)).save(output);
+
+        shaped(RecipeCategory.MISC, VPUBlocks.FAST_HOPPER)
+                .pattern("CDC")
+                .pattern("CHC")
+                .pattern(" C ")
+                .define('C', Items.IRON_INGOT)
+                .define('D', Items.DIAMOND)
+                .define('H', VPUBlocks.FILTERED_HOPPER)
+                .unlockedBy("has_filtered_hopper", has(VPUBlocks.FILTERED_HOPPER)).save(output);
+
         shaped(RecipeCategory.DECORATIONS, VPUBlocks.SCONCE, 4)
                 .pattern("NIN").pattern(" I ")
                 .define('N', Items.IRON_NUGGET)

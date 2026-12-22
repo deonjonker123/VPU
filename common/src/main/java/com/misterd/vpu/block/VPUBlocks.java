@@ -1,6 +1,8 @@
 package com.misterd.vpu.block;
 
 import com.misterd.vpu.Vanillaplusutils;
+import com.misterd.vpu.block.custom.FastHopperBlock;
+import com.misterd.vpu.block.custom.FilteredHopperBlock;
 import com.misterd.vpu.block.custom.KilnBlock;
 import com.misterd.vpu.block.custom.SconceBlock;
 import com.misterd.vpu.block.custom.VerticalSlabBlock;
@@ -30,6 +32,12 @@ public class VPUBlocks {
     public static final DeferredBlock KILN = registerBlock("kiln",
             p -> new KilnBlock(p.strength(3F, 6F).sound(SoundType.STONE).requiresCorrectToolForDrops()
                     .lightLevel(state -> state.getValue(KilnBlock.LIT) ? 13 : 0)));
+
+    public static final DeferredBlock FILTERED_HOPPER = registerBlock("filtered_hopper",
+            p -> new FilteredHopperBlock(p.strength(3F, 4.8F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion()));
+
+    public static final DeferredBlock FAST_HOPPER = registerBlock("fast_hopper",
+            p -> new FastHopperBlock(p.strength(3F, 4.8F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion()));
 
     public static final DeferredBlock ACACIA_VERTICAL_SLAB = registerVerticalSlab("acacia_vertical_slab", Blocks.ACACIA_PLANKS, WOOD_VERTICAL_SLABS);
     public static final DeferredBlock BAMBOO_VERTICAL_SLAB = registerVerticalSlab("bamboo_vertical_slab", Blocks.BAMBOO_PLANKS, WOOD_VERTICAL_SLABS);

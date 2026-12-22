@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "minecraft:iron_ingot"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "H": {
+      "item": "vpu:filtered_hopper"
+    }
+  },
+  "pattern": [
+    "CDC",
+    "CHC",
+    " C "
+  ],
+  "result": {
+    "count": 1,
+    "id": "vpu:fast_hopper"
+  }
+}

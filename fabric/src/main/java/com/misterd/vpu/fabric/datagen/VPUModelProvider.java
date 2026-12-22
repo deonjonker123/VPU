@@ -6,6 +6,7 @@ import com.misterd.vpu.util.VPUBlockStateProperties;
 import com.misterd.vpu.util.VerticalSlabType;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
+import net.minecraft.core.Direction;
 import net.minecraft.data.models.BlockModelGenerators;
 import net.minecraft.data.models.ItemModelGenerators;
 import net.minecraft.data.models.blockstates.MultiVariantGenerator;
@@ -21,6 +22,7 @@ import net.minecraft.data.models.model.TexturedModel;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 import java.util.Map;
 import java.util.Optional;
@@ -82,12 +84,26 @@ public class VPUModelProvider extends FabricModelProvider {
         gen.delegateItemModel(wall, inventory);
     }
 
+    private void createHopper(BlockModelGenerators gen, Block hopper) {
+        ResourceLocation down = ModelLocationUtils.getModelLocation(hopper);
+        ResourceLocation side = ModelLocationUtils.getModelLocation(hopper, "_side");
+        gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(hopper)
+                .with(PropertyDispatch.property(BlockStateProperties.FACING_HOPPER)
+                        .select(Direction.DOWN, Variant.variant().with(VariantProperties.MODEL, down))
+                        .select(Direction.NORTH, Variant.variant().with(VariantProperties.MODEL, side))
+                        .select(Direction.EAST, variant(side, VariantProperties.Rotation.R90))
+                        .select(Direction.SOUTH, variant(side, VariantProperties.Rotation.R180))
+                        .select(Direction.WEST, variant(side, VariantProperties.Rotation.R270))));
+    }
+
     @Override
     public void generateBlockStateModels(BlockModelGenerators gen) {
         gen.createTrivialCube(VPUBlocks.CHARCOAL_BLOCK.asBlock());
         gen.createFurnace(VPUBlocks.KILN.asBlock(), TexturedModel.ORIENTABLE_ONLY_TOP);
         gen.delegateItemModel(VPUBlocks.KILN.asBlock(), ModelLocationUtils.getModelLocation(VPUBlocks.KILN.asBlock()));
         gen.delegateItemModel(VPUBlocks.SCONCE.asBlock(), Vanillaplusutils.id("block/sconce"));
+        createHopper(gen, VPUBlocks.FILTERED_HOPPER.asBlock());
+        createHopper(gen, VPUBlocks.FAST_HOPPER.asBlock());
         VPUBlocks.WOOD_VERTICAL_SLABS.forEach((slab, fullBlock) -> createVerticalSlab(gen, slab.asBlock(), fullBlock));
         VPUBlocks.STONE_VERTICAL_SLABS.forEach((slab, fullBlock) -> createVerticalSlab(gen, slab.asBlock(), fullBlock));
         VPUBlocks.WOOD_WALLS.forEach((wall, planks) -> createWoodWall(gen, wall.asBlock(), planks));
@@ -95,5 +111,7 @@ public class VPUModelProvider extends FabricModelProvider {
 
     @Override
     public void generateItemModels(ItemModelGenerators gen) {
+        gen.generateFlatItem(VPUBlocks.FILTERED_HOPPER.asItem(), ModelTemplates.FLAT_ITEM);
+        gen.generateFlatItem(VPUBlocks.FAST_HOPPER.asItem(), ModelTemplates.FLAT_ITEM);
     }
 }

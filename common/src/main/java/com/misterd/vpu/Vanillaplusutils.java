@@ -2,10 +2,12 @@ package com.misterd.vpu;
 
 import com.misterd.vpu.block.VPUBlocks;
 import com.misterd.vpu.blockentity.VPUBlockEntities;
+import com.misterd.vpu.gui.VPUMenuTypes;
 import com.misterd.vpu.item.VPUCreativeTabs;
 import com.misterd.vpu.item.VPUItems;
 import net.blay09.mods.balm.api.Balm;
 import net.blay09.mods.balm.core.BalmRegistrars;
+import net.blay09.mods.balm.world.inventory.BalmMenuTypeRegistrar;
 import net.blay09.mods.balm.world.item.BalmCreativeModeTabRegistrar;
 import net.blay09.mods.balm.world.item.BalmItemRegistrar;
 import net.blay09.mods.balm.world.level.block.BalmBlockRegistrar;
@@ -20,6 +22,7 @@ public class Vanillaplusutils {
 
     public static BalmBlockRegistrar blocks;
     public static BalmBlockEntityTypeRegistrar blockEntityTypes;
+    public static BalmMenuTypeRegistrar menuTypes;
     public static BalmItemRegistrar items;
     public static BalmCreativeModeTabRegistrar creativeTabs;
 
@@ -41,6 +44,10 @@ public class Vanillaplusutils {
         registrars.blockEntityTypes(registrar -> {
             blockEntityTypes = registrar;
             VPUBlockEntities.register();
+        });
+        registrars.menuTypes(registrar -> {
+            menuTypes = registrar;
+            VPUMenuTypes.register();
         });
         registrars.items(registrar -> {
             items = registrar;

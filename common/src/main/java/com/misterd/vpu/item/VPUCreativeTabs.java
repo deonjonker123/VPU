@@ -14,6 +14,8 @@ public class VPUCreativeTabs {
                     .title(Component.translatable("creativetab.vpu"))
                     .displayItems((parameters, output) -> {
                         output.accept(VPUBlocks.KILN);
+                        output.accept(VPUBlocks.FILTERED_HOPPER);
+                        output.accept(VPUBlocks.FAST_HOPPER);
                         output.accept(VPUBlocks.CHARCOAL_BLOCK);
                         output.accept(VPUBlocks.SCONCE);
                     })).asHolder();

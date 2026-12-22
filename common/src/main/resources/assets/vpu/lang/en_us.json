@@ -3,6 +3,8 @@
   "creativetab.vpu.building": "VanillaPlusUtils: Building Blocks",
   "block.vpu.charcoal_block": "Block of Charcoal",
   "block.vpu.kiln": "Kiln",
+  "block.vpu.filtered_hopper": "Filtered Hopper",
+  "block.vpu.fast_hopper": "Fast Hopper",
   "block.vpu.sconce": "Sconce",
   "block.vpu.apricorn_vertical_slab": "Apricorn Vertical Slab",
   "block.vpu.saccharine_vertical_slab": "Saccharine Vertical Slab",
