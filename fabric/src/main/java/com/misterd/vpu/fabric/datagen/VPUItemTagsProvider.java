@@ -25,6 +25,7 @@ public class VPUItemTagsProvider extends FabricTagProvider.ItemTagProvider {
         addPaxels(ItemTags.PICKAXES);
         addPaxels(ItemTags.AXES);
         addPaxels(ItemTags.SHOVELS);
+        addPaxels(ItemTags.CLUSTER_MAX_HARVESTABLES);
         getOrCreateTagBuilder(ItemTags.SWORDS).add(VPUItems.EMERALD_SWORD.asItem());
         getOrCreateTagBuilder(ItemTags.PICKAXES).add(VPUItems.EMERALD_PICKAXE.asItem());
         getOrCreateTagBuilder(ItemTags.AXES).add(VPUItems.EMERALD_AXE.asItem());

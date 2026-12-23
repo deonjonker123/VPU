@@ -1,5 +1,10 @@
 {
   "values": [
+    "vpu:stone_paxel",
+    "vpu:iron_paxel",
+    "vpu:emerald_paxel",
+    "vpu:diamond_paxel",
+    "vpu:netherite_paxel",
     "vpu:emerald_pickaxe"
   ]
 }
