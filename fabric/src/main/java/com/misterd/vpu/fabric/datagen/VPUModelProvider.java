@@ -21,6 +21,7 @@ import net.minecraft.data.models.model.TextureMapping;
 import net.minecraft.data.models.model.TextureSlot;
 import net.minecraft.data.models.model.TexturedModel;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -124,5 +125,15 @@ public class VPUModelProvider extends FabricModelProvider {
         gen.generateFlatItem(VPUItems.DIAMOND_PAXEL.asItem(), ModelTemplates.FLAT_HANDHELD_ITEM);
         gen.generateFlatItem(VPUItems.NETHERITE_PAXEL.asItem(), ModelTemplates.FLAT_HANDHELD_ITEM);
         gen.generateFlatItem(VPUItems.BUILDERS_TROWEL.asItem(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        gen.generateFlatItem(VPUItems.EMERALD_PAXEL.asItem(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        gen.generateFlatItem(VPUItems.EMERALD_SWORD.asItem(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        gen.generateFlatItem(VPUItems.EMERALD_PICKAXE.asItem(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        gen.generateFlatItem(VPUItems.EMERALD_AXE.asItem(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        gen.generateFlatItem(VPUItems.EMERALD_SHOVEL.asItem(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        gen.generateFlatItem(VPUItems.EMERALD_HOE.asItem(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        gen.generateArmorTrims((ArmorItem) VPUItems.EMERALD_HELMET.asItem());
+        gen.generateArmorTrims((ArmorItem) VPUItems.EMERALD_CHESTPLATE.asItem());
+        gen.generateArmorTrims((ArmorItem) VPUItems.EMERALD_LEGGINGS.asItem());
+        gen.generateArmorTrims((ArmorItem) VPUItems.EMERALD_BOOTS.asItem());
     }
 }

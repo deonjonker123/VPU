@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "vpu:emerald_axe"
+    },
+    "P": {
+      "item": "vpu:emerald_pickaxe"
+    },
+    "S": {
+      "item": "vpu:emerald_shovel"
+    },
+    "T": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    "ASP",
+    " T ",
+    " T "
+  ],
+  "result": {
+    "count": 1,
+    "id": "vpu:emerald_paxel"
+  }
+}

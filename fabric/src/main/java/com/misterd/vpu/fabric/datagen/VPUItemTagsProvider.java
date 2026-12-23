@@ -79,7 +79,24 @@ public class VPUItemTagsProvider extends FabricTagProvider.ItemTagProvider {
         getOrCreateTagBuilder(tag)
                 .add(VPUItems.STONE_PAXEL.asItem())
                 .add(VPUItems.IRON_PAXEL.asItem())
+                .add(VPUItems.EMERALD_PAXEL.asItem())
                 .add(VPUItems.DIAMOND_PAXEL.asItem())
                 .add(VPUItems.NETHERITE_PAXEL.asItem());
+
+        getOrCreateTagBuilder(ItemTags.SWORDS).add(VPUItems.EMERALD_SWORD.asItem());
+        getOrCreateTagBuilder(ItemTags.PICKAXES).add(VPUItems.EMERALD_PICKAXE.asItem());
+        getOrCreateTagBuilder(ItemTags.AXES).add(VPUItems.EMERALD_AXE.asItem());
+        getOrCreateTagBuilder(ItemTags.SHOVELS).add(VPUItems.EMERALD_SHOVEL.asItem());
+        getOrCreateTagBuilder(ItemTags.HOES).add(VPUItems.EMERALD_HOE.asItem());
+        getOrCreateTagBuilder(ItemTags.CLUSTER_MAX_HARVESTABLES).add(VPUItems.EMERALD_PICKAXE.asItem());
+        getOrCreateTagBuilder(ItemTags.HEAD_ARMOR).add(VPUItems.EMERALD_HELMET.asItem());
+        getOrCreateTagBuilder(ItemTags.CHEST_ARMOR).add(VPUItems.EMERALD_CHESTPLATE.asItem());
+        getOrCreateTagBuilder(ItemTags.LEG_ARMOR).add(VPUItems.EMERALD_LEGGINGS.asItem());
+        getOrCreateTagBuilder(ItemTags.FOOT_ARMOR).add(VPUItems.EMERALD_BOOTS.asItem());
+        getOrCreateTagBuilder(ItemTags.TRIMMABLE_ARMOR)
+                .add(VPUItems.EMERALD_HELMET.asItem())
+                .add(VPUItems.EMERALD_CHESTPLATE.asItem())
+                .add(VPUItems.EMERALD_LEGGINGS.asItem())
+                .add(VPUItems.EMERALD_BOOTS.asItem());
     }
 }

@@ -23,8 +23,18 @@ public class VPUCreativeTabs {
                         VPUBlocks.EFFIGIES.values().forEach(output::accept);
                         output.accept(VPUItems.STONE_PAXEL);
                         output.accept(VPUItems.IRON_PAXEL);
+                        output.accept(VPUItems.EMERALD_PAXEL);
                         output.accept(VPUItems.DIAMOND_PAXEL);
                         output.accept(VPUItems.NETHERITE_PAXEL);
+                        output.accept(VPUItems.EMERALD_SWORD);
+                        output.accept(VPUItems.EMERALD_PICKAXE);
+                        output.accept(VPUItems.EMERALD_AXE);
+                        output.accept(VPUItems.EMERALD_SHOVEL);
+                        output.accept(VPUItems.EMERALD_HOE);
+                        output.accept(VPUItems.EMERALD_HELMET);
+                        output.accept(VPUItems.EMERALD_CHESTPLATE);
+                        output.accept(VPUItems.EMERALD_LEGGINGS);
+                        output.accept(VPUItems.EMERALD_BOOTS);
                         output.accept(VPUItems.BUILDERS_TROWEL);
                         output.accept(VPUItems.OBSIDIAN_BOAT);
                         output.accept(VPUItems.OBSIDIAN_CHEST_BOAT);

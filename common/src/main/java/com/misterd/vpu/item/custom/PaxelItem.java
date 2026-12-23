@@ -1,5 +1,6 @@
 package com.misterd.vpu.item.custom;
 
+import com.misterd.vpu.item.PaxelTier;
 import com.misterd.vpu.tag.VPUBlockTags;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
@@ -15,7 +16,7 @@ import net.minecraft.world.phys.BlockHitResult;
 public class PaxelItem extends DiggerItem {
 
     public PaxelItem(Tier tier, Properties properties) {
-        super(tier, VPUBlockTags.PAXEL_MINEABLE, properties);
+        super(new PaxelTier(tier), VPUBlockTags.PAXEL_MINEABLE, properties);
     }
 
     @Override

@@ -95,8 +95,59 @@ public class VPURecipeProvider extends FabricRecipeProvider {
                 .define('I', Items.IRON_INGOT)
                 .unlockedBy("has_iron_ingot", has(Items.IRON_INGOT)).save(output);
 
+        shaped(RecipeCategory.COMBAT, VPUItems.EMERALD_SWORD)
+                .pattern("E").pattern("E").pattern("S")
+                .define('E', Items.EMERALD)
+                .define('S', Items.STICK)
+                .unlockedBy("has_emerald", has(Items.EMERALD)).save(output);
+
+        shaped(RecipeCategory.TOOLS, VPUItems.EMERALD_PICKAXE)
+                .pattern("EEE").pattern(" S ").pattern(" S ")
+                .define('E', Items.EMERALD)
+                .define('S', Items.STICK)
+                .unlockedBy("has_emerald", has(Items.EMERALD)).save(output);
+
+        shaped(RecipeCategory.TOOLS, VPUItems.EMERALD_AXE)
+                .pattern("EE").pattern("ES").pattern(" S")
+                .define('E', Items.EMERALD)
+                .define('S', Items.STICK)
+                .unlockedBy("has_emerald", has(Items.EMERALD)).save(output);
+
+        shaped(RecipeCategory.TOOLS, VPUItems.EMERALD_SHOVEL)
+                .pattern("E").pattern("S").pattern("S")
+                .define('E', Items.EMERALD)
+                .define('S', Items.STICK)
+                .unlockedBy("has_emerald", has(Items.EMERALD)).save(output);
+
+        shaped(RecipeCategory.TOOLS, VPUItems.EMERALD_HOE)
+                .pattern("EE").pattern(" S").pattern(" S")
+                .define('E', Items.EMERALD)
+                .define('S', Items.STICK)
+                .unlockedBy("has_emerald", has(Items.EMERALD)).save(output);
+
+        shaped(RecipeCategory.COMBAT, VPUItems.EMERALD_HELMET)
+                .pattern("EEE").pattern("E E")
+                .define('E', Items.EMERALD)
+                .unlockedBy("has_emerald", has(Items.EMERALD)).save(output);
+
+        shaped(RecipeCategory.COMBAT, VPUItems.EMERALD_CHESTPLATE)
+                .pattern("E E").pattern("EEE").pattern("EEE")
+                .define('E', Items.EMERALD)
+                .unlockedBy("has_emerald", has(Items.EMERALD)).save(output);
+
+        shaped(RecipeCategory.COMBAT, VPUItems.EMERALD_LEGGINGS)
+                .pattern("EEE").pattern("E E").pattern("E E")
+                .define('E', Items.EMERALD)
+                .unlockedBy("has_emerald", has(Items.EMERALD)).save(output);
+
+        shaped(RecipeCategory.COMBAT, VPUItems.EMERALD_BOOTS)
+                .pattern("E E").pattern("E E")
+                .define('E', Items.EMERALD)
+                .unlockedBy("has_emerald", has(Items.EMERALD)).save(output);
+
         paxel(VPUItems.STONE_PAXEL, Items.STONE_AXE, Items.STONE_PICKAXE, Items.STONE_SHOVEL, output);
         paxel(VPUItems.IRON_PAXEL, Items.IRON_AXE, Items.IRON_PICKAXE, Items.IRON_SHOVEL, output);
+        paxel(VPUItems.EMERALD_PAXEL, VPUItems.EMERALD_AXE, VPUItems.EMERALD_PICKAXE, VPUItems.EMERALD_SHOVEL, output);
         paxel(VPUItems.DIAMOND_PAXEL, Items.DIAMOND_AXE, Items.DIAMOND_PICKAXE, Items.DIAMOND_SHOVEL, output);
         netheriteSmithing(output, VPUItems.DIAMOND_PAXEL.asItem(), RecipeCategory.TOOLS, VPUItems.NETHERITE_PAXEL.asItem());
 

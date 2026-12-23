@@ -6,9 +6,7 @@ import com.misterd.vpu.item.custom.BuildersTrowelItem;
 import com.misterd.vpu.item.custom.ObsidianBoatItem;
 import com.misterd.vpu.item.custom.PaxelItem;
 import net.blay09.mods.balm.world.item.DeferredItem;
-import net.minecraft.world.item.DiggerItem;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Tiers;
+import net.minecraft.world.item.*;
 
 import java.util.function.Function;
 
@@ -29,6 +27,9 @@ public class VPUItems {
     public static final DeferredItem IRON_PAXEL = registerItem("iron_paxel",
             p -> new PaxelItem(Tiers.IRON, p.attributes(DiggerItem.createAttributes(Tiers.IRON, 6.0F, -3.1F))));
 
+    public static final DeferredItem EMERALD_PAXEL = registerItem("emerald_paxel",
+            p -> new PaxelItem(VPUTiers.EMERALD, p.attributes(DiggerItem.createAttributes(VPUTiers.EMERALD, 5.5F, -3.1F))));
+
     public static final DeferredItem DIAMOND_PAXEL = registerItem("diamond_paxel",
             p -> new PaxelItem(Tiers.DIAMOND, p.attributes(DiggerItem.createAttributes(Tiers.DIAMOND, 5.0F, -3.0F))));
 
@@ -37,6 +38,31 @@ public class VPUItems {
 
     public static final DeferredItem BUILDERS_TROWEL = registerItem("builders_trowel",
             p -> new BuildersTrowelItem(p.stacksTo(1)));
+
+    public static final DeferredItem EMERALD_SWORD = registerItem("emerald_sword",
+            p -> new SwordItem(VPUTiers.EMERALD, p.attributes(SwordItem.createAttributes(VPUTiers.EMERALD, 3, -2.4F))));
+
+    public static final DeferredItem EMERALD_PICKAXE = registerItem("emerald_pickaxe",
+            p -> new PickaxeItem(VPUTiers.EMERALD, p.attributes(DiggerItem.createAttributes(VPUTiers.EMERALD, 1.0F, -2.8F))));
+
+    public static final DeferredItem EMERALD_AXE = registerItem("emerald_axe",
+            p -> new AxeItem(VPUTiers.EMERALD, p.attributes(DiggerItem.createAttributes(VPUTiers.EMERALD, 5.5F, -3.1F))));
+
+    public static final DeferredItem EMERALD_SHOVEL = registerItem("emerald_shovel",
+            p -> new ShovelItem(VPUTiers.EMERALD, p.attributes(DiggerItem.createAttributes(VPUTiers.EMERALD, 1.5F, -3.0F))));
+
+    public static final DeferredItem EMERALD_HOE = registerItem("emerald_hoe",
+            p -> new HoeItem(VPUTiers.EMERALD, p.attributes(DiggerItem.createAttributes(VPUTiers.EMERALD, -2.5F, -0.5F))));
+
+    public static final DeferredItem EMERALD_HELMET = registerEmeraldArmor("emerald_helmet", ArmorItem.Type.HELMET);
+    public static final DeferredItem EMERALD_CHESTPLATE = registerEmeraldArmor("emerald_chestplate", ArmorItem.Type.CHESTPLATE);
+    public static final DeferredItem EMERALD_LEGGINGS = registerEmeraldArmor("emerald_leggings", ArmorItem.Type.LEGGINGS);
+    public static final DeferredItem EMERALD_BOOTS = registerEmeraldArmor("emerald_boots", ArmorItem.Type.BOOTS);
+
+    private static DeferredItem registerEmeraldArmor(String name, ArmorItem.Type type) {
+        return registerItem(name, p -> new ArmorItem(VPUArmorMaterials.EMERALD, type,
+                p.durability(type.getDurability(VPUArmorMaterials.EMERALD_DURABILITY))));
+    }
 
     static DeferredItem registerItem(String name, Function<Item.Properties, Item> function) {
         return Vanillaplusutils.items.register(name, function).asDeferredItem();
