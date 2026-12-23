@@ -1,5 +1,7 @@
 package com.misterd.vpu.mixin;
 
+import com.misterd.vpu.client.ButtonHotkey;
+import com.misterd.vpu.client.VPUKeyMappings;
 import com.misterd.vpu.enchantment.CatalystMenu;
 import com.misterd.vpu.enchantment.Catalysts;
 import com.misterd.vpu.enchantment.TableReroll;
@@ -38,6 +40,9 @@ public abstract class EnchantmentScreenMixin extends AbstractContainerScreen<Enc
     private static ResourceLocation ENCHANTING_TABLE_LOCATION;
 
     @Unique
+    private final ButtonHotkey vpu$rerollKey = new ButtonHotkey(VPUKeyMappings.REROLL_ENCHANTMENTS);
+
+    @Unique
     private Button vpu$rerollButton;
 
     protected EnchantmentScreenMixin(EnchantmentMenu menu, Inventory playerInventory, Component title) {
@@ -67,6 +72,17 @@ public abstract class EnchantmentScreenMixin extends AbstractContainerScreen<Enc
     @Inject(method = "containerTick", at = @At("TAIL"))
     private void vpu$updateRerollButton(CallbackInfo ci) {
         vpu$rerollButton.active = TableReroll.canReroll(menu, minecraft.player);
+    }
+
+    @Override
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        return vpu$rerollKey.press(vpu$rerollButton, keyCode, scanCode, modifiers) || super.keyPressed(keyCode, scanCode, modifiers);
+    }
+
+    @Override
+    public boolean keyReleased(int keyCode, int scanCode, int modifiers) {
+        vpu$rerollKey.release(keyCode, scanCode, modifiers);
+        return super.keyReleased(keyCode, scanCode, modifiers);
     }
 
     @Inject(method = "renderBg", at = @At(value = "INVOKE",

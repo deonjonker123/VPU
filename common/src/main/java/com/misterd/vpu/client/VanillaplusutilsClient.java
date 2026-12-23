@@ -14,6 +14,8 @@ import net.minecraft.world.item.ItemStack;
 public class VanillaplusutilsClient {
 
     public static void initialize(BalmClientRegistrars registrars) {
+        VPUKeyMappings.register();
+
         registrars.menuScreens(registrar -> registrar.register(VPUMenuTypes.FILTERED_HOPPER_MENU, FilteredHopperScreen::new));
         registrars.entityRenderers(registrar -> {
             registrar.register(VPUEntities.OBSIDIAN_BOAT, context -> new ObsidianBoatRenderer<>(context, false));

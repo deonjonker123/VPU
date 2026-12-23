@@ -11,12 +11,15 @@
     "GrindstoneMenuMixin",
     "HopperBlockEntityAccessor",
     "LivingEntityMixin",
+    "MerchantMenuMixin",
     "PotionItemMixin",
-    "SpawnerBlockMixin"
+    "SpawnerBlockMixin",
+    "VillagerMixin"
   ],
   "client": [
     "EnchantmentScreenMixin",
-    "GrindstoneScreenMixin"
+    "GrindstoneScreenMixin",
+    "MerchantScreenMixin"
   ],
   "injectors": {
     "defaultRequire": 1

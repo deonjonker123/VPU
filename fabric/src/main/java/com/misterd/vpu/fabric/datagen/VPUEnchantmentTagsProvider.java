@@ -17,5 +17,6 @@ public class VPUEnchantmentTagsProvider extends FabricTagProvider.EnchantmentTag
     protected void addTags(HolderLookup.Provider provider) {
         getOrCreateTagBuilder(EnchantmentTags.TREASURE).addOptional(VPUEnchantments.REAPING.location());
         getOrCreateTagBuilder(EnchantmentTags.ON_RANDOM_LOOT).addOptional(VPUEnchantments.REAPING.location());
+        getOrCreateTagBuilder(EnchantmentTags.TRADEABLE).addOptional(VPUEnchantments.REAPING.location());
     }
 }
