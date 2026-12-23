@@ -1,52 +1,33 @@
-![AT](https://raw.githubusercontent.com/deonjonker123/AgritechTwo/refs/heads/26.1.2/at_ban.png)
+## Cool and useful vanilla plus stuff and things.
 
-# Agritech (ATF)
+Vertical slabs for wood and stone, walls made of wood, and sconces you can hang lanterns and chains from or stick candles on.
 
-Farming automation mod. Planters and raised beds grow your crops and trees for you.
+The kiln smelts stone, sand, clay and that kind of thing at twice the speed of a furnace. The filtered hopper only takes the item you tell it to. The fast hopper does the same, but moves an item every tick.
 
-## Automated Planters
+Right-click a stripped log with rotten flesh, a bone, gunpowder or a spider eye to carve an effigy. Stack up to four on mossy cobblestone, keep it dark, and mobs start spawning.
 
-Plant a seed or sapling, it grows by itself, drops go into whatever's underneath it. All 11 vanilla wood types.
+Pick up spawners with Silk Touch and upgrade them with Dragon's Breath. Reaping is a new enchantment that gives mobs a chance to drop their spawn egg.
 
-## Cloche
+Reroll enchantments for 1 lapis and a bit of XP. Put a catalyst in the new slot for more deterministic rolls. Diamonds give you Sharpness, for example. Hover over the slot to see what works on your item, or look it up in JEI.
 
-Glass dome that attaches to a planter. Boosts growth speed and yield, stacks with fertilizer. Right-click to attach, shift-right-click empty-handed to take it back off. Break a cloched planter and you get both items back separately.
+The grindstone pulls an enchantment off gear and puts it on a book.
 
-## Fertilizer
+Villagers follow while holding an emerald, and can be lead with a lead. You can reroll a new villager's trades until you buy something, and lock the ones you want to keep.
 
-Works through data-maps. Pipe or hopper it into any side of the planter.
+Paxels
 
-## Mod Support
+A trowel that places random blocks from your hotbar
 
-**Crops:** Farmer's Delight Refabricated, Cobblemon, Croptopia
+An obsidian boat for lava. It sinks in water, so don't.
 
-**Trees:** Cobblemon, Croptopia
+Jump over fences and walls
 
-**Soils:** Farmer's Delight Refabricated soils
+Right-click a name tag to name it, no anvil needed
 
-## Data-Driven
+Potions stack to 16
 
-Nothing's hardcoded. Add/remove/edit seeds, soils, saplings, fertilizers through datapacks — regular JSON, drop it in your world or modpack.
+Coal and charcoal bits that smelt one item each
 
-Means you can add support for unsupported mods, change growth modifiers, mess with fertilizer values, or override defaults you don't like.
+Block of Charcoal
 
-## Interactive Placement
-
-- Right-click with seeds/saplings/soil to insert directly
-- Right-click with a hoe to till compatible blocks
-
-## Raised Beds
-
-Manual early-game version. All 12 wood types. Grows stuff automatically but drops harvest on the ground instead of storing it. Outdoor + sky access + daytime = growth bonus. No cloche or automation, fertilize by hand.
-
-## Crates
-
-54-slot storage block, 12 wood types. Auto-collects drops in a 5x5 area, toggleable in the GUI, configurable interval. Pipes can use any side. Also just works as normal storage if you don't care about the auto-collect.
-
-## JEI
-
-Shows valid crop/soil combos for planters and raised beds, with drop counts and chance %.
-
-## Jade
-
-Shows crop/sapling, growth stage and progress, soil type and its bonus, and sunlight boost status.
+With Cobblemon installed you get slabs and walls for its blocks, plus a Berry Finder. Name it after a berry, right-click, and it tells you where the nearest one is.
