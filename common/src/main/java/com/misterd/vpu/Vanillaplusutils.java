@@ -2,6 +2,7 @@ package com.misterd.vpu;
 
 import com.misterd.vpu.block.VPUBackportBlocks;
 import com.misterd.vpu.block.VPUBlocks;
+import com.misterd.vpu.block.VPUCopperBlocks;
 import com.misterd.vpu.blockentity.VPUBlockEntities;
 import com.misterd.vpu.entity.VPUEntities;
 import com.misterd.vpu.event.ChestUpgradeEvents;
@@ -55,6 +56,7 @@ public class Vanillaplusutils {
         registrars.blocks(registrar -> {
             blocks = registrar;
             VPUBlocks.register();
+            VPUCopperBlocks.register();
             VPUBackportBlocks.register();
         });
         registrars.blockEntityTypes(registrar -> {

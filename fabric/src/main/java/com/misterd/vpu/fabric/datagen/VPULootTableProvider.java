@@ -1,6 +1,7 @@
 package com.misterd.vpu.fabric.datagen;
 
 import com.misterd.vpu.block.VPUBlocks;
+import com.misterd.vpu.block.VPUCopperBlocks;
 import com.misterd.vpu.util.VPUBlockStateProperties;
 import com.misterd.vpu.util.VerticalSlabType;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
@@ -36,6 +37,10 @@ public class VPULootTableProvider extends FabricBlockLootTableProvider {
         VPUBlocks.EFFIGIES.values().forEach(effigy -> dropSelf(effigy.asBlock()));
         VPUBlocks.WOOD_VERTICAL_SLABS.keySet().forEach(slab -> add(slab.asBlock(), createVerticalSlabItemTable(slab.asBlock())));
         VPUBlocks.STONE_VERTICAL_SLABS.keySet().forEach(slab -> add(slab.asBlock(), createVerticalSlabItemTable(slab.asBlock())));
+        VPUCopperBlocks.VERTICAL_SLABS.forEach(copper -> {
+            add(copper.slab().asBlock(), createVerticalSlabItemTable(copper.slab().asBlock()));
+            add(copper.waxedSlab().asBlock(), createVerticalSlabItemTable(copper.waxedSlab().asBlock()));
+        });
         VPUBlocks.WOOD_WALLS.keySet().forEach(wall -> dropSelf(wall.asBlock()));
     }
 

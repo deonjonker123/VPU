@@ -4,6 +4,7 @@ import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.block.VPUBackportBlocks;
 import com.misterd.vpu.block.VPUBlocks;
 import com.misterd.vpu.block.VPUCobblemonBlocks;
+import com.misterd.vpu.block.VPUCopperBlocks;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -56,6 +57,8 @@ public class VPUCreativeTabs {
                     .displayItems((parameters, output) -> {
                         VPUBlocks.WOOD_VERTICAL_SLABS.keySet().forEach(output::accept);
                         VPUBlocks.STONE_VERTICAL_SLABS.keySet().forEach(output::accept);
+                        VPUCopperBlocks.VERTICAL_SLABS.forEach(copper -> output.accept(copper.slab()));
+                        VPUCopperBlocks.VERTICAL_SLABS.forEach(copper -> output.accept(copper.waxedSlab()));
                         VPUBackportBlocks.VERTICAL_SLABS.forEach(output::accept);
                         VPUCobblemonBlocks.VERTICAL_SLABS.forEach(output::accept);
                         VPUBlocks.WOOD_WALLS.keySet().forEach(output::accept);

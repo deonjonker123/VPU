@@ -2,6 +2,7 @@ package com.misterd.vpu.fabric.datagen;
 
 import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.block.VPUBlocks;
+import com.misterd.vpu.block.VPUCopperBlocks;
 import com.misterd.vpu.item.VPUItems;
 import com.misterd.vpu.util.SconceMount;
 import com.misterd.vpu.util.VPUBlockStateProperties;
@@ -188,6 +189,10 @@ public class VPUModelProvider extends FabricModelProvider {
         VPUBlocks.EFFIGIES.values().forEach(effigy -> gen.delegateItemModel(effigy.asBlock(), ModelLocationUtils.getModelLocation(effigy.asBlock())));
         VPUBlocks.WOOD_VERTICAL_SLABS.forEach((slab, fullBlock) -> createVerticalSlab(gen, slab.asBlock(), fullBlock));
         VPUBlocks.STONE_VERTICAL_SLABS.forEach((slab, fullBlock) -> createVerticalSlab(gen, slab.asBlock(), fullBlock));
+        VPUCopperBlocks.VERTICAL_SLABS.forEach(copper -> {
+            createVerticalSlab(gen, copper.slab().asBlock(), copper.fullBlock());
+            createVerticalSlab(gen, copper.waxedSlab().asBlock(), copper.fullBlock());
+        });
         VPUBlocks.WOOD_WALLS.forEach((wall, planks) -> createWoodWall(gen, wall.asBlock(), planks));
     }
 

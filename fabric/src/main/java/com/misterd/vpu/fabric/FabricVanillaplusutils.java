@@ -2,6 +2,8 @@ package com.misterd.vpu.fabric;
 
 import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.block.VPUBlocks;
+import com.misterd.vpu.block.VPUCopperBlocks;
+import com.misterd.vpu.block.VPUCopperBlocks.CopperSlab;
 import com.misterd.vpu.util.VPUFuels;
 import net.blay09.mods.balm.api.Balm;
 import net.blay09.mods.balm.api.EmptyLoadContext;
@@ -12,12 +14,16 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
 
+import java.util.List;
+
 public class FabricVanillaplusutils implements ModInitializer {
     @Override
     public void onInitialize() {
         Balm.initializeMod(Vanillaplusutils.MOD_ID, EmptyLoadContext.INSTANCE, Vanillaplusutils::initialize);
         VPUFuels.register();
         registerCopperSconces();
+        registerCopperSlabs(VPUCopperBlocks.COPPER_VERTICAL_SLABS);
+        registerCopperSlabs(VPUCopperBlocks.CUT_COPPER_VERTICAL_SLABS);
         DefaultItemComponentEvents.MODIFY.register(FabricVanillaplusutils::modifyComponents);
     }
 
@@ -29,6 +35,13 @@ public class FabricVanillaplusutils implements ModInitializer {
         }
         VPUBlocks.COPPER_SCONCES.forEach((state, sconce) ->
                 OxidizableBlocksRegistry.registerWaxableBlockPair(sconce.asBlock(), VPUBlocks.WAXED_COPPER_SCONCES.get(state).asBlock()));
+    }
+
+    private static void registerCopperSlabs(List<CopperSlab> slabs) {
+        for (int i = 1; i < slabs.size(); i++) {
+            OxidizableBlocksRegistry.registerOxidizableBlockPair(slabs.get(i - 1).slab().asBlock(), slabs.get(i).slab().asBlock());
+        }
+        slabs.forEach(copper -> OxidizableBlocksRegistry.registerWaxableBlockPair(copper.slab().asBlock(), copper.waxedSlab().asBlock()));
     }
 
     private static void modifyComponents(DefaultItemComponentEvents.ModifyContext context) {

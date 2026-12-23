@@ -2,6 +2,8 @@ package com.misterd.vpu.fabric.datagen;
 
 import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.block.VPUBlocks;
+import com.misterd.vpu.block.VPUCopperBlocks;
+import com.misterd.vpu.block.VPUCopperBlocks.CopperSlab;
 import com.misterd.vpu.item.VPUItems;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
@@ -174,11 +176,27 @@ public class VPURecipeProvider extends FabricRecipeProvider {
         netheriteSmithing(output, VPUItems.DIAMOND_PAXEL.asItem(), RecipeCategory.TOOLS, VPUItems.NETHERITE_PAXEL.asItem());
 
         VPUBlocks.WOOD_VERTICAL_SLABS.forEach((slab, fullBlock) -> verticalSlab(slab, fullBlock, output));
-        VPUBlocks.STONE_VERTICAL_SLABS.forEach((slab, fullBlock) -> {
-            verticalSlab(slab, fullBlock, output);
-            stonecutterResultFromBase(output, RecipeCategory.BUILDING_BLOCKS, slab, fullBlock, 2);
-        });
+        VPUBlocks.STONE_VERTICAL_SLABS.forEach((slab, fullBlock) -> cuttableVerticalSlab(slab, fullBlock, output));
+        copperVerticalSlabs(output);
         VPUBlocks.WOOD_WALLS.forEach((wall, planks) -> woodWall(wall, planks, output));
+    }
+
+    private static void copperVerticalSlabs(RecipeOutput output) {
+        for (CopperSlab copper : VPUCopperBlocks.VERTICAL_SLABS) {
+            cuttableVerticalSlab(copper.slab(), copper.fullBlock(), output);
+            cuttableVerticalSlab(copper.waxedSlab(), copper.waxedFullBlock(), output);
+            shapeless(RecipeCategory.BUILDING_BLOCKS, copper.waxedSlab())
+                    .requires(copper.slab()).requires(Items.HONEYCOMB)
+                    .unlockedBy(getHasName(copper.slab()), has(copper.slab()))
+                    .save(output, Vanillaplusutils.id(getItemName(copper.waxedSlab()) + "_from_honeycomb"));
+        }
+
+        for (int i = 0; i < VPUCopperBlocks.COPPER_VERTICAL_SLABS.size(); i++) {
+            CopperSlab copper = VPUCopperBlocks.COPPER_VERTICAL_SLABS.get(i);
+            CopperSlab cutCopper = VPUCopperBlocks.CUT_COPPER_VERTICAL_SLABS.get(i);
+            stonecutterResultFromBase(output, RecipeCategory.BUILDING_BLOCKS, cutCopper.slab(), copper.fullBlock(), 8);
+            stonecutterResultFromBase(output, RecipeCategory.BUILDING_BLOCKS, cutCopper.waxedSlab(), copper.waxedFullBlock(), 8);
+        }
     }
 
     private static void storage(ItemLike storage, ItemLike previous, ItemLike material, RecipeOutput output) {
@@ -228,6 +246,11 @@ public class VPURecipeProvider extends FabricRecipeProvider {
                 .pattern("#").pattern("#").pattern("#")
                 .define('#', fullBlock)
                 .unlockedBy(getHasName(fullBlock), has(fullBlock)).save(output);
+    }
+
+    private static void cuttableVerticalSlab(ItemLike slab, ItemLike fullBlock, RecipeOutput output) {
+        verticalSlab(slab, fullBlock, output);
+        stonecutterResultFromBase(output, RecipeCategory.BUILDING_BLOCKS, slab, fullBlock, 2);
     }
 
     private static void woodWall(ItemLike wall, ItemLike planks, RecipeOutput output) {

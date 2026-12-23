@@ -4,6 +4,7 @@ import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.block.VPUBackportBlocks;
 import com.misterd.vpu.block.VPUBlocks;
 import com.misterd.vpu.block.VPUCobblemonBlocks;
+import com.misterd.vpu.block.VPUCopperBlocks;
 import com.misterd.vpu.tag.VPUBlockTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
@@ -49,6 +50,14 @@ public class VPUBlockTagsProvider extends FabricTagProvider.BlockTagProvider {
         VPUCobblemonBlocks.STONE_VERTICAL_SLABS.keySet().forEach(slab -> pickaxe.addOptional(Vanillaplusutils.id(slab)));
         VPUBackportBlocks.STONE_VERTICAL_SLABS.keySet().forEach(slab -> pickaxe.addOptional(Vanillaplusutils.id(slab)));
         VPUBackportBlocks.CONCRETE_VERTICAL_SLABS.keySet().forEach(slab -> pickaxe.addOptional(Vanillaplusutils.id(slab)));
+
+        var needsStoneTool = getOrCreateTagBuilder(BlockTags.NEEDS_STONE_TOOL);
+        VPUCopperBlocks.VERTICAL_SLABS.forEach(copper -> {
+            pickaxe.add(copper.slab().asBlock());
+            pickaxe.add(copper.waxedSlab().asBlock());
+            needsStoneTool.add(copper.slab().asBlock());
+            needsStoneTool.add(copper.waxedSlab().asBlock());
+        });
 
         getOrCreateTagBuilder(VPUBlockTags.PAXEL_MINEABLE)
                 .forceAddTag(BlockTags.MINEABLE_WITH_PICKAXE)

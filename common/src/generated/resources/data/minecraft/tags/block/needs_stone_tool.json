@@ -1,0 +1,20 @@
+{
+  "values": [
+    "vpu:copper_vertical_slab",
+    "vpu:waxed_copper_vertical_slab",
+    "vpu:exposed_copper_vertical_slab",
+    "vpu:waxed_exposed_copper_vertical_slab",
+    "vpu:weathered_copper_vertical_slab",
+    "vpu:waxed_weathered_copper_vertical_slab",
+    "vpu:oxidized_copper_vertical_slab",
+    "vpu:waxed_oxidized_copper_vertical_slab",
+    "vpu:cut_copper_vertical_slab",
+    "vpu:waxed_cut_copper_vertical_slab",
+    "vpu:exposed_cut_copper_vertical_slab",
+    "vpu:waxed_exposed_cut_copper_vertical_slab",
+    "vpu:weathered_cut_copper_vertical_slab",
+    "vpu:waxed_weathered_cut_copper_vertical_slab",
+    "vpu:oxidized_cut_copper_vertical_slab",
+    "vpu:waxed_oxidized_cut_copper_vertical_slab"
+  ]
+}
