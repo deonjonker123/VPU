@@ -3,6 +3,7 @@ package com.misterd.vpu;
 import net.blay09.mods.balm.api.config.reflection.Comment;
 import net.blay09.mods.balm.api.config.reflection.Config;
 import net.blay09.mods.balm.api.config.reflection.Synced;
+import net.minecraft.util.Mth;
 
 @Config(Vanillaplusutils.MOD_ID)
 public class VanillaplusutilsConfig {
@@ -15,6 +16,15 @@ public class VanillaplusutilsConfig {
     public double reapingChancePerLevel = 0.01;
 
     public Effigies effigies = new Effigies();
+
+    @Comment("Spawners upgraded once with Dragon's Breath")
+    public SpawnerLevel1 spawnerLevel1 = new SpawnerLevel1();
+
+    @Comment("Spawners upgraded twice with Dragon's Breath")
+    public SpawnerLevel2 spawnerLevel2 = new SpawnerLevel2();
+
+    @Comment("Spawners upgraded three times with Dragon's Breath")
+    public SpawnerLevel3 spawnerLevel3 = new SpawnerLevel3();
 
     public static class Effigies {
         @Comment("Width, height and depth of the spawn area around the pole's base, in blocks")
@@ -54,5 +64,75 @@ public class VanillaplusutilsConfig {
         @Synced
         @Comment("Chance for a spider effigy to spawn a cave spider in any biome (0.0 - 1.0)")
         public double caveSpiderChance = 0.05;
+    }
+
+    public abstract static class SpawnerLevel {
+        private static final int MAX_DELAY_SECONDS = 1600;
+
+        @Synced
+        @Comment("Shortest time between spawns, in seconds")
+        public int minDelay;
+
+        @Synced
+        @Comment("Longest time between spawns, in seconds")
+        public int maxDelay;
+
+        @Synced
+        @Comment("How close a player has to be for the spawner to work, in blocks")
+        public int playerRange;
+
+        @Synced
+        @Comment("The spawner stops when this many of its mobs are nearby")
+        public int mobLimit;
+
+        @Synced
+        @Comment("How many mobs it tries to spawn at a time. Vanilla is 4")
+        public int mobsPerSpawn;
+
+        protected SpawnerLevel(int minDelay, int maxDelay, int playerRange, int mobLimit, int mobsPerSpawn) {
+            this.minDelay = minDelay;
+            this.maxDelay = maxDelay;
+            this.playerRange = playerRange;
+            this.mobLimit = mobLimit;
+            this.mobsPerSpawn = mobsPerSpawn;
+        }
+
+        public int getMinDelay() {
+            return Mth.clamp(minDelay, 1, MAX_DELAY_SECONDS);
+        }
+
+        public int getMaxDelay() {
+            return Mth.clamp(maxDelay, getMinDelay(), MAX_DELAY_SECONDS);
+        }
+
+        public int getPlayerRange() {
+            return Math.max(playerRange, 1);
+        }
+
+        public int getMobLimit() {
+            return Math.max(mobLimit, 1);
+        }
+
+        public int getMobsPerSpawn() {
+            return Math.max(mobsPerSpawn, 1);
+        }
+    }
+
+    public static class SpawnerLevel1 extends SpawnerLevel {
+        public SpawnerLevel1() {
+            super(8, 30, 20, 8, 4);
+        }
+    }
+
+    public static class SpawnerLevel2 extends SpawnerLevel {
+        public SpawnerLevel2() {
+            super(5, 20, 24, 12, 6);
+        }
+    }
+
+    public static class SpawnerLevel3 extends SpawnerLevel {
+        public SpawnerLevel3() {
+            super(4, 10, 32, 16, 8);
+        }
     }
 }

@@ -1,27 +1,38 @@
 package com.misterd.vpu.mixin;
 
+import com.misterd.vpu.VanillaplusutilsConfig.SpawnerLevel;
 import com.misterd.vpu.util.SpawnerUpgrade;
+import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.random.SimpleWeightedRandomList;
 import net.minecraft.world.level.BaseSpawner;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.SpawnData;
-import net.minecraft.world.level.block.Blocks;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(BaseSpawner.class)
 public abstract class BaseSpawnerMixin {
 
+    @Unique
+    private static final int VPU$ATTEMPTS_PER_MOB = 50;
+
     @Shadow
     private SimpleWeightedRandomList<SpawnData> spawnPotentials;
+
+    @Shadow
+    private int spawnDelay;
 
     @Shadow
     private int minSpawnDelay;
@@ -30,23 +41,81 @@ public abstract class BaseSpawnerMixin {
     private int maxSpawnDelay;
 
     @Shadow
+    private int spawnCount;
+
+    @Shadow
+    private int maxNearbyEntities;
+
+    @Shadow
     private int requiredPlayerRange;
+
+    @Unique
+    private int vpu$upgradeLevel;
+
+    @Unique
+    private boolean vpu$redstoneControl;
+
+    @Unique
+    private int vpu$spawnedMobs;
 
     @Inject(method = "setEntityId", at = @At("TAIL"))
     private void vpu$keepChosenMob(CallbackInfo ci) {
         spawnPotentials = SimpleWeightedRandomList.empty();
     }
 
+    @Inject(method = "load", at = @At("TAIL"))
+    private void vpu$loadUpgrades(Level level, BlockPos pos, CompoundTag tag, CallbackInfo ci) {
+        vpu$redstoneControl = SpawnerUpgrade.hasRedstoneControl(tag);
+        vpu$upgradeLevel = SpawnerUpgrade.getLevel(tag);
+        if (vpu$upgradeLevel == 0) return;
+
+        SpawnerLevel stats = SpawnerUpgrade.getStats(vpu$upgradeLevel);
+        minSpawnDelay = stats.getMinDelay() * SharedConstants.TICKS_PER_SECOND;
+        maxSpawnDelay = stats.getMaxDelay() * SharedConstants.TICKS_PER_SECOND;
+        spawnCount = stats.getMobsPerSpawn();
+        maxNearbyEntities = stats.getMobLimit();
+        requiredPlayerRange = stats.getPlayerRange();
+        spawnDelay = Math.min(spawnDelay, maxSpawnDelay);
+    }
+
+    @Inject(method = "save", at = @At("RETURN"))
+    private void vpu$saveUpgrades(CompoundTag tag, CallbackInfoReturnable<CompoundTag> cir) {
+        if (vpu$upgradeLevel > 0) SpawnerUpgrade.setLevel(tag, vpu$upgradeLevel);
+        if (vpu$redstoneControl) SpawnerUpgrade.addRedstoneControl(tag);
+    }
+
     @Inject(method = "isNearPlayer", at = @At("HEAD"), cancellable = true)
     private void vpu$stopWhenPowered(Level level, BlockPos pos, CallbackInfoReturnable<Boolean> cir) {
-        if (level.getBlockState(pos).is(Blocks.SPAWNER) && level.hasNeighborSignal(pos)) cir.setReturnValue(false);
+        if (vpu$redstoneControl && level.hasNeighborSignal(pos)) cir.setReturnValue(false);
+    }
+
+    @Inject(method = "serverTick", at = @At("HEAD"))
+    private void vpu$resetSpawnedMobs(ServerLevel level, BlockPos pos, CallbackInfo ci) {
+        vpu$spawnedMobs = 0;
+    }
+
+    @Inject(method = "serverTick", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/server/level/ServerLevel;tryAddFreshEntityWithPassengers(Lnet/minecraft/world/entity/Entity;)Z"))
+    private void vpu$countSpawnedMob(ServerLevel level, BlockPos pos, CallbackInfo ci) {
+        vpu$spawnedMobs++;
+    }
+
+    @Redirect(method = "serverTick", at = @At(value = "FIELD",
+            target = "Lnet/minecraft/world/level/BaseSpawner;spawnCount:I"))
+    private int vpu$retryFailedSpawns(BaseSpawner spawner) {
+        if (vpu$upgradeLevel == 0 || vpu$spawnedMobs == 0) return spawnCount;
+        return vpu$spawnedMobs >= spawnCount ? 0 : spawnCount * VPU$ATTEMPTS_PER_MOB;
+    }
+
+    @Redirect(method = "serverTick", at = @At(value = "FIELD",
+            target = "Lnet/minecraft/world/level/BaseSpawner;maxNearbyEntities:I"))
+    private int vpu$finishStartedSpawn(BaseSpawner spawner) {
+        return vpu$upgradeLevel > 0 && vpu$spawnedMobs > 0 ? Integer.MAX_VALUE : maxNearbyEntities;
     }
 
     @ModifyArg(method = "clientTick", index = 0, at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/level/Level;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V"))
     private ParticleOptions vpu$purpleParticles(ParticleOptions particle) {
-        if (particle != ParticleTypes.FLAME) return particle;
-        SpawnerUpgrade upgrade = SpawnerUpgrade.of(minSpawnDelay, maxSpawnDelay, requiredPlayerRange);
-        return upgrade == null || upgrade == SpawnerUpgrade.NONE ? particle : ParticleTypes.WITCH;
+        return particle == ParticleTypes.FLAME && vpu$upgradeLevel > 0 ? ParticleTypes.WITCH : particle;
     }
 }

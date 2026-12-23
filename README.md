@@ -2,14 +2,13 @@ Cool and useful vanilla plus stuff and things.
 
 ## Building
 
-**Vertical slabs** - For wood and stone.
+**Vertical slabs** - For wood, stone and copper. The copper ones oxidize, and you can wax them.
 
 **Wooden walls** - Walls, but wood.
 
 **Sconces** - Stick a torch or candle on top, or hang a lantern or chain from them. The copper ones oxidize, and you can wax them.
 
-**Builder's Trowel** - Places random blocks from your hotbar. Sneak + scroll to place up to 9 in a row. It refills your hotbar from your inventory too.
-
+**Builder's Trowel** - Places random blocks from your hotbar. Sneak + scroll to place up to 9 in a row, and sneak + a number key to lock slots you don't want it to use. It refills your hotbar from your inventory too.
 ## Storage and machines
 
 **Bigger chests and barrels** - Iron, emerald, diamond and netherite. Every tier adds another vanilla chest worth of slots, the chests can be doubled.
@@ -34,7 +33,7 @@ Cool and useful vanilla plus stuff and things.
 
 **Effigies** - Right-click a stripped log with rotten flesh, a bone, gunpowder or a spider eye to carve one. Stack up to four on mossy cobblestone, keep it dark, and mobs start spawning.
 
-**Spawners** - Pick them up with Silk Touch and upgrade them with Dragon's Breath.
+**Spawners** - Pick them up with Silk Touch and upgrade them up to 5 times with Dragon's Breath. Right-click one with a comparator and you can switch it off with redstone.
 
 **Reaping** - A new enchantment that gives mobs a chance to drop their spawn egg.
 
@@ -64,4 +63,4 @@ Cool and useful vanilla plus stuff and things.
 
 ## Config
 
-Fence jumping, Reaping's drop chance, and pretty much everything about the effigies.
+Fence jumping, Reaping's drop chance, the spawner upgrades, and pretty much everything about the effigies.

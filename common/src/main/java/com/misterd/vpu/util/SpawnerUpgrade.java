@@ -1,71 +1,77 @@
 package com.misterd.vpu.util;
 
+import com.misterd.vpu.Vanillaplusutils;
+import com.misterd.vpu.VanillaplusutilsConfig;
+import com.misterd.vpu.VanillaplusutilsConfig.SpawnerLevel;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import org.jetbrains.annotations.Nullable;
+import net.minecraft.util.Mth;
 
+import java.util.ArrayList;
 import java.util.List;
 
-public enum SpawnerUpgrade {
-    NONE(200, 800, 16, 6),
-    FIRST(160, 600, 24, 8),
-    SECOND(100, 400, 32, 12),
-    THIRD(60, 200, 48, 24),
-    FOURTH(40, 120, 64, 32),
-    FIFTH(20, 60, 64, 32);
+public class SpawnerUpgrade {
+    public static final int MAX_LEVEL = 3;
 
-    private final int minDelay;
-    private final int maxDelay;
-    private final int playerRange;
-    private final int maxNearbyMobs;
+    private static final String LEVEL_TAG = "vpu:upgrade_level";
+    private static final String REDSTONE_CONTROL_TAG = "vpu:redstone_control";
 
-    SpawnerUpgrade(int minDelay, int maxDelay, int playerRange, int maxNearbyMobs) {
-        this.minDelay = minDelay;
-        this.maxDelay = maxDelay;
-        this.playerRange = playerRange;
-        this.maxNearbyMobs = maxNearbyMobs;
+    private static final int VANILLA_MIN_DELAY = 200;
+    private static final int VANILLA_MAX_DELAY = 800;
+    private static final int VANILLA_PLAYER_RANGE = 16;
+
+    public static int getLevel(CompoundTag tag) {
+        return Mth.clamp(tag.getInt(LEVEL_TAG), 0, MAX_LEVEL);
     }
 
-    @Nullable
-    public static SpawnerUpgrade of(int minDelay, int maxDelay, int playerRange) {
-        for (SpawnerUpgrade upgrade : values()) {
-            if (upgrade.minDelay == minDelay && upgrade.maxDelay == maxDelay && upgrade.playerRange == playerRange) return upgrade;
-        }
-        return null;
+    public static void setLevel(CompoundTag tag, int level) {
+        tag.putInt(LEVEL_TAG, level);
     }
 
-    @Nullable
-    public static SpawnerUpgrade of(CompoundTag tag) {
-        return of(tag.getShort("MinSpawnDelay"), tag.getShort("MaxSpawnDelay"), tag.getShort("RequiredPlayerRange"));
+    public static boolean canUpgrade(CompoundTag tag) {
+        int level = getLevel(tag);
+        return level == 0 ? hasVanillaStats(tag) : level < MAX_LEVEL;
+    }
+
+    private static boolean hasVanillaStats(CompoundTag tag) {
+        return tag.getShort("MinSpawnDelay") == VANILLA_MIN_DELAY
+                && tag.getShort("MaxSpawnDelay") == VANILLA_MAX_DELAY
+                && tag.getShort("RequiredPlayerRange") == VANILLA_PLAYER_RANGE;
+    }
+
+    public static SpawnerLevel getStats(int level) {
+        VanillaplusutilsConfig config = Vanillaplusutils.config();
+        return switch (level) {
+            case 1 -> config.spawnerLevel1;
+            case 2 -> config.spawnerLevel2;
+            case 3 -> config.spawnerLevel3;
+            default -> throw new IllegalArgumentException("Unknown spawner level: " + level);
+        };
+    }
+
+    public static boolean hasRedstoneControl(CompoundTag tag) {
+        return tag.getBoolean(REDSTONE_CONTROL_TAG);
+    }
+
+    public static void addRedstoneControl(CompoundTag tag) {
+        tag.putBoolean(REDSTONE_CONTROL_TAG, true);
     }
 
     public static List<Component> tooltip(CompoundTag tag) {
-        SpawnerUpgrade upgrade = of(tag);
-        if (upgrade == null || upgrade == NONE) return List.of();
-
-        return List.of(
-                Component.translatable("tooltip.vpu.spawner.upgrade", upgrade.ordinal(), FIFTH.ordinal()).withStyle(ChatFormatting.LIGHT_PURPLE),
-                Component.translatable("tooltip.vpu.spawner.delay", seconds(upgrade.minDelay), seconds(upgrade.maxDelay)).withStyle(ChatFormatting.GRAY),
-                Component.translatable("tooltip.vpu.spawner.range", upgrade.playerRange).withStyle(ChatFormatting.GRAY),
-                Component.translatable("tooltip.vpu.spawner.mob_limit", upgrade.maxNearbyMobs).withStyle(ChatFormatting.GRAY)
-        );
-    }
-
-    private static String seconds(int ticks) {
-        return ticks % 20 == 0 ? String.valueOf(ticks / 20) : String.valueOf(ticks / 20.0);
-    }
-
-    @Nullable
-    public SpawnerUpgrade next() {
-        return this == FIFTH ? null : values()[ordinal() + 1];
-    }
-
-    public void applyTo(CompoundTag tag) {
-        tag.putShort("MinSpawnDelay", (short) minDelay);
-        tag.putShort("MaxSpawnDelay", (short) maxDelay);
-        tag.putShort("RequiredPlayerRange", (short) playerRange);
-        tag.putShort("MaxNearbyEntities", (short) maxNearbyMobs);
-        tag.putShort("Delay", (short) Math.min(tag.getShort("Delay"), maxDelay));
+        List<Component> tooltip = new ArrayList<>();
+        int level = getLevel(tag);
+        if (level > 0) {
+            SpawnerLevel stats = getStats(level);
+            tooltip.add(Component.translatable("tooltip.vpu.spawner.upgrade", level, MAX_LEVEL).withStyle(ChatFormatting.LIGHT_PURPLE));
+            tooltip.add(Component.translatable("tooltip.vpu.spawner.delay", stats.getMinDelay(), stats.getMaxDelay()).withStyle(ChatFormatting.GRAY));
+            tooltip.add(Component.translatable("tooltip.vpu.spawner.mobs_per_spawn", stats.getMobsPerSpawn()).withStyle(ChatFormatting.GRAY));
+            tooltip.add(Component.translatable("tooltip.vpu.spawner.range", stats.getPlayerRange()).withStyle(ChatFormatting.GRAY));
+            tooltip.add(Component.translatable("tooltip.vpu.spawner.mob_limit", stats.getMobLimit()).withStyle(ChatFormatting.GRAY));
+        }
+        if (hasRedstoneControl(tag)) {
+            tooltip.add(Component.translatable("tooltip.vpu.spawner.redstone_control").withStyle(ChatFormatting.RED));
+        }
+        return tooltip;
     }
 }

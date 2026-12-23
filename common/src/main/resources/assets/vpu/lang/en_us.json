@@ -234,5 +234,7 @@
   "block.vpu.warped_wall": "Warped Wall",
   "tooltip.vpu.builders_trowel.lock": "Sneak + hotbar key to lock a slot",
   "message.vpu.builders_trowel.locked": "Slot %s locked",
-  "message.vpu.builders_trowel.unlocked": "Slot %s unlocked"
+  "message.vpu.builders_trowel.unlocked": "Slot %s unlocked",
+  "tooltip.vpu.spawner.mobs_per_spawn": "Mobs per Spawn: %s",
+  "tooltip.vpu.spawner.redstone_control": "Redstone Control"
 }
