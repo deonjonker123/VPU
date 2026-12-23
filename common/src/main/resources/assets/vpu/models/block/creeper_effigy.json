@@ -2,7 +2,7 @@
 	"credit": "Made with Blockbench",
 	"parent": "minecraft:block/block",
 	"textures": {
-		"particle": "stripped_oak_log",
+		"particle": "minecraft:block/stripped_oak_log",
 		"log": "minecraft:block/stripped_oak_log",
 		"end": "minecraft:block/stripped_oak_log_top",
 		"carved": "vpu:block/stripped_oak_log_carved"

@@ -19,12 +19,9 @@ import net.blay09.mods.balm.world.item.BalmItemRegistrar;
 import net.blay09.mods.balm.world.level.block.BalmBlockRegistrar;
 import net.blay09.mods.balm.world.level.block.entity.BalmBlockEntityTypeRegistrar;
 import net.minecraft.resources.ResourceLocation;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 public class Vanillaplusutils {
     public static final String MOD_ID = "vpu";
-    public static final Logger logger = LoggerFactory.getLogger(MOD_ID);
 
     public static BalmBlockRegistrar blocks;
     public static BalmBlockEntityTypeRegistrar blockEntityTypes;

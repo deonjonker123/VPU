@@ -1,6 +1,5 @@
 package com.misterd.vpu.enchantment;
 
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.EnchantmentMenu;
 

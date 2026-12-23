@@ -85,8 +85,9 @@ public class EffigyBlockEntity extends BlockEntity {
     }
 
     private static BlockPos randomPosition(RandomSource random, BlockPos base, int size) {
-        int half = size / 2;
-        return base.offset(random.nextInt(size) - half, random.nextInt(size) - half, random.nextInt(size) - half);
+        int area = Math.max(1, size);
+        int half = area / 2;
+        return base.offset(random.nextInt(area) - half, random.nextInt(area) - half, random.nextInt(area) - half);
     }
 
     private static boolean canSpawnAt(ServerLevel level, BlockPos pos, EntityType<?> mob) {
