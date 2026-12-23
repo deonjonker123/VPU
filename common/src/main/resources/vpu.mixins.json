@@ -14,7 +14,8 @@
     "MerchantMenuMixin",
     "PotionItemMixin",
     "SpawnerBlockMixin",
-    "VillagerMixin"
+    "VillagerMixin",
+    "SlotAccessor"
   ],
   "client": [
     "EnchantmentScreenMixin",

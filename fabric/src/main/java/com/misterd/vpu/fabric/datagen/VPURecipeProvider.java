@@ -8,8 +8,10 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 
 import java.util.concurrent.CompletableFuture;
@@ -73,6 +75,22 @@ public class VPURecipeProvider extends FabricRecipeProvider {
                 .define('D', Items.DIAMOND)
                 .define('H', VPUBlocks.FILTERED_HOPPER)
                 .unlockedBy("has_filtered_hopper", has(VPUBlocks.FILTERED_HOPPER)).save(output);
+
+        chest(VPUBlocks.IRON_CHEST, Items.CHEST, Items.IRON_INGOT, output);
+        chest(VPUBlocks.EMERALD_CHEST, VPUBlocks.IRON_CHEST, Items.EMERALD, output);
+        chest(VPUBlocks.DIAMOND_CHEST, VPUBlocks.EMERALD_CHEST, Items.DIAMOND, output);
+        netheriteSmithing(output, VPUBlocks.DIAMOND_CHEST.asItem(), RecipeCategory.DECORATIONS, VPUBlocks.NETHERITE_CHEST.asItem());
+
+        chestUpgrade(VPUItems.IRON_CHEST_UPGRADE, Items.IRON_INGOT, output);
+        chestUpgrade(VPUItems.EMERALD_CHEST_UPGRADE, Items.EMERALD, output);
+        chestUpgrade(VPUItems.DIAMOND_CHEST_UPGRADE, Items.DIAMOND, output);
+        SmithingTransformRecipeBuilder.smithing(
+                        Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE),
+                        Ingredient.of(ItemTags.PLANKS),
+                        Ingredient.of(Items.NETHERITE_INGOT),
+                        RecipeCategory.MISC, VPUItems.NETHERITE_CHEST_UPGRADE.asItem())
+                .unlocks("has_netherite_ingot", has(Items.NETHERITE_INGOT))
+                .save(output, Vanillaplusutils.id("netherite_chest_upgrade_smithing"));
 
         shaped(RecipeCategory.DECORATIONS, VPUBlocks.SCONCE, 4)
                 .pattern("NIN").pattern(" I ")
@@ -157,6 +175,22 @@ public class VPURecipeProvider extends FabricRecipeProvider {
             stonecutterResultFromBase(output, RecipeCategory.BUILDING_BLOCKS, slab, fullBlock, 2);
         });
         VPUBlocks.WOOD_WALLS.forEach((wall, planks) -> woodWall(wall, planks, output));
+    }
+
+    private static void chest(ItemLike chest, ItemLike previous, ItemLike material, RecipeOutput output) {
+        shaped(RecipeCategory.DECORATIONS, chest)
+                .pattern("MMM").pattern("MCM").pattern("MMM")
+                .define('M', material)
+                .define('C', previous)
+                .unlockedBy(getHasName(previous), has(previous)).save(output);
+    }
+
+    private static void chestUpgrade(ItemLike upgrade, ItemLike material, RecipeOutput output) {
+        shaped(RecipeCategory.MISC, upgrade)
+                .pattern("MMM").pattern("MPM").pattern("MMM")
+                .define('M', material)
+                .define('P', ItemTags.PLANKS)
+                .unlockedBy(getHasName(material), has(material)).save(output);
     }
 
     private static void paxel(ItemLike paxel, ItemLike axe, ItemLike pickaxe, ItemLike shovel, RecipeOutput output) {

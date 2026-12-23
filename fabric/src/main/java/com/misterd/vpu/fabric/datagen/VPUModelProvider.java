@@ -98,6 +98,12 @@ public class VPUModelProvider extends FabricModelProvider {
                         .select(Direction.WEST, variant(side, VariantProperties.Rotation.R270))));
     }
 
+    private void createChest(BlockModelGenerators gen, Block chest, Block particle) {
+        ResourceLocation model = ModelTemplates.PARTICLE_ONLY.create(chest, TextureMapping.particle(particle), gen.modelOutput);
+        gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(chest, Variant.variant().with(VariantProperties.MODEL, model)));
+        gen.delegateItemModel(chest, ResourceLocation.withDefaultNamespace("item/chest"));
+    }
+
     @Override
     public void generateBlockStateModels(BlockModelGenerators gen) {
         gen.createTrivialCube(VPUBlocks.CHARCOAL_BLOCK.asBlock());
@@ -106,6 +112,10 @@ public class VPUModelProvider extends FabricModelProvider {
         gen.delegateItemModel(VPUBlocks.SCONCE.asBlock(), Vanillaplusutils.id("block/sconce"));
         createHopper(gen, VPUBlocks.FILTERED_HOPPER.asBlock());
         createHopper(gen, VPUBlocks.FAST_HOPPER.asBlock());
+        createChest(gen, VPUBlocks.IRON_CHEST.asBlock(), Blocks.IRON_BLOCK);
+        createChest(gen, VPUBlocks.EMERALD_CHEST.asBlock(), Blocks.EMERALD_BLOCK);
+        createChest(gen, VPUBlocks.DIAMOND_CHEST.asBlock(), Blocks.DIAMOND_BLOCK);
+        createChest(gen, VPUBlocks.NETHERITE_CHEST.asBlock(), Blocks.NETHERITE_BLOCK);
         VPUBlocks.EFFIGIES.values().forEach(effigy -> gen.delegateItemModel(effigy.asBlock(), ModelLocationUtils.getModelLocation(effigy.asBlock())));
         VPUBlocks.WOOD_VERTICAL_SLABS.forEach((slab, fullBlock) -> createVerticalSlab(gen, slab.asBlock(), fullBlock));
         VPUBlocks.STONE_VERTICAL_SLABS.forEach((slab, fullBlock) -> createVerticalSlab(gen, slab.asBlock(), fullBlock));
@@ -118,6 +128,10 @@ public class VPUModelProvider extends FabricModelProvider {
         gen.generateFlatItem(VPUBlocks.FAST_HOPPER.asItem(), ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(VPUItems.COAL_BITS.asItem(), ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(VPUItems.CHARCOAL_BITS.asItem(), ModelTemplates.FLAT_ITEM);
+        gen.generateFlatItem(VPUItems.IRON_CHEST_UPGRADE.asItem(), ModelTemplates.FLAT_ITEM);
+        gen.generateFlatItem(VPUItems.EMERALD_CHEST_UPGRADE.asItem(), ModelTemplates.FLAT_ITEM);
+        gen.generateFlatItem(VPUItems.DIAMOND_CHEST_UPGRADE.asItem(), ModelTemplates.FLAT_ITEM);
+        gen.generateFlatItem(VPUItems.NETHERITE_CHEST_UPGRADE.asItem(), ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(VPUItems.OBSIDIAN_BOAT.asItem(), ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(VPUItems.OBSIDIAN_CHEST_BOAT.asItem(), ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(VPUItems.STONE_PAXEL.asItem(), ModelTemplates.FLAT_HANDHELD_ITEM);

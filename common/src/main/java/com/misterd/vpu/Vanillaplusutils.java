@@ -3,6 +3,7 @@ package com.misterd.vpu;
 import com.misterd.vpu.block.VPUBlocks;
 import com.misterd.vpu.blockentity.VPUBlockEntities;
 import com.misterd.vpu.entity.VPUEntities;
+import com.misterd.vpu.event.ChestUpgradeEvents;
 import com.misterd.vpu.event.EffigyEvents;
 import com.misterd.vpu.event.NameTagEvents;
 import com.misterd.vpu.event.SpawnerEvents;
@@ -76,6 +77,7 @@ public class Vanillaplusutils {
             VPUCreativeTabs.register();
         });
 
+        ChestUpgradeEvents.register();
         EffigyEvents.register();
         NameTagEvents.register();
         SpawnerEvents.register();

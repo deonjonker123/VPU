@@ -1,11 +1,14 @@
 package com.misterd.vpu.client;
 
 import com.misterd.vpu.block.VPUBlocks;
+import com.misterd.vpu.blockentity.VPUBlockEntities;
+import com.misterd.vpu.blockentity.client.TieredChestRenderer;
 import com.misterd.vpu.entity.VPUEntities;
 import com.misterd.vpu.entity.client.ObsidianBoatRenderer;
 import com.misterd.vpu.gui.VPUMenuTypes;
 import com.misterd.vpu.gui.custom.FilteredHopperScreen;
 import com.misterd.vpu.gui.custom.NameTagScreen;
+import com.misterd.vpu.gui.custom.TieredChestScreen;
 import net.blay09.mods.balm.client.BalmClientRegistrars;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
@@ -16,11 +19,15 @@ public class VanillaplusutilsClient {
     public static void initialize(BalmClientRegistrars registrars) {
         VPUKeyMappings.register();
 
-        registrars.menuScreens(registrar -> registrar.register(VPUMenuTypes.FILTERED_HOPPER_MENU, FilteredHopperScreen::new));
+        registrars.menuScreens(registrar -> {
+            registrar.register(VPUMenuTypes.FILTERED_HOPPER_MENU, FilteredHopperScreen::new);
+            registrar.register(VPUMenuTypes.TIERED_CHEST_MENU, TieredChestScreen::new);
+        });
         registrars.entityRenderers(registrar -> {
             registrar.register(VPUEntities.OBSIDIAN_BOAT, context -> new ObsidianBoatRenderer<>(context, false));
             registrar.register(VPUEntities.OBSIDIAN_CHEST_BOAT, context -> new ObsidianBoatRenderer<>(context, true));
         });
+        registrars.blockEntityRenderers(registrar -> registrar.register("tiered_chest", VPUBlockEntities.TIERED_CHEST_BE, TieredChestRenderer::new));
         registrars.blockRenderTypes(registrar -> {
             registrar.setRenderLayer(VPUBlocks.FILTERED_HOPPER, RenderType.cutoutMipped());
             registrar.setRenderLayer(VPUBlocks.FAST_HOPPER, RenderType.cutoutMipped());

@@ -16,6 +16,11 @@ public class VPUCreativeTabs {
                         output.accept(VPUBlocks.KILN);
                         output.accept(VPUBlocks.FILTERED_HOPPER);
                         output.accept(VPUBlocks.FAST_HOPPER);
+                        VPUBlocks.CHESTS.values().forEach(output::accept);
+                        output.accept(VPUItems.IRON_CHEST_UPGRADE);
+                        output.accept(VPUItems.EMERALD_CHEST_UPGRADE);
+                        output.accept(VPUItems.DIAMOND_CHEST_UPGRADE);
+                        output.accept(VPUItems.NETHERITE_CHEST_UPGRADE);
                         output.accept(VPUBlocks.CHARCOAL_BLOCK);
                         output.accept(VPUItems.COAL_BITS);
                         output.accept(VPUItems.CHARCOAL_BITS);

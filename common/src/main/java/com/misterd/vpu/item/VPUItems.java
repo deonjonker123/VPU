@@ -3,8 +3,10 @@ package com.misterd.vpu.item;
 import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.entity.VPUEntities;
 import com.misterd.vpu.item.custom.BuildersTrowelItem;
+import com.misterd.vpu.item.custom.ChestUpgradeItem;
 import com.misterd.vpu.item.custom.ObsidianBoatItem;
 import com.misterd.vpu.item.custom.PaxelItem;
+import com.misterd.vpu.util.ChestTier;
 import net.blay09.mods.balm.world.item.DeferredItem;
 import net.minecraft.world.item.*;
 
@@ -14,6 +16,18 @@ public class VPUItems {
     public static final DeferredItem COAL_BITS = registerItem("coal_bits", Item::new);
 
     public static final DeferredItem CHARCOAL_BITS = registerItem("charcoal_bits", Item::new);
+
+    public static final DeferredItem IRON_CHEST_UPGRADE = registerItem("iron_chest_upgrade",
+            p -> new ChestUpgradeItem(ChestTier.IRON, p));
+
+    public static final DeferredItem EMERALD_CHEST_UPGRADE = registerItem("emerald_chest_upgrade",
+            p -> new ChestUpgradeItem(ChestTier.EMERALD, p));
+
+    public static final DeferredItem DIAMOND_CHEST_UPGRADE = registerItem("diamond_chest_upgrade",
+            p -> new ChestUpgradeItem(ChestTier.DIAMOND, p));
+
+    public static final DeferredItem NETHERITE_CHEST_UPGRADE = registerItem("netherite_chest_upgrade",
+            p -> new ChestUpgradeItem(ChestTier.NETHERITE, p.fireResistant()));
 
     public static final DeferredItem OBSIDIAN_BOAT = registerItem("obsidian_boat",
             p -> new ObsidianBoatItem(() -> VPUEntities.OBSIDIAN_BOAT.value(), p.stacksTo(1).fireResistant()));

@@ -2,10 +2,7 @@ package com.misterd.vpu.blockentity;
 
 import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.block.VPUBlocks;
-import com.misterd.vpu.blockentity.custom.EffigyBlockEntity;
-import com.misterd.vpu.blockentity.custom.FastHopperBlockEntity;
-import com.misterd.vpu.blockentity.custom.FilteredHopperBlockEntity;
-import com.misterd.vpu.blockentity.custom.KilnBlockEntity;
+import com.misterd.vpu.blockentity.custom.*;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
 import java.util.function.Supplier;
@@ -19,6 +16,9 @@ public class VPUBlockEntities {
 
     public static final Supplier<BlockEntityType<FastHopperBlockEntity>> FAST_HOPPER_BE =
             Vanillaplusutils.blockEntityTypes.register("fast_hopper_be", FastHopperBlockEntity::new, VPUBlocks.FAST_HOPPER).asSupplier();
+
+    public static final Supplier<BlockEntityType<TieredChestBlockEntity>> TIERED_CHEST_BE =
+            Vanillaplusutils.blockEntityTypes.register("tiered_chest_be", TieredChestBlockEntity::new, VPUBlocks.CHESTS.values()).asSupplier();
 
     public static final Supplier<BlockEntityType<EffigyBlockEntity>> EFFIGY_BE =
             Vanillaplusutils.blockEntityTypes.register("effigy_be", EffigyBlockEntity::new,
