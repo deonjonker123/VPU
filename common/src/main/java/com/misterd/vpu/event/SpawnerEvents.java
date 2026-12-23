@@ -1,5 +1,6 @@
 package com.misterd.vpu.event;
 
+import com.misterd.vpu.advancement.VPUAdvancements;
 import com.misterd.vpu.util.SpawnerUpgrade;
 import net.blay09.mods.balm.api.Balm;
 import net.blay09.mods.balm.api.event.UseBlockEvent;
@@ -45,8 +46,11 @@ public class SpawnerEvents {
             applyUpgrade(serverLevel, pos, spawner, tag);
             if (breath) {
                 playEffects(serverLevel, pos, SoundEvents.BOTTLE_EMPTY, ParticleTypes.WITCH);
+                VPUAdvancements.award(player, VPUAdvancements.SPAWNER_UPGRADE);
+                if (SpawnerUpgrade.getLevel(tag) == SpawnerUpgrade.MAX_LEVEL) VPUAdvancements.award(player, VPUAdvancements.SPAWNER_MAX);
             } else {
                 playEffects(serverLevel, pos, SoundEvents.COMPARATOR_CLICK, DustParticleOptions.REDSTONE);
+                VPUAdvancements.award(player, VPUAdvancements.SPAWNER_REDSTONE);
             }
             stack.consume(1, player);
             if (breath && !player.hasInfiniteMaterials()) player.getInventory().placeItemBackInInventory(new ItemStack(Items.GLASS_BOTTLE));

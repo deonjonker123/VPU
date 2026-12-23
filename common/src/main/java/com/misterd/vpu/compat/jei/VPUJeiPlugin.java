@@ -28,19 +28,21 @@ public class VPUJeiPlugin implements IModPlugin {
     @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
         IGuiHelper guiHelper = registration.getJeiHelpers().getGuiHelper();
-        registration.addRecipeCategories(new CatalystCategory(guiHelper), new EffigyCategory(guiHelper));
+        registration.addRecipeCategories(new CatalystCategory(guiHelper), new EffigyCategory(guiHelper), new SpawnerCategory(guiHelper));
     }
 
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
         registration.addRecipes(CatalystCategory.TYPE, Catalysts.ALL);
         registration.addRecipes(EffigyCategory.TYPE, List.of(EffigyType.values()));
+        registration.addRecipes(SpawnerCategory.TYPE, List.of(SpawnerRecipe.values()));
     }
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addRecipeCatalyst(new ItemStack(Items.ENCHANTING_TABLE), CatalystCategory.TYPE);
         registration.addRecipeCatalyst(new ItemStack(Items.MOSSY_COBBLESTONE), EffigyCategory.TYPE);
+        registration.addRecipeCatalyst(new ItemStack(Items.SPAWNER), SpawnerCategory.TYPE);
     }
 
     @Override

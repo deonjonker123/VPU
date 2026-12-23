@@ -1,5 +1,6 @@
 package com.misterd.vpu.event;
 
+import com.misterd.vpu.advancement.VPUAdvancements;
 import com.misterd.vpu.block.VPUBlocks;
 import com.misterd.vpu.block.custom.EffigyBlock;
 import com.misterd.vpu.tag.VPUBlockTags;
@@ -38,6 +39,7 @@ public class EffigyEvents {
             level.setBlockAndUpdate(pos, effigy.getCarvedState(level, pos, facing));
             level.playSound(null, pos, SoundEvents.PUMPKIN_CARVE, SoundSource.BLOCKS, 1.0F, 1.0F);
             stack.consume(1, player);
+            VPUAdvancements.award(player, VPUAdvancements.EFFIGY);
         }
 
         event.setResult(InteractionResult.sidedSuccess(level.isClientSide));

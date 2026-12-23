@@ -1,6 +1,7 @@
 package com.misterd.vpu.network;
 
 import com.misterd.vpu.Vanillaplusutils;
+import com.misterd.vpu.advancement.VPUAdvancements;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -33,5 +34,6 @@ public record NameTagNamePacket(String name) implements CustomPacketPayload {
         if (!stack.is(Items.NAME_TAG) || StringUtil.isBlank(name)) return;
 
         stack.set(DataComponents.CUSTOM_NAME, Component.literal(name));
+        VPUAdvancements.award(player, VPUAdvancements.NAME_TAG);
     }
 }

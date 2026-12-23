@@ -17,6 +17,7 @@ public class DataGenerators implements DataGeneratorEntrypoint {
         pack.addProvider(VPUEntityTagsProvider::new);
         pack.addProvider(VPULootTableProvider::new);
         pack.addProvider(VPURecipeProvider::new);
+        pack.addProvider(VPUAdvancementProvider::new);
         pack.addProvider(VPUCobblemonProvider::new);
         pack.addProvider(VPUBackportProvider::new);
     }

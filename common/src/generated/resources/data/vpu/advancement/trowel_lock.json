@@ -1,0 +1,26 @@
+{
+  "parent": "vpu:trowel_row",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.vpu.trowel_lock.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:iron_bars"
+    },
+    "title": {
+      "translate": "advancements.vpu.trowel_lock.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

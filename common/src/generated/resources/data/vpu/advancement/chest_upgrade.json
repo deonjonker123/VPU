@@ -1,0 +1,26 @@
+{
+  "parent": "vpu:root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.vpu.chest_upgrade.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "vpu:iron_chest_upgrade"
+    },
+    "title": {
+      "translate": "advancements.vpu.chest_upgrade.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

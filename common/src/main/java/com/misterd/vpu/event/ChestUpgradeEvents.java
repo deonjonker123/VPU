@@ -1,5 +1,6 @@
 package com.misterd.vpu.event;
 
+import com.misterd.vpu.advancement.VPUAdvancements;
 import com.misterd.vpu.item.custom.ChestUpgradeItem;
 import net.blay09.mods.balm.api.Balm;
 import net.blay09.mods.balm.api.event.UseBlockEvent;
@@ -67,6 +68,7 @@ public class ChestUpgradeEvents {
         upgradeContainers(level, containers, upgradedBlock, player);
         level.playSound(null, pos, SoundEvents.SMITHING_TABLE_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
         if (!player.hasInfiniteMaterials()) consume(player, stack, upgrade, cost);
+        VPUAdvancements.award(player, VPUAdvancements.CHEST_UPGRADE);
     }
 
     private static List<RandomizableContainerBlockEntity> getContainers(ServerLevel level, BlockPos pos) {

@@ -1,5 +1,6 @@
 package com.misterd.vpu.mixin;
 
+import com.misterd.vpu.advancement.VPUAdvancements;
 import com.misterd.vpu.villager.RerollableDataSlot;
 import com.misterd.vpu.villager.RerollableVillager;
 import com.misterd.vpu.villager.TradeReroll;
@@ -68,6 +69,7 @@ public abstract class MerchantMenuMixin extends AbstractContainerMenu implements
         if (id == TradeReroll.REROLL_BUTTON_ID) {
             villager.vpu$rerollTrades(vpu$locks.get());
             slotsChanged(tradeContainer);
+            VPUAdvancements.award(player, VPUAdvancements.REROLL_TRADES);
             return true;
         }
 

@@ -1,0 +1,27 @@
+{
+  "parent": "vpu:spawner_upgrade",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.vpu.spawner_max.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "minecraft:spawner"
+    },
+    "title": {
+      "translate": "advancements.vpu.spawner_max.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

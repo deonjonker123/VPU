@@ -1,0 +1,26 @@
+{
+  "parent": "vpu:root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.vpu.trowel_row.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "vpu:builders_trowel"
+    },
+    "title": {
+      "translate": "advancements.vpu.trowel_row.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,5 +1,6 @@
 package com.misterd.vpu.mixin;
 
+import com.misterd.vpu.advancement.VPUAdvancements;
 import com.misterd.vpu.enchantment.CatalystContainer;
 import com.misterd.vpu.enchantment.CatalystMenu;
 import com.misterd.vpu.enchantment.CatalystSlot;
@@ -147,6 +148,7 @@ public abstract class EnchantmentMenuMixin extends AbstractContainerMenu impleme
             if (vpu$getActiveEnchantment(level.registryAccess()).isEmpty()) return;
             vpu$catalysts.getItem(0).consume(Catalysts.getCost(id), player);
             vpu$catalysts.setChanged();
+            VPUAdvancements.award(player, VPUAdvancements.CATALYST);
         });
     }
 
@@ -161,6 +163,7 @@ public abstract class EnchantmentMenuMixin extends AbstractContainerMenu impleme
             enchantmentSeed.set(player.getEnchantmentSeed());
             enchantSlots.setChanged();
             level.playSound(null, pos, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1.0F, 1.0F);
+            VPUAdvancements.award(player, VPUAdvancements.REROLL_ENCHANTMENTS);
         });
         return true;
     }

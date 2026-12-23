@@ -1,0 +1,26 @@
+{
+  "parent": "vpu:root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.vpu.effigy.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "vpu:zombie_effigy"
+    },
+    "title": {
+      "translate": "advancements.vpu.effigy.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

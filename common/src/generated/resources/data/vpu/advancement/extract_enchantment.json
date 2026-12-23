@@ -1,0 +1,26 @@
+{
+  "parent": "vpu:reroll_enchantments",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.vpu.extract_enchantment.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:grindstone"
+    },
+    "title": {
+      "translate": "advancements.vpu.extract_enchantment.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

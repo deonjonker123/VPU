@@ -1,5 +1,6 @@
 package com.misterd.vpu.item.custom;
 
+import com.misterd.vpu.advancement.VPUAdvancements;
 import com.misterd.vpu.item.VPUDataComponents;
 import com.misterd.vpu.util.TrowelRow;
 import net.minecraft.ChatFormatting;
@@ -97,6 +98,7 @@ public class BuildersTrowelItem extends Item {
         }
         if (placed.isEmpty()) return InteractionResult.FAIL;
 
+        if (placed.size() > 1) VPUAdvancements.award(player, VPUAdvancements.TROWEL_ROW);
         SoundType sound = level.getBlockState(placed.getFirst()).getSoundType();
         player.playNotifySound(sound.getPlaceSound(), SoundSource.BLOCKS, (sound.getVolume() + 1.0F) / 2.0F, sound.getPitch() * 0.8F);
         return InteractionResult.CONSUME;

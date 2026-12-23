@@ -1,6 +1,7 @@
 package com.misterd.vpu.event;
 
 import com.misterd.vpu.Vanillaplusutils;
+import com.misterd.vpu.advancement.VPUAdvancements;
 import com.misterd.vpu.enchantment.VPUEnchantments;
 import com.misterd.vpu.tag.VPUEntityTags;
 import net.minecraft.core.registries.Registries;
@@ -15,13 +16,16 @@ public class Reaping {
 
     public static void onDropLoot(LivingEntity entity, DamageSource source) {
         ItemStack weapon = source.getWeaponItem();
-        if (weapon == null || !(source.getEntity() instanceof Player) || entity.getType().is(VPUEntityTags.REAPING_BLACKLIST)) return;
+        if (weapon == null || !(source.getEntity() instanceof Player player) || entity.getType().is(VPUEntityTags.REAPING_BLACKLIST)) return;
 
         int level = getLevel(entity, weapon);
         if (level <= 0 || entity.getRandom().nextDouble() >= level * Vanillaplusutils.config().reapingChancePerLevel) return;
 
         SpawnEggItem egg = SpawnEggItem.byId(entity.getType());
-        if (egg != null) entity.spawnAtLocation(egg);
+        if (egg == null) return;
+
+        entity.spawnAtLocation(egg);
+        VPUAdvancements.award(player, VPUAdvancements.REAPING);
     }
 
     private static int getLevel(LivingEntity entity, ItemStack weapon) {

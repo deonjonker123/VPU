@@ -1,5 +1,6 @@
 package com.misterd.vpu.enchantment;
 
+import com.misterd.vpu.advancement.VPUAdvancements;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerLevelAccess;
@@ -50,5 +51,6 @@ public class ExtractionResultSlot extends Slot {
         inputs.setItem(extraction.itemSlot(), remainingItem);
 
         access.execute((level, pos) -> level.levelEvent(LevelEvent.SOUND_GRINDSTONE_USED, pos, 0));
+        VPUAdvancements.award(player, VPUAdvancements.EXTRACT_ENCHANTMENT);
     }
 }

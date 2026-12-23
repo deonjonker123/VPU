@@ -1,6 +1,7 @@
 package com.misterd.vpu.network;
 
 import com.misterd.vpu.Vanillaplusutils;
+import com.misterd.vpu.advancement.VPUAdvancements;
 import com.misterd.vpu.item.custom.BuildersTrowelItem;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -32,5 +33,6 @@ public record TrowelLockPacket(int slot) implements CustomPacketPayload {
         BuildersTrowelItem.toggleSlotLock(stack, slot);
         String message = BuildersTrowelItem.isSlotLocked(stack, slot) ? "message.vpu.builders_trowel.locked" : "message.vpu.builders_trowel.unlocked";
         player.displayClientMessage(Component.translatable(message, slot + 1), true);
+        VPUAdvancements.award(player, VPUAdvancements.TROWEL_LOCK);
     }
 }
