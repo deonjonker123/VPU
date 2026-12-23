@@ -20,7 +20,8 @@
   "client": [
     "EnchantmentScreenMixin",
     "GrindstoneScreenMixin",
-    "MerchantScreenMixin"
+    "MerchantScreenMixin",
+    "MouseHandlerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

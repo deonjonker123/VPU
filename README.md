@@ -18,7 +18,7 @@ Paxels
 
 A trowel that places random blocks from your hotbar
 
-An obsidian boat for lava. It sinks in water, so don't.
+An obsidian boat for lava. It sinks in water.
 
 Set of Emerald gear.
 

@@ -1,9 +1,14 @@
 package com.misterd.vpu.item.custom;
 
+import com.misterd.vpu.item.VPUDataComponents;
+import com.misterd.vpu.util.TrowelRow;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -15,15 +20,37 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class BuildersTrowelItem extends Item {
 
+    public static final int MAX_LENGTH = 9;
+
+    private static final int LENGTH_STEP = 2;
+
     public BuildersTrowelItem(Properties properties) {
         super(properties);
+    }
+
+    public static int getLength(ItemStack stack) {
+        return stack.getOrDefault(VPUDataComponents.TROWEL_LENGTH.value(), 1);
+    }
+
+    public static void changeLength(ItemStack stack, boolean longer) {
+        int length = getLength(stack) + (longer ? LENGTH_STEP : -LENGTH_STEP);
+        stack.set(VPUDataComponents.TROWEL_LENGTH.value(), Mth.clamp(length, 1, MAX_LENGTH));
+    }
+
+    public static int getAvailableBlocks(Player player) {
+        List<ItemStack> blocks = getHotbarBlocks(player.getInventory(), true);
+        if (!blocks.isEmpty() && player.hasInfiniteMaterials()) return MAX_LENGTH;
+        return blocks.stream().mapToInt(ItemStack::getCount).sum();
     }
 
     @Override
@@ -31,34 +58,59 @@ public class BuildersTrowelItem extends Item {
         Player player = context.getPlayer();
         if (player == null) return InteractionResult.PASS;
 
-        List<ItemStack> blocks = getHotbarBlocks(player.getInventory());
-        if (blocks.isEmpty()) return InteractionResult.PASS;
+        ItemStack trowel = context.getItemInHand();
+        int length = getLength(trowel);
+        boolean row = length > 1;
+        if (getHotbarBlocks(player.getInventory(), row).isEmpty()) return InteractionResult.PASS;
 
         Level level = context.getLevel();
         if (level.isClientSide) return InteractionResult.SUCCESS;
 
-        ItemStack chosen = pickRandom(blocks, level.getRandom());
+        InteractionHand hand = context.getHand();
         BlockHitResult hit = new BlockHitResult(context.getClickLocation(), context.getClickedFace(), context.getClickedPos(), context.isInside());
-        BlockPlaceContext placeContext = new BlockPlaceContext(player, context.getHand(), chosen, hit);
-
-        InteractionResult result = ((BlockItem) chosen.getItem()).place(placeContext);
-        if (result.consumesAction()) {
-            SoundType sound = level.getBlockState(placeContext.getClickedPos()).getSoundType();
-            player.playNotifySound(sound.getPlaceSound(), SoundSource.BLOCKS, (sound.getVolume() + 1.0F) / 2.0F, sound.getPitch() * 0.8F);
+        List<BlockPos> placed = new ArrayList<>();
+        if (row) {
+            new TrowelRow(player, hand, trowel, hit).visit(length, target -> placeRandomBlock(level, player, hand, target, true, placed));
+        } else {
+            placeRandomBlock(level, player, hand, hit, false, placed);
         }
-        return result;
+        if (placed.isEmpty()) return InteractionResult.FAIL;
+
+        SoundType sound = level.getBlockState(placed.getFirst()).getSoundType();
+        player.playNotifySound(sound.getPlaceSound(), SoundSource.BLOCKS, (sound.getVolume() + 1.0F) / 2.0F, sound.getPitch() * 0.8F);
+        return InteractionResult.CONSUME;
     }
 
-    private static List<ItemStack> getHotbarBlocks(Inventory inventory) {
+    private static boolean placeRandomBlock(Level level, Player player, InteractionHand hand, BlockHitResult hit, boolean row, List<BlockPos> placed) {
+        ItemStack chosen = pickRandom(getHotbarBlocks(player.getInventory(), row), level.getRandom());
+        if (chosen == null) return false;
+
+        BlockPlaceContext context = new BlockPlaceContext(player, hand, chosen, hit);
+        BlockPos pos = context.getClickedPos();
+        if (row && !pos.equals(hit.getBlockPos())) return false;
+        if (!level.mayInteract(player, pos)) return false;
+
+        return chosen.useOn(context).consumesAction() && placed.add(pos);
+    }
+
+    private static List<ItemStack> getHotbarBlocks(Inventory inventory, boolean row) {
         List<ItemStack> blocks = new ArrayList<>();
         for (int slot = 0; slot < Inventory.getSelectionSize(); slot++) {
             ItemStack stack = inventory.getItem(slot);
-            if (stack.getItem() instanceof BlockItem) blocks.add(stack);
+            if (stack.getItem() instanceof BlockItem item && (!row || isRowBlock(item))) blocks.add(stack);
         }
         return blocks;
     }
 
+    private static boolean isRowBlock(BlockItem item) {
+        BlockState state = item.getBlock().defaultBlockState();
+        return !state.hasBlockEntity() && !state.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF);
+    }
+
+    @Nullable
     private static ItemStack pickRandom(List<ItemStack> blocks, RandomSource random) {
+        if (blocks.isEmpty()) return null;
+
         int roll = random.nextInt(blocks.stream().mapToInt(ItemStack::getCount).sum());
         for (ItemStack stack : blocks) {
             roll -= stack.getCount();
@@ -71,5 +123,7 @@ public class BuildersTrowelItem extends Item {
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, context, tooltip, flag);
         tooltip.add(Component.translatable("tooltip.vpu.builders_trowel").withStyle(ChatFormatting.GOLD));
+        tooltip.add(Component.translatable("tooltip.vpu.builders_trowel.length", getLength(stack)).withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable("tooltip.vpu.builders_trowel.scroll").withStyle(ChatFormatting.DARK_GRAY));
     }
 }

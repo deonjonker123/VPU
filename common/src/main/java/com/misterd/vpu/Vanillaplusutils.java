@@ -10,11 +10,13 @@ import com.misterd.vpu.event.SpawnerEvents;
 import com.misterd.vpu.gui.VPUMenuTypes;
 import com.misterd.vpu.item.VPUArmorMaterials;
 import com.misterd.vpu.item.VPUCreativeTabs;
+import com.misterd.vpu.item.VPUDataComponents;
 import com.misterd.vpu.item.VPUItems;
 import com.misterd.vpu.network.VPUNetwork;
 import net.blay09.mods.balm.api.Balm;
 import net.blay09.mods.balm.core.BalmRegistrar;
 import net.blay09.mods.balm.core.BalmRegistrars;
+import net.blay09.mods.balm.core.component.BalmDataComponentTypeRegistrar;
 import net.blay09.mods.balm.world.entity.BalmEntityTypeRegistrar;
 import net.blay09.mods.balm.world.inventory.BalmMenuTypeRegistrar;
 import net.blay09.mods.balm.world.item.BalmCreativeModeTabRegistrar;
@@ -33,6 +35,7 @@ public class Vanillaplusutils {
     public static BalmEntityTypeRegistrar entityTypes;
     public static BalmMenuTypeRegistrar menuTypes;
     public static BalmRegistrar.Scoped<ArmorMaterial> armorMaterials;
+    public static BalmDataComponentTypeRegistrar dataComponents;
     public static BalmItemRegistrar items;
     public static BalmCreativeModeTabRegistrar creativeTabs;
 
@@ -67,6 +70,10 @@ public class Vanillaplusutils {
         registrars.registrar(Registries.ARMOR_MATERIAL, registrar -> {
             armorMaterials = registrar;
             VPUArmorMaterials.register();
+        });
+        registrars.dataComponentTypes(registrar -> {
+            dataComponents = registrar;
+            VPUDataComponents.register();
         });
         registrars.items(registrar -> {
             items = registrar;

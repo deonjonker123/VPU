@@ -1,0 +1,15 @@
+package com.misterd.vpu.item;
+
+import com.misterd.vpu.Vanillaplusutils;
+import com.misterd.vpu.item.custom.BuildersTrowelItem;
+import com.mojang.serialization.Codec;
+import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.network.codec.ByteBufCodecs;
+
+public class VPUDataComponents {
+    public static final Holder<DataComponentType<Integer>> TROWEL_LENGTH = Vanillaplusutils.dataComponents.register("trowel_length",
+            Codec.intRange(1, BuildersTrowelItem.MAX_LENGTH), ByteBufCodecs.VAR_INT).asHolder();
+
+    public static void register() {}
+}

@@ -18,6 +18,7 @@ public class VanillaplusutilsClient {
 
     public static void initialize(BalmClientRegistrars registrars) {
         VPUKeyMappings.register();
+        TrowelPreview.register();
 
         registrars.menuScreens(registrar -> {
             registrar.register(VPUMenuTypes.FILTERED_HOPPER_MENU, FilteredHopperScreen::new);

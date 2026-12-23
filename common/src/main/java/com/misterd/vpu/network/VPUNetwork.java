@@ -6,5 +6,7 @@ public class VPUNetwork {
     public static void register() {
         Balm.networking().registerServerboundPacket(NameTagNamePacket.TYPE, NameTagNamePacket.class,
                 NameTagNamePacket.STREAM_CODEC, NameTagNamePacket::handle);
+        Balm.networking().registerServerboundPacket(TrowelLengthPacket.TYPE, TrowelLengthPacket.class,
+                TrowelLengthPacket.STREAM_CODEC, TrowelLengthPacket::handle);
     }
 }
