@@ -6,13 +6,17 @@
   "mixins": [
     "BaseSpawnerMixin",
     "BoatMixin",
+    "EnchantmentMenuMixin",
     "EntityMixin",
+    "GrindstoneMenuMixin",
     "HopperBlockEntityAccessor",
     "LivingEntityMixin",
     "PotionItemMixin",
     "SpawnerBlockMixin"
   ],
   "client": [
+    "EnchantmentScreenMixin",
+    "GrindstoneScreenMixin"
   ],
   "injectors": {
     "defaultRequire": 1

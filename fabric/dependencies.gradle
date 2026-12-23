@@ -6,4 +6,5 @@ dependencies {
 
     modCompileOnly("maven.modrinth:jade:${libs.versions.jade.get()}+fabric")
     modLocalRuntime("maven.modrinth:jade:${libs.versions.jade.get()}+fabric")
+    modCompileOnly(libs.jeiCommonApiIntermediary)
 }

@@ -5,4 +5,5 @@ dependencies {
     implementation(libs.kumaCommon)
 
     compileOnly("maven.modrinth:jade:${libs.versions.jade.get()}+neoforge")
+    compileOnly(libs.jeiCommonApi)
 }

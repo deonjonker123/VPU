@@ -6,4 +6,6 @@ dependencies {
 
     compileOnly("maven.modrinth:jade:${libs.versions.jade.get()}+neoforge")
     runtimeOnly("maven.modrinth:jade:${libs.versions.jade.get()}+neoforge")
+    compileOnly(libs.jeiCommonApi)
+    runtimeOnly(libs.jeiNeoForge)
 }

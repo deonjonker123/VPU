@@ -7,6 +7,7 @@ fabricApi = "0.116.19+1.21.1"
 fabricLoader = "0.20.1"
 kuma = "21.0.8+1.21"
 jade = "15.10.5"
+jei = "19.21.0.247"
 
 [libraries]
 minecraft = { module = "com.mojang:minecraft", version.ref = "minecraft" }
@@ -19,6 +20,10 @@ balmFabric = { module = "net.blay09.mods:balm-fabric", version.ref = "balm" }
 kumaCommon = { module = "net.blay09.mods:kuma-api-common", version.ref = "kuma" }
 kumaNeoForge = { module = "net.blay09.mods:kuma-api-neoforge", version.ref = "kuma" }
 kumaFabric = { module = "net.blay09.mods:kuma-api-fabric", version.ref = "kuma" }
+
+jeiCommonApi = { module = "mezz.jei:jei-1.21.1-common-api", version.ref = "jei" }
+jeiCommonApiIntermediary = { module = "mezz.jei:jei-1.21.1-common-api-intermediary", version.ref = "jei" }
+jeiNeoForge = { module = "mezz.jei:jei-1.21.1-neoforge", version.ref = "jei" }
 
 neoForm = { module = "net.neoforged:neoform", version.ref = "neoForm" }
 neoForge = { module = "net.neoforged:neoforge", version.ref = "neoForge" }

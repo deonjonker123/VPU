@@ -26,6 +26,7 @@ public class VanillaplusutilsConfig {
         @Comment("How many of its mobs an effigy allows within the cap radius")
         public int mobCap = 12;
 
+        @Synced
         @Comment("How many effigies work on one pole")
         public int maxEffigiesPerPole = 4;
 
@@ -38,15 +39,19 @@ public class VanillaplusutilsConfig {
         @Comment("Ticks between spawn attempts")
         public int ticksBetweenSpawns = 60;
 
+        @Synced
         @Comment("Chance for a zombie effigy to spawn a husk in deserts and badlands (0.0 - 1.0)")
         public double huskChance = 0.3;
 
+        @Synced
         @Comment("Chance for a skeleton effigy to spawn a stray in snowy biomes (0.0 - 1.0)")
         public double strayChance = 0.3;
 
+        @Synced
         @Comment("Chance for a skeleton effigy to spawn a bogged in swamps (0.0 - 1.0)")
         public double boggedChance = 0.3;
 
+        @Synced
         @Comment("Chance for a spider effigy to spawn a cave spider in any biome (0.0 - 1.0)")
         public double caveSpiderChance = 0.05;
     }
