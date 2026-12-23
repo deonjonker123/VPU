@@ -1,6 +1,7 @@
 package com.misterd.vpu.fabric.datagen;
 
 import com.misterd.vpu.Vanillaplusutils;
+import com.misterd.vpu.block.VPUBackportBlocks;
 import com.misterd.vpu.block.VPUBlocks;
 import com.misterd.vpu.block.VPUCobblemonBlocks;
 import com.misterd.vpu.item.VPUItems;
@@ -45,10 +46,15 @@ public class VPUItemTagsProvider extends FabricTagProvider.ItemTagProvider {
         var woodenSlabs = getOrCreateTagBuilder(ItemTags.WOODEN_SLABS);
         VPUBlocks.WOOD_VERTICAL_SLABS.keySet().forEach(slab -> woodenSlabs.add(slab.asItem()));
         VPUCobblemonBlocks.WOOD_VERTICAL_SLABS.keySet().forEach(slab -> woodenSlabs.addOptional(Vanillaplusutils.id(slab)));
+        VPUBackportBlocks.WOOD_VERTICAL_SLABS.keySet().forEach(slab -> woodenSlabs.addOptional(Vanillaplusutils.id(slab)));
 
         var walls = getOrCreateTagBuilder(ItemTags.WALLS);
         VPUBlocks.WOOD_WALLS.keySet().forEach(wall -> walls.add(wall.asItem()));
         VPUCobblemonBlocks.WOOD_WALLS.keySet().forEach(wall -> walls.addOptional(Vanillaplusutils.id(wall)));
+        VPUBackportBlocks.WOOD_WALLS.keySet().forEach(wall -> walls.addOptional(Vanillaplusutils.id(wall)));
+
+        var dampening = getOrCreateTagBuilder(ItemTags.DAMPENS_VIBRATIONS);
+        VPUBackportBlocks.WOOL_VERTICAL_SLABS.keySet().forEach(slab -> dampening.addOptional(Vanillaplusutils.id(slab)));
 
         getOrCreateTagBuilder(ItemTags.NON_FLAMMABLE_WOOD)
                 .add(VPUBlocks.CRIMSON_VERTICAL_SLAB.asItem())

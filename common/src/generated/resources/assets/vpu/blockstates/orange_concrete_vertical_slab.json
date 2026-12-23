@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "type=double": {
+      "model": "minecraft:block/orange_concrete"
+    },
+    "type=east": {
+      "model": "vpu:block/orange_concrete_vertical_slab",
+      "y": 90
+    },
+    "type=north": {
+      "model": "vpu:block/orange_concrete_vertical_slab"
+    },
+    "type=south": {
+      "model": "vpu:block/orange_concrete_vertical_slab",
+      "y": 180
+    },
+    "type=west": {
+      "model": "vpu:block/orange_concrete_vertical_slab",
+      "y": 270
+    }
+  }
+}

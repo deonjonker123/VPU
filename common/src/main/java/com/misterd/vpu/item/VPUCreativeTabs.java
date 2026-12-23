@@ -1,6 +1,7 @@
 package com.misterd.vpu.item;
 
 import com.misterd.vpu.Vanillaplusutils;
+import com.misterd.vpu.block.VPUBackportBlocks;
 import com.misterd.vpu.block.VPUBlocks;
 import com.misterd.vpu.block.VPUCobblemonBlocks;
 import net.minecraft.core.Holder;
@@ -55,8 +56,10 @@ public class VPUCreativeTabs {
                     .displayItems((parameters, output) -> {
                         VPUBlocks.WOOD_VERTICAL_SLABS.keySet().forEach(output::accept);
                         VPUBlocks.STONE_VERTICAL_SLABS.keySet().forEach(output::accept);
+                        VPUBackportBlocks.VERTICAL_SLABS.forEach(output::accept);
                         VPUCobblemonBlocks.VERTICAL_SLABS.forEach(output::accept);
                         VPUBlocks.WOOD_WALLS.keySet().forEach(output::accept);
+                        VPUBackportBlocks.WALLS.forEach(output::accept);
                         VPUCobblemonBlocks.WALLS.forEach(output::accept);
                     })).asHolder();
 

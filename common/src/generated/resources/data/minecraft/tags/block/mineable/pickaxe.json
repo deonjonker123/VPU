@@ -83,6 +83,94 @@
     {
       "id": "vpu:sky_tumblestone_brick_vertical_slab",
       "required": false
+    },
+    {
+      "id": "vpu:sulfur_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "vpu:polished_sulfur_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "vpu:sulfur_brick_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "vpu:cinnabar_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "vpu:polished_cinnabar_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "vpu:cinnabar_brick_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "vpu:white_concrete_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "vpu:orange_concrete_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "vpu:magenta_concrete_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "vpu:light_blue_concrete_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "vpu:yellow_concrete_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "vpu:lime_concrete_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "vpu:pink_concrete_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "vpu:gray_concrete_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "vpu:light_gray_concrete_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "vpu:cyan_concrete_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "vpu:purple_concrete_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "vpu:blue_concrete_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "vpu:brown_concrete_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "vpu:green_concrete_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "vpu:red_concrete_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "vpu:black_concrete_vertical_slab",
+      "required": false
     }
   ]
 }

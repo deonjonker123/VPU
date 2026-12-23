@@ -1,6 +1,7 @@
 package com.misterd.vpu.fabric.datagen;
 
 import com.misterd.vpu.Vanillaplusutils;
+import com.misterd.vpu.block.VPUBackportBlocks;
 import com.misterd.vpu.block.VPUBlocks;
 import com.misterd.vpu.block.VPUCobblemonBlocks;
 import com.misterd.vpu.tag.VPUBlockTags;
@@ -26,6 +27,8 @@ public class VPUBlockTagsProvider extends FabricTagProvider.BlockTagProvider {
         VPUBlocks.WOOD_WALLS.keySet().forEach(wall -> axe.add(wall.asBlock()));
         VPUCobblemonBlocks.WOOD_VERTICAL_SLABS.keySet().forEach(slab -> axe.addOptional(Vanillaplusutils.id(slab)));
         VPUCobblemonBlocks.WOOD_WALLS.keySet().forEach(wall -> axe.addOptional(Vanillaplusutils.id(wall)));
+        VPUBackportBlocks.WOOD_VERTICAL_SLABS.keySet().forEach(slab -> axe.addOptional(Vanillaplusutils.id(slab)));
+        VPUBackportBlocks.WOOD_WALLS.keySet().forEach(wall -> axe.addOptional(Vanillaplusutils.id(wall)));
 
         var pickaxe = getOrCreateTagBuilder(BlockTags.MINEABLE_WITH_PICKAXE);
         pickaxe.add(VPUBlocks.CHARCOAL_BLOCK.asBlock());
@@ -44,6 +47,8 @@ public class VPUBlockTagsProvider extends FabricTagProvider.BlockTagProvider {
 
         VPUBlocks.STONE_VERTICAL_SLABS.keySet().forEach(slab -> pickaxe.add(slab.asBlock()));
         VPUCobblemonBlocks.STONE_VERTICAL_SLABS.keySet().forEach(slab -> pickaxe.addOptional(Vanillaplusutils.id(slab)));
+        VPUBackportBlocks.STONE_VERTICAL_SLABS.keySet().forEach(slab -> pickaxe.addOptional(Vanillaplusutils.id(slab)));
+        VPUBackportBlocks.CONCRETE_VERTICAL_SLABS.keySet().forEach(slab -> pickaxe.addOptional(Vanillaplusutils.id(slab)));
 
         getOrCreateTagBuilder(VPUBlockTags.PAXEL_MINEABLE)
                 .forceAddTag(BlockTags.MINEABLE_WITH_PICKAXE)
@@ -53,6 +58,10 @@ public class VPUBlockTagsProvider extends FabricTagProvider.BlockTagProvider {
         var walls = getOrCreateTagBuilder(BlockTags.WALLS);
         VPUBlocks.WOOD_WALLS.keySet().forEach(wall -> walls.add(wall.asBlock()));
         VPUCobblemonBlocks.WOOD_WALLS.keySet().forEach(wall -> walls.addOptional(Vanillaplusutils.id(wall)));
+        VPUBackportBlocks.WOOD_WALLS.keySet().forEach(wall -> walls.addOptional(Vanillaplusutils.id(wall)));
+
+        var dampening = getOrCreateTagBuilder(BlockTags.DAMPENS_VIBRATIONS);
+        VPUBackportBlocks.WOOL_VERTICAL_SLABS.keySet().forEach(slab -> dampening.addOptional(Vanillaplusutils.id(slab)));
 
         getOrCreateTagBuilder(VPUBlockTags.EFFIGY_CARVABLE)
                 .add(Blocks.STRIPPED_OAK_LOG)

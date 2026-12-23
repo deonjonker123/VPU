@@ -19,6 +19,14 @@
     {
       "id": "vpu:saccharine_vertical_slab",
       "required": false
+    },
+    {
+      "id": "vpu:pale_oak_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "vpu:poplar_vertical_slab",
+      "required": false
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
-  "parent": "minecraft:block/orientable",
+  "parent": "minecraft:block/orientable_with_bottom",
   "textures": {
+    "bottom": "vpu:block/kiln_bottom",
     "front": "vpu:block/kiln_front_on",
     "side": "vpu:block/kiln_side",
     "top": "vpu:block/kiln_top"

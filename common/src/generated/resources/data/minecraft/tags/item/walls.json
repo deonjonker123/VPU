@@ -18,6 +18,14 @@
     {
       "id": "vpu:saccharine_wall",
       "required": false
+    },
+    {
+      "id": "vpu:pale_oak_wall",
+      "required": false
+    },
+    {
+      "id": "vpu:poplar_wall",
+      "required": false
     }
   ]
 }

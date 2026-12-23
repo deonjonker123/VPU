@@ -171,7 +171,7 @@ public class VPUModelProvider extends FabricModelProvider {
     @Override
     public void generateBlockStateModels(BlockModelGenerators gen) {
         gen.createTrivialCube(VPUBlocks.CHARCOAL_BLOCK.asBlock());
-        gen.createFurnace(VPUBlocks.KILN.asBlock(), TexturedModel.ORIENTABLE_ONLY_TOP);
+        gen.createFurnace(VPUBlocks.KILN.asBlock(), TexturedModel.ORIENTABLE);
         gen.delegateItemModel(VPUBlocks.KILN.asBlock(), ModelLocationUtils.getModelLocation(VPUBlocks.KILN.asBlock()));
         gen.delegateItemModel(VPUBlocks.SCONCE.asBlock(), Vanillaplusutils.id("block/sconce"));
         createCopperSconce(gen, WeatherState.UNAFFECTED, Blocks.COPPER_BLOCK);

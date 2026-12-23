@@ -1,5 +1,6 @@
 package com.misterd.vpu;
 
+import com.misterd.vpu.block.VPUBackportBlocks;
 import com.misterd.vpu.block.VPUBlocks;
 import com.misterd.vpu.blockentity.VPUBlockEntities;
 import com.misterd.vpu.entity.VPUEntities;
@@ -54,6 +55,7 @@ public class Vanillaplusutils {
         registrars.blocks(registrar -> {
             blocks = registrar;
             VPUBlocks.register();
+            VPUBackportBlocks.register();
         });
         registrars.blockEntityTypes(registrar -> {
             blockEntityTypes = registrar;
