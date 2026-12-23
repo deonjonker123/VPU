@@ -33,7 +33,7 @@ Cool and useful vanilla plus stuff and things.
 
 **Effigies** - Right-click a stripped log with rotten flesh, a bone, gunpowder or a spider eye to carve one. Stack up to four on mossy cobblestone, keep it dark, and mobs start spawning.
 
-**Spawners** - Pick them up with Silk Touch and upgrade them up to 5 times with Dragon's Breath. Right-click one with a comparator and you can switch it off with redstone.
+**Spawners** - Pick them up with Silk Touch and upgrade them up to 3 times with Dragon's Breath. Right-click one with a comparator and you can switch it off with redstone.
 
 **Reaping** - A new enchantment that gives mobs a chance to drop their spawn egg.
 
