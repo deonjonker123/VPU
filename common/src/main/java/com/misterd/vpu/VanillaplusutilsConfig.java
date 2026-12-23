@@ -12,7 +12,7 @@ public class VanillaplusutilsConfig {
     public boolean fenceAndWallJumping = true;
 
     @Comment("Chance per level of Reaping to drop the killed mob's spawn egg (0.0 - 1.0)")
-    public double reapingChancePerLevel = 0.02;
+    public double reapingChancePerLevel = 0.01;
 
     public Effigies effigies = new Effigies();
 
