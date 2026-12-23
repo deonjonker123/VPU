@@ -9,9 +9,11 @@ import java.util.List;
 
 public enum SpawnerUpgrade {
     NONE(200, 800, 16, 6),
-    FIRST(150, 600, 24, 8),
+    FIRST(160, 600, 24, 8),
     SECOND(100, 400, 32, 12),
-    THIRD(50, 200, 48, 24);
+    THIRD(60, 200, 48, 24),
+    FOURTH(40, 120, 64, 32),
+    FIFTH(20, 60, 64, 32);
 
     private final int minDelay;
     private final int maxDelay;
@@ -43,7 +45,7 @@ public enum SpawnerUpgrade {
         if (upgrade == null || upgrade == NONE) return List.of();
 
         return List.of(
-                Component.translatable("tooltip.vpu.spawner.upgrade", upgrade.ordinal(), THIRD.ordinal()).withStyle(ChatFormatting.LIGHT_PURPLE),
+                Component.translatable("tooltip.vpu.spawner.upgrade", upgrade.ordinal(), FIFTH.ordinal()).withStyle(ChatFormatting.LIGHT_PURPLE),
                 Component.translatable("tooltip.vpu.spawner.delay", seconds(upgrade.minDelay), seconds(upgrade.maxDelay)).withStyle(ChatFormatting.GRAY),
                 Component.translatable("tooltip.vpu.spawner.range", upgrade.playerRange).withStyle(ChatFormatting.GRAY),
                 Component.translatable("tooltip.vpu.spawner.mob_limit", upgrade.maxNearbyMobs).withStyle(ChatFormatting.GRAY)
@@ -56,7 +58,7 @@ public enum SpawnerUpgrade {
 
     @Nullable
     public SpawnerUpgrade next() {
-        return this == THIRD ? null : values()[ordinal() + 1];
+        return this == FIFTH ? null : values()[ordinal() + 1];
     }
 
     public void applyTo(CompoundTag tag) {
