@@ -12,20 +12,21 @@ import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-public record TieredChestMenuProvider(List<ChestBlockEntity> chests) implements BalmMenuProvider<Integer> {
+public record TieredChestMenuProvider(List<? extends RandomizableContainerBlockEntity> chests) implements BalmMenuProvider<Integer> {
 
     private Container getContainer() {
-        return chests.size() == 1 ? chests.getFirst() : new CompoundContainer(chests.getFirst(), chests.getLast());
+        if (chests.size() == 1) return chests.getFirst();
+        return new CompoundContainer(chests.getFirst(), chests.getLast());
     }
 
     @Override
     public Component getDisplayName() {
-        for (ChestBlockEntity chest : chests) {
+        for (RandomizableContainerBlockEntity chest : chests) {
             if (chest.hasCustomName()) return chest.getDisplayName();
         }
         Component name = chests.getFirst().getDisplayName();
@@ -35,7 +36,7 @@ public record TieredChestMenuProvider(List<ChestBlockEntity> chests) implements 
     @Override
     @Nullable
     public AbstractContainerMenu createMenu(int containerId, Inventory inventory, Player player) {
-        for (ChestBlockEntity chest : chests) {
+        for (RandomizableContainerBlockEntity chest : chests) {
             if (!chest.canOpen(player)) return null;
         }
         chests.forEach(chest -> chest.unpackLootTable(player));

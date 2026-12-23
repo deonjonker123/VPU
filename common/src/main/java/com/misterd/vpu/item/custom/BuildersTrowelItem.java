@@ -50,7 +50,9 @@ public class BuildersTrowelItem extends Item {
     public static int getAvailableBlocks(Player player) {
         List<ItemStack> blocks = getHotbarBlocks(player.getInventory(), true);
         if (!blocks.isEmpty() && player.hasInfiniteMaterials()) return MAX_LENGTH;
-        return blocks.stream().mapToInt(ItemStack::getCount).sum();
+        return player.getInventory().items.stream()
+                .filter(stack -> blocks.stream().anyMatch(block -> ItemStack.isSameItemSameComponents(block, stack)))
+                .mapToInt(ItemStack::getCount).sum();
     }
 
     @Override
@@ -82,7 +84,8 @@ public class BuildersTrowelItem extends Item {
     }
 
     private static boolean placeRandomBlock(Level level, Player player, InteractionHand hand, BlockHitResult hit, boolean row, List<BlockPos> placed) {
-        ItemStack chosen = pickRandom(getHotbarBlocks(player.getInventory(), row), level.getRandom());
+        Inventory inventory = player.getInventory();
+        ItemStack chosen = pickRandom(getHotbarBlocks(inventory, row), level.getRandom());
         if (chosen == null) return false;
 
         BlockPlaceContext context = new BlockPlaceContext(player, hand, chosen, hit);
@@ -90,7 +93,20 @@ public class BuildersTrowelItem extends Item {
         if (row && !pos.equals(hit.getBlockPos())) return false;
         if (!level.mayInteract(player, pos)) return false;
 
-        return chosen.useOn(context).consumesAction() && placed.add(pos);
+        int slot = inventory.items.indexOf(chosen);
+        ItemStack used = chosen.copy();
+        if (!chosen.useOn(context).consumesAction()) return false;
+
+        if (inventory.getItem(slot).isEmpty()) refill(inventory, slot, used);
+        return placed.add(pos);
+    }
+
+    private static void refill(Inventory inventory, int hotbarSlot, ItemStack used) {
+        for (int slot = Inventory.getSelectionSize(); slot < inventory.items.size(); slot++) {
+            if (!ItemStack.isSameItemSameComponents(inventory.getItem(slot), used)) continue;
+            inventory.setItem(hotbarSlot, inventory.removeItemNoUpdate(slot));
+            return;
+        }
     }
 
     private static List<ItemStack> getHotbarBlocks(Inventory inventory, boolean row) {

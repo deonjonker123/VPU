@@ -76,10 +76,15 @@ public class VPURecipeProvider extends FabricRecipeProvider {
                 .define('H', VPUBlocks.FILTERED_HOPPER)
                 .unlockedBy("has_filtered_hopper", has(VPUBlocks.FILTERED_HOPPER)).save(output);
 
-        chest(VPUBlocks.IRON_CHEST, Items.CHEST, Items.IRON_INGOT, output);
-        chest(VPUBlocks.EMERALD_CHEST, VPUBlocks.IRON_CHEST, Items.EMERALD, output);
-        chest(VPUBlocks.DIAMOND_CHEST, VPUBlocks.EMERALD_CHEST, Items.DIAMOND, output);
+        storage(VPUBlocks.IRON_CHEST, Items.CHEST, Items.IRON_INGOT, output);
+        storage(VPUBlocks.EMERALD_CHEST, VPUBlocks.IRON_CHEST, Items.EMERALD, output);
+        storage(VPUBlocks.DIAMOND_CHEST, VPUBlocks.EMERALD_CHEST, Items.DIAMOND, output);
         netheriteSmithing(output, VPUBlocks.DIAMOND_CHEST.asItem(), RecipeCategory.DECORATIONS, VPUBlocks.NETHERITE_CHEST.asItem());
+
+        storage(VPUBlocks.IRON_BARREL, Items.BARREL, Items.IRON_INGOT, output);
+        storage(VPUBlocks.EMERALD_BARREL, VPUBlocks.IRON_BARREL, Items.EMERALD, output);
+        storage(VPUBlocks.DIAMOND_BARREL, VPUBlocks.EMERALD_BARREL, Items.DIAMOND, output);
+        netheriteSmithing(output, VPUBlocks.DIAMOND_BARREL.asItem(), RecipeCategory.DECORATIONS, VPUBlocks.NETHERITE_BARREL.asItem());
 
         chestUpgrade(VPUItems.IRON_CHEST_UPGRADE, Items.IRON_INGOT, output);
         chestUpgrade(VPUItems.EMERALD_CHEST_UPGRADE, Items.EMERALD, output);
@@ -177,11 +182,11 @@ public class VPURecipeProvider extends FabricRecipeProvider {
         VPUBlocks.WOOD_WALLS.forEach((wall, planks) -> woodWall(wall, planks, output));
     }
 
-    private static void chest(ItemLike chest, ItemLike previous, ItemLike material, RecipeOutput output) {
-        shaped(RecipeCategory.DECORATIONS, chest)
-                .pattern("MMM").pattern("MCM").pattern("MMM")
+    private static void storage(ItemLike storage, ItemLike previous, ItemLike material, RecipeOutput output) {
+        shaped(RecipeCategory.DECORATIONS, storage)
+                .pattern("MMM").pattern("MPM").pattern("MMM")
                 .define('M', material)
-                .define('C', previous)
+                .define('P', previous)
                 .unlockedBy(getHasName(previous), has(previous)).save(output);
     }
 

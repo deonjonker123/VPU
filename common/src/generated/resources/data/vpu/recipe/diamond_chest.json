@@ -2,16 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "item": "vpu:emerald_chest"
-    },
     "M": {
       "item": "minecraft:diamond"
+    },
+    "P": {
+      "item": "vpu:emerald_chest"
     }
   },
   "pattern": [
     "MMM",
-    "MCM",
+    "MPM",
     "MMM"
   ],
   "result": {

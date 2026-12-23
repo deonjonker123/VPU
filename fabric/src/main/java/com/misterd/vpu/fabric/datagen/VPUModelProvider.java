@@ -63,6 +63,20 @@ public class VPUModelProvider extends FabricModelProvider {
         return Variant.variant().with(VariantProperties.MODEL, model).with(VariantProperties.Y_ROT, rotation);
     }
 
+    private static Variant barrelVariant(ResourceLocation model, Direction facing) {
+        Variant variant = Variant.variant().with(VariantProperties.MODEL, model);
+        if (facing == Direction.UP) return variant;
+        if (facing == Direction.DOWN) return variant.with(VariantProperties.X_ROT, VariantProperties.Rotation.R180);
+
+        variant.with(VariantProperties.X_ROT, VariantProperties.Rotation.R90);
+        return switch (facing) {
+            case EAST -> variant.with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90);
+            case SOUTH -> variant.with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180);
+            case WEST -> variant.with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270);
+            default -> variant;
+        };
+    }
+
     private void createVerticalSlab(BlockModelGenerators gen, Block slabBlock, Block fullBlock) {
         TextureMapping mapping = VERTICAL_SLAB_TEXTURES.getOrDefault(fullBlock, TextureMapping.cube(fullBlock));
         ResourceLocation modelId = VERTICAL_SLAB_TEMPLATE.create(slabBlock, mapping, gen.modelOutput);
@@ -104,6 +118,16 @@ public class VPUModelProvider extends FabricModelProvider {
         gen.delegateItemModel(chest, ResourceLocation.withDefaultNamespace("item/chest"));
     }
 
+    private void createBarrel(BlockModelGenerators gen, Block barrel) {
+        TextureMapping openTextures = TextureMapping.cubeBottomTop(barrel).put(TextureSlot.TOP, TextureMapping.getBlockTexture(barrel, "_top_open"));
+        ResourceLocation closedModel = ModelTemplates.CUBE_BOTTOM_TOP.create(barrel, TextureMapping.cubeBottomTop(barrel), gen.modelOutput);
+        ResourceLocation openModel = ModelTemplates.CUBE_BOTTOM_TOP.createWithSuffix(barrel, "_open", openTextures, gen.modelOutput);
+        gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(barrel)
+                .with(PropertyDispatch.properties(BlockStateProperties.FACING, BlockStateProperties.OPEN)
+                        .generate((facing, open) -> barrelVariant(open ? openModel : closedModel, facing))));
+        gen.delegateItemModel(barrel, closedModel);
+    }
+
     @Override
     public void generateBlockStateModels(BlockModelGenerators gen) {
         gen.createTrivialCube(VPUBlocks.CHARCOAL_BLOCK.asBlock());
@@ -116,6 +140,7 @@ public class VPUModelProvider extends FabricModelProvider {
         createChest(gen, VPUBlocks.EMERALD_CHEST.asBlock(), Blocks.EMERALD_BLOCK);
         createChest(gen, VPUBlocks.DIAMOND_CHEST.asBlock(), Blocks.DIAMOND_BLOCK);
         createChest(gen, VPUBlocks.NETHERITE_CHEST.asBlock(), Blocks.NETHERITE_BLOCK);
+        VPUBlocks.BARRELS.values().forEach(barrel -> createBarrel(gen, barrel.asBlock()));
         VPUBlocks.EFFIGIES.values().forEach(effigy -> gen.delegateItemModel(effigy.asBlock(), ModelLocationUtils.getModelLocation(effigy.asBlock())));
         VPUBlocks.WOOD_VERTICAL_SLABS.forEach((slab, fullBlock) -> createVerticalSlab(gen, slab.asBlock(), fullBlock));
         VPUBlocks.STONE_VERTICAL_SLABS.forEach((slab, fullBlock) -> createVerticalSlab(gen, slab.asBlock(), fullBlock));

@@ -23,6 +23,7 @@ public class VPUBlocks {
     public static final Map<DeferredBlock, Block> WOOD_WALLS = new LinkedHashMap<>();
     public static final Map<EffigyType, DeferredBlock> EFFIGIES = new LinkedHashMap<>();
     public static final Map<ChestTier, DeferredBlock> CHESTS = new LinkedHashMap<>();
+    public static final Map<ChestTier, DeferredBlock> BARRELS = new LinkedHashMap<>();
 
     public static final DeferredBlock CHARCOAL_BLOCK = registerBlock("charcoal_block",
             p -> new Block(p.strength(3F, 6F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
@@ -44,6 +45,11 @@ public class VPUBlocks {
     public static final DeferredBlock EMERALD_CHEST = registerChest(ChestTier.EMERALD, 6F, SoundType.METAL, p -> p);
     public static final DeferredBlock DIAMOND_CHEST = registerChest(ChestTier.DIAMOND, 6F, SoundType.METAL, p -> p);
     public static final DeferredBlock NETHERITE_CHEST = registerChest(ChestTier.NETHERITE, 1200F, SoundType.NETHERITE_BLOCK, p -> p.fireResistant());
+
+    public static final DeferredBlock IRON_BARREL = registerBarrel(ChestTier.IRON, 6F, SoundType.METAL, p -> p);
+    public static final DeferredBlock EMERALD_BARREL = registerBarrel(ChestTier.EMERALD, 6F, SoundType.METAL, p -> p);
+    public static final DeferredBlock DIAMOND_BARREL = registerBarrel(ChestTier.DIAMOND, 6F, SoundType.METAL, p -> p);
+    public static final DeferredBlock NETHERITE_BARREL = registerBarrel(ChestTier.NETHERITE, 1200F, SoundType.NETHERITE_BLOCK, p -> p.fireResistant());
 
     public static final DeferredBlock ZOMBIE_EFFIGY = registerEffigy("zombie_effigy", EffigyType.ZOMBIE);
     public static final DeferredBlock SKELETON_EFFIGY = registerEffigy("skeleton_effigy", EffigyType.SKELETON);
@@ -125,6 +131,14 @@ public class VPUBlocks {
                 .withDefaultItem(itemProperties).asDeferredBlock();
         CHESTS.put(tier, chest);
         return chest;
+    }
+
+    private static DeferredBlock registerBarrel(ChestTier tier, float resistance, SoundType sound, Function<Item.Properties, Item.Properties> itemProperties) {
+        DeferredBlock barrel = Vanillaplusutils.blocks.register(tier.getName() + "_barrel",
+                        p -> new TieredBarrelBlock(tier, p.strength(2.5F, resistance).sound(sound)), p -> p)
+                .withDefaultItem(itemProperties).asDeferredBlock();
+        BARRELS.put(tier, barrel);
+        return barrel;
     }
 
     private static DeferredBlock registerEffigy(String name, EffigyType type) {

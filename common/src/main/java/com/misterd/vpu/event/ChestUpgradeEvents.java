@@ -18,8 +18,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.ChestType;
 
 import java.util.ArrayList;
@@ -38,68 +39,71 @@ public class ChestUpgradeEvents {
         ItemStack stack = player.getItemInHand(event.getHand());
 
         if (!(stack.getItem() instanceof ChestUpgradeItem upgrade)) return;
-        if (!level.getBlockState(pos).is(upgrade.getBaseChest())) return;
+        Block upgradedBlock = upgrade.getUpgradedBlock(level.getBlockState(pos));
+        if (upgradedBlock == null) return;
         if (!player.mayUseItemAt(pos, event.getHitResult().getDirection(), stack)) return;
 
-        if (level instanceof ServerLevel serverLevel) tryUpgrade(serverLevel, pos, upgrade, player, stack);
+        if (level instanceof ServerLevel serverLevel) tryUpgrade(serverLevel, pos, upgradedBlock, player, stack);
 
         event.setResult(InteractionResult.sidedSuccess(level.isClientSide));
         if (Balm.getPlatform().equals("neoforge")) event.setCanceled(true);
     }
 
-    private static void tryUpgrade(ServerLevel level, BlockPos pos, ChestUpgradeItem upgrade, Player player, ItemStack stack) {
-        List<ChestBlockEntity> chests = getChests(level, pos);
-        if (chests.isEmpty()) return;
+    private static void tryUpgrade(ServerLevel level, BlockPos pos, Block upgradedBlock, Player player, ItemStack stack) {
+        List<RandomizableContainerBlockEntity> containers = getContainers(level, pos);
+        if (containers.isEmpty()) return;
 
-        for (ChestBlockEntity chest : chests) {
-            if (!chest.canOpen(player)) return;
+        for (RandomizableContainerBlockEntity container : containers) {
+            if (!container.canOpen(player)) return;
         }
 
-        int cost = chests.size();
+        Item upgrade = stack.getItem();
+        int cost = containers.size();
         if (!player.hasInfiniteMaterials() && player.getInventory().countItem(upgrade) < cost) {
             player.displayClientMessage(Component.translatable("message.vpu.chest_upgrade.not_enough", cost), true);
             return;
         }
 
-        upgradeChests(level, chests, upgrade.getUpgradedChest(), player);
+        upgradeContainers(level, containers, upgradedBlock, player);
         level.playSound(null, pos, SoundEvents.SMITHING_TABLE_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
         if (!player.hasInfiniteMaterials()) consume(player, stack, upgrade, cost);
     }
 
-    private static List<ChestBlockEntity> getChests(ServerLevel level, BlockPos pos) {
-        List<ChestBlockEntity> chests = new ArrayList<>();
-        if (level.getBlockEntity(pos) instanceof ChestBlockEntity chest) chests.add(chest);
+    private static List<RandomizableContainerBlockEntity> getContainers(ServerLevel level, BlockPos pos) {
+        List<RandomizableContainerBlockEntity> containers = new ArrayList<>();
+        if (level.getBlockEntity(pos) instanceof RandomizableContainerBlockEntity container) containers.add(container);
 
         BlockState state = level.getBlockState(pos);
+        if (!state.hasProperty(ChestBlock.TYPE)) return containers;
         ChestType type = state.getValue(ChestBlock.TYPE);
-        if (type == ChestType.SINGLE) return chests;
+        if (type == ChestType.SINGLE) return containers;
 
         BlockPos otherPos = pos.relative(ChestBlock.getConnectedDirection(state));
         BlockState otherState = level.getBlockState(otherPos);
         if (otherState.is(state.getBlock())
                 && otherState.getValue(ChestBlock.TYPE) == type.getOpposite()
                 && otherState.getValue(ChestBlock.FACING) == state.getValue(ChestBlock.FACING)
-                && level.getBlockEntity(otherPos) instanceof ChestBlockEntity other) {
-            chests.add(other);
+                && level.getBlockEntity(otherPos) instanceof RandomizableContainerBlockEntity other) {
+            containers.add(other);
         }
-        return chests;
+        return containers;
     }
 
-    private static void upgradeChests(ServerLevel level, List<ChestBlockEntity> chests, Block upgradedChest, Player player) {
+    private static void upgradeContainers(ServerLevel level, List<RandomizableContainerBlockEntity> containers, Block upgradedBlock, Player player) {
         List<CompoundTag> data = new ArrayList<>();
-        for (ChestBlockEntity chest : chests) {
-            chest.unpackLootTable(player);
-            data.add(chest.saveWithoutMetadata(level.registryAccess()));
-            chest.clearContent();
+        for (RandomizableContainerBlockEntity container : containers) {
+            container.unpackLootTable(player);
+            data.add(container.saveWithoutMetadata(level.registryAccess()));
+            container.clearContent();
         }
 
-        for (ChestBlockEntity chest : chests) {
-            BlockState state = upgradedChest.withPropertiesOf(chest.getBlockState());
-            level.setBlock(chest.getBlockPos(), state, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+        for (RandomizableContainerBlockEntity container : containers) {
+            BlockState state = upgradedBlock.withPropertiesOf(container.getBlockState()).trySetValue(BlockStateProperties.OPEN, false);
+            level.setBlock(container.getBlockPos(), state, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
         }
 
-        for (int i = 0; i < chests.size(); i++) {
-            BlockEntity upgraded = level.getBlockEntity(chests.get(i).getBlockPos());
+        for (int i = 0; i < containers.size(); i++) {
+            BlockEntity upgraded = level.getBlockEntity(containers.get(i).getBlockPos());
             if (upgraded == null) continue;
             upgraded.loadWithComponents(data.get(i), level.registryAccess());
             upgraded.setChanged();

@@ -20,6 +20,9 @@ public class VPUBlockEntities {
     public static final Supplier<BlockEntityType<TieredChestBlockEntity>> TIERED_CHEST_BE =
             Vanillaplusutils.blockEntityTypes.register("tiered_chest_be", TieredChestBlockEntity::new, VPUBlocks.CHESTS.values()).asSupplier();
 
+    public static final Supplier<BlockEntityType<TieredBarrelBlockEntity>> TIERED_BARREL_BE =
+            Vanillaplusutils.blockEntityTypes.register("tiered_barrel_be", TieredBarrelBlockEntity::new, VPUBlocks.BARRELS.values()).asSupplier();
+
     public static final Supplier<BlockEntityType<EffigyBlockEntity>> EFFIGY_BE =
             Vanillaplusutils.blockEntityTypes.register("effigy_be", EffigyBlockEntity::new,
                     VPUBlocks.ZOMBIE_EFFIGY, VPUBlocks.SKELETON_EFFIGY, VPUBlocks.CREEPER_EFFIGY, VPUBlocks.SPIDER_EFFIGY).asSupplier();

@@ -34,9 +34,11 @@ public class VPUBlockTagsProvider extends FabricTagProvider.BlockTagProvider {
         pickaxe.add(VPUBlocks.FILTERED_HOPPER.asBlock());
         pickaxe.add(VPUBlocks.FAST_HOPPER.asBlock());
         VPUBlocks.CHESTS.values().forEach(chest -> pickaxe.add(chest.asBlock()));
+        VPUBlocks.BARRELS.values().forEach(barrel -> pickaxe.add(barrel.asBlock()));
 
         var guarded = getOrCreateTagBuilder(BlockTags.GUARDED_BY_PIGLINS);
         VPUBlocks.CHESTS.values().forEach(chest -> guarded.add(chest.asBlock()));
+        VPUBlocks.BARRELS.values().forEach(barrel -> guarded.add(barrel.asBlock()));
 
         VPUBlocks.STONE_VERTICAL_SLABS.keySet().forEach(slab -> pickaxe.add(slab.asBlock()));
         VPUCobblemonBlocks.STONE_VERTICAL_SLABS.keySet().forEach(slab -> pickaxe.addOptional(Vanillaplusutils.id(slab)));

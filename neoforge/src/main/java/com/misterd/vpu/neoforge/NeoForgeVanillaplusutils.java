@@ -39,6 +39,7 @@ public class NeoForgeVanillaplusutils {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VPUBlockEntities.KILN_BE.get(), (kiln, side) -> new SidedInvWrapper(kiln, side));
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VPUBlockEntities.FILTERED_HOPPER_BE.get(), (hopper, side) -> new VanillaHopperItemHandler(hopper));
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VPUBlockEntities.FAST_HOPPER_BE.get(), (hopper, side) -> new VanillaHopperItemHandler(hopper));
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VPUBlockEntities.TIERED_BARREL_BE.get(), (barrel, side) -> new InvWrapper(barrel));
         event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, blockEntity, side) -> new InvWrapper(ChestBlock.getContainer((ChestBlock) state.getBlock(), state, level, pos, true)), VPUBlocks.CHESTS.values().stream().map(chest -> chest.asBlock()).toArray(Block[]::new));
     }
 

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "vpu:block/iron_barrel_bottom",
+    "side": "vpu:block/iron_barrel_side",
+    "top": "vpu:block/iron_barrel_top"
+  }
+}
