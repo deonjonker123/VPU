@@ -20,6 +20,10 @@ A trowel that places random blocks from your hotbar
 
 An obsidian boat for lava. It sinks in water, so don't.
 
+Set of Emerald gear.
+
+Bigger chests.
+
 Jump over fences and walls
 
 Right-click a name tag to name it, no anvil needed
