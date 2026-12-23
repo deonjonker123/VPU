@@ -38,9 +38,11 @@ public class VPUItems {
     public static final DeferredItem BUILDERS_TROWEL = registerItem("builders_trowel",
             p -> new BuildersTrowelItem(p.stacksTo(1)));
 
-    private static DeferredItem registerItem(String name, Function<Item.Properties, Item> function) {
+    static DeferredItem registerItem(String name, Function<Item.Properties, Item> function) {
         return Vanillaplusutils.items.register(name, function).asDeferredItem();
     }
 
-    public static void register() {}
+    public static void register() {
+        VPUCobblemonItems.register();
+    }
 }

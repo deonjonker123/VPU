@@ -147,6 +147,44 @@ public class VPUCobblemonProvider implements DataProvider {
             }
             """;
 
+    private static final String BERRY_FINDER = "berryfinder";
+
+    private static final String BERRY_FINDER_MODEL = """
+            {
+              "parent": "minecraft:item/handheld",
+              "textures": {"layer0": "vpu:item/berryfinder"}
+            }
+            """;
+
+    private static final String BERRY_FINDER_CRAFTING = "{" + CONDITIONS + """
+              "type": "minecraft:crafting_shaped",
+              "category": "equipment",
+              "key": {
+                "B": {"tag": "cobblemon:berries"},
+                "C": {"item": "minecraft:compass"}
+              },
+              "pattern": [" B ", "BCB", " B "],
+              "result": {"count": 1, "id": "vpu:berryfinder"}
+            }
+            """;
+
+    private static final String BERRY_FINDER_ADVANCEMENT = "{" + CONDITIONS + """
+              "parent": "minecraft:recipes/root",
+              "criteria": {
+                "has_berry": {
+                  "trigger": "minecraft:inventory_changed",
+                  "conditions": {"items": [{"items": "#cobblemon:berries"}]}
+                },
+                "has_the_recipe": {
+                  "trigger": "minecraft:recipe_unlocked",
+                  "conditions": {"recipe": "vpu:berryfinder"}
+                }
+              },
+              "requirements": [["has_the_recipe", "has_berry"]],
+              "rewards": {"recipes": ["vpu:berryfinder"]}
+            }
+            """;
+
     private final FabricDataOutput output;
 
     public VPUCobblemonProvider(FabricDataOutput output) {
@@ -162,6 +200,7 @@ public class VPUCobblemonProvider implements DataProvider {
             recipe(cache, files, SLAB_STONECUTTING, slab + "_from_" + full + "_stonecutting", slab, full);
         });
         VPUCobblemonBlocks.WOOD_WALLS.forEach((wall, planks) -> woodWall(cache, files, wall, planks));
+        berryFinder(cache, files);
         return CompletableFuture.allOf(files.toArray(CompletableFuture[]::new));
     }
 
@@ -184,6 +223,13 @@ public class VPUCobblemonProvider implements DataProvider {
         files.add(save(cache, assets, "models/item", wall, ITEM_MODEL.replace("$model", wall + "_inventory")));
         files.add(save(cache, PackOutput.Target.DATA_PACK, "loot_table/blocks", wall, fill(WALL_LOOT_TABLE, wall, planks)));
         recipe(cache, files, WALL_CRAFTING, wall, wall, planks);
+    }
+
+    private void berryFinder(CachedOutput cache, List<CompletableFuture<?>> files) {
+        PackOutput.Target data = PackOutput.Target.DATA_PACK;
+        files.add(save(cache, PackOutput.Target.RESOURCE_PACK, "models/item", BERRY_FINDER, BERRY_FINDER_MODEL));
+        files.add(save(cache, data, "recipe", BERRY_FINDER, BERRY_FINDER_CRAFTING));
+        files.add(save(cache, data, "advancement/recipes/tools", BERRY_FINDER, BERRY_FINDER_ADVANCEMENT));
     }
 
     private void recipe(CachedOutput cache, List<CompletableFuture<?>> files, String template, String recipe, String name, String full) {

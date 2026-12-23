@@ -28,6 +28,7 @@ public class VPUCreativeTabs {
                         output.accept(VPUItems.BUILDERS_TROWEL);
                         output.accept(VPUItems.OBSIDIAN_BOAT);
                         output.accept(VPUItems.OBSIDIAN_CHEST_BOAT);
+                        VPUCobblemonItems.ITEMS.forEach(output::accept);
                     })).asHolder();
 
     public static final Holder<CreativeModeTab> VPU_BUILDING = Vanillaplusutils.creativeTabs.register("vpu_building_creativetab",
