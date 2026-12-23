@@ -2,6 +2,7 @@ package com.misterd.vpu;
 
 import com.misterd.vpu.block.VPUBlocks;
 import com.misterd.vpu.blockentity.VPUBlockEntities;
+import com.misterd.vpu.event.EffigyEvents;
 import com.misterd.vpu.gui.VPUMenuTypes;
 import com.misterd.vpu.item.VPUCreativeTabs;
 import com.misterd.vpu.item.VPUItems;
@@ -57,5 +58,7 @@ public class Vanillaplusutils {
             creativeTabs = registrar;
             VPUCreativeTabs.register();
         });
+
+        EffigyEvents.register();
     }
 }

@@ -1,11 +1,13 @@
 package com.misterd.vpu.block;
 
 import com.misterd.vpu.Vanillaplusutils;
+import com.misterd.vpu.block.custom.EffigyBlock;
 import com.misterd.vpu.block.custom.FastHopperBlock;
 import com.misterd.vpu.block.custom.FilteredHopperBlock;
 import com.misterd.vpu.block.custom.KilnBlock;
 import com.misterd.vpu.block.custom.SconceBlock;
 import com.misterd.vpu.block.custom.VerticalSlabBlock;
+import com.misterd.vpu.util.EffigyType;
 import net.blay09.mods.balm.world.level.block.DeferredBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -22,6 +24,7 @@ public class VPUBlocks {
     public static final Map<DeferredBlock, Block> WOOD_VERTICAL_SLABS = new LinkedHashMap<>();
     public static final Map<DeferredBlock, Block> STONE_VERTICAL_SLABS = new LinkedHashMap<>();
     public static final Map<DeferredBlock, Block> WOOD_WALLS = new LinkedHashMap<>();
+    public static final Map<EffigyType, DeferredBlock> EFFIGIES = new LinkedHashMap<>();
 
     public static final DeferredBlock CHARCOAL_BLOCK = registerBlock("charcoal_block",
             p -> new Block(p.strength(3F, 6F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
@@ -38,6 +41,11 @@ public class VPUBlocks {
 
     public static final DeferredBlock FAST_HOPPER = registerBlock("fast_hopper",
             p -> new FastHopperBlock(p.strength(3F, 4.8F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion()));
+
+    public static final DeferredBlock ZOMBIE_EFFIGY = registerEffigy("zombie_effigy", EffigyType.ZOMBIE);
+    public static final DeferredBlock SKELETON_EFFIGY = registerEffigy("skeleton_effigy", EffigyType.SKELETON);
+    public static final DeferredBlock CREEPER_EFFIGY = registerEffigy("creeper_effigy", EffigyType.CREEPER);
+    public static final DeferredBlock SPIDER_EFFIGY = registerEffigy("spider_effigy", EffigyType.SPIDER);
 
     public static final DeferredBlock ACACIA_VERTICAL_SLAB = registerVerticalSlab("acacia_vertical_slab", Blocks.ACACIA_PLANKS, WOOD_VERTICAL_SLABS);
     public static final DeferredBlock BAMBOO_VERTICAL_SLAB = registerVerticalSlab("bamboo_vertical_slab", Blocks.BAMBOO_PLANKS, WOOD_VERTICAL_SLABS);
@@ -106,6 +114,13 @@ public class VPUBlocks {
 
     static DeferredBlock registerBlock(String name, Function<BlockBehaviour.Properties, Block> function) {
         return Vanillaplusutils.blocks.register(name, function, p -> p).withDefaultItem().asDeferredBlock();
+    }
+
+    private static DeferredBlock registerEffigy(String name, EffigyType type) {
+        DeferredBlock effigy = registerBlock(name, p -> new EffigyBlock(type, p.strength(2F).sound(SoundType.WOOD).noOcclusion()
+                .isValidSpawn((state, level, pos, mob) -> false)));
+        EFFIGIES.put(type, effigy);
+        return effigy;
     }
 
     private static DeferredBlock registerVerticalSlab(String name, Block fullBlock, Map<DeferredBlock, Block> slabs) {

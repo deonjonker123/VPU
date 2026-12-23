@@ -18,6 +18,7 @@ public class VPUCreativeTabs {
                         output.accept(VPUBlocks.FAST_HOPPER);
                         output.accept(VPUBlocks.CHARCOAL_BLOCK);
                         output.accept(VPUBlocks.SCONCE);
+                        VPUBlocks.EFFIGIES.values().forEach(output::accept);
                     })).asHolder();
 
     public static final Holder<CreativeModeTab> VPU_BUILDING = Vanillaplusutils.creativeTabs.register("vpu_building_creativetab",

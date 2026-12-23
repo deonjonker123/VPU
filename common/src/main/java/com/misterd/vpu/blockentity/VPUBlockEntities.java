@@ -2,6 +2,7 @@ package com.misterd.vpu.blockentity;
 
 import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.block.VPUBlocks;
+import com.misterd.vpu.blockentity.custom.EffigyBlockEntity;
 import com.misterd.vpu.blockentity.custom.FastHopperBlockEntity;
 import com.misterd.vpu.blockentity.custom.FilteredHopperBlockEntity;
 import com.misterd.vpu.blockentity.custom.KilnBlockEntity;
@@ -18,6 +19,10 @@ public class VPUBlockEntities {
 
     public static final Supplier<BlockEntityType<FastHopperBlockEntity>> FAST_HOPPER_BE =
             Vanillaplusutils.blockEntityTypes.register("fast_hopper_be", FastHopperBlockEntity::new, VPUBlocks.FAST_HOPPER).asSupplier();
+
+    public static final Supplier<BlockEntityType<EffigyBlockEntity>> EFFIGY_BE =
+            Vanillaplusutils.blockEntityTypes.register("effigy_be", EffigyBlockEntity::new,
+                    VPUBlocks.ZOMBIE_EFFIGY, VPUBlocks.SKELETON_EFFIGY, VPUBlocks.CREEPER_EFFIGY, VPUBlocks.SPIDER_EFFIGY).asSupplier();
 
     public static void register() {}
 }

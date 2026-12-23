@@ -3,10 +3,13 @@ package com.misterd.vpu.fabric.datagen;
 import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.block.VPUBlocks;
 import com.misterd.vpu.block.VPUCobblemonBlocks;
+import com.misterd.vpu.tag.VPUBlockTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.block.Blocks;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -18,6 +21,7 @@ public class VPUBlockTagsProvider extends FabricTagProvider.BlockTagProvider {
     @Override
     protected void addTags(HolderLookup.Provider provider) {
         var axe = getOrCreateTagBuilder(BlockTags.MINEABLE_WITH_AXE);
+        VPUBlocks.EFFIGIES.values().forEach(effigy -> axe.add(effigy.asBlock()));
         VPUBlocks.WOOD_VERTICAL_SLABS.keySet().forEach(slab -> axe.add(slab.asBlock()));
         VPUBlocks.WOOD_WALLS.keySet().forEach(wall -> axe.add(wall.asBlock()));
         VPUCobblemonBlocks.WOOD_VERTICAL_SLABS.keySet().forEach(slab -> axe.addOptional(Vanillaplusutils.id(slab)));
@@ -27,11 +31,27 @@ public class VPUBlockTagsProvider extends FabricTagProvider.BlockTagProvider {
         pickaxe.add(VPUBlocks.CHARCOAL_BLOCK.asBlock());
         pickaxe.add(VPUBlocks.SCONCE.asBlock());
         pickaxe.add(VPUBlocks.KILN.asBlock());
+        pickaxe.add(VPUBlocks.FILTERED_HOPPER.asBlock());
+        pickaxe.add(VPUBlocks.FAST_HOPPER.asBlock());
         VPUBlocks.STONE_VERTICAL_SLABS.keySet().forEach(slab -> pickaxe.add(slab.asBlock()));
         VPUCobblemonBlocks.STONE_VERTICAL_SLABS.keySet().forEach(slab -> pickaxe.addOptional(Vanillaplusutils.id(slab)));
 
         var walls = getOrCreateTagBuilder(BlockTags.WALLS);
         VPUBlocks.WOOD_WALLS.keySet().forEach(wall -> walls.add(wall.asBlock()));
         VPUCobblemonBlocks.WOOD_WALLS.keySet().forEach(wall -> walls.addOptional(Vanillaplusutils.id(wall)));
+
+        getOrCreateTagBuilder(VPUBlockTags.EFFIGY_CARVABLE)
+                .add(Blocks.STRIPPED_OAK_LOG)
+                .add(Blocks.STRIPPED_SPRUCE_LOG)
+                .add(Blocks.STRIPPED_BIRCH_LOG)
+                .add(Blocks.STRIPPED_JUNGLE_LOG)
+                .add(Blocks.STRIPPED_ACACIA_LOG)
+                .add(Blocks.STRIPPED_DARK_OAK_LOG)
+                .add(Blocks.STRIPPED_MANGROVE_LOG)
+                .add(Blocks.STRIPPED_CHERRY_LOG)
+                .add(Blocks.STRIPPED_CRIMSON_STEM)
+                .add(Blocks.STRIPPED_WARPED_STEM)
+                .addOptional(ResourceLocation.fromNamespaceAndPath(VPUCobblemonBlocks.COBBLEMON, "stripped_apricorn_log"))
+                .addOptional(ResourceLocation.fromNamespaceAndPath(VPUCobblemonBlocks.COBBLEMON, "stripped_saccharine_log"));
     }
 }

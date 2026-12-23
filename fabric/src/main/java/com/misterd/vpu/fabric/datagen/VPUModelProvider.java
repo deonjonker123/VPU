@@ -104,6 +104,7 @@ public class VPUModelProvider extends FabricModelProvider {
         gen.delegateItemModel(VPUBlocks.SCONCE.asBlock(), Vanillaplusutils.id("block/sconce"));
         createHopper(gen, VPUBlocks.FILTERED_HOPPER.asBlock());
         createHopper(gen, VPUBlocks.FAST_HOPPER.asBlock());
+        VPUBlocks.EFFIGIES.values().forEach(effigy -> gen.delegateItemModel(effigy.asBlock(), ModelLocationUtils.getModelLocation(effigy.asBlock())));
         VPUBlocks.WOOD_VERTICAL_SLABS.forEach((slab, fullBlock) -> createVerticalSlab(gen, slab.asBlock(), fullBlock));
         VPUBlocks.STONE_VERTICAL_SLABS.forEach((slab, fullBlock) -> createVerticalSlab(gen, slab.asBlock(), fullBlock));
         VPUBlocks.WOOD_WALLS.forEach((wall, planks) -> createWoodWall(gen, wall.asBlock(), planks));

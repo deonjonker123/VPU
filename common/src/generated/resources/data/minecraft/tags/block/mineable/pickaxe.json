@@ -3,6 +3,8 @@
     "vpu:charcoal_block",
     "vpu:sconce",
     "vpu:kiln",
+    "vpu:filtered_hopper",
+    "vpu:fast_hopper",
     "vpu:stone_vertical_slab",
     "vpu:smooth_stone_vertical_slab",
     "vpu:cobblestone_vertical_slab",

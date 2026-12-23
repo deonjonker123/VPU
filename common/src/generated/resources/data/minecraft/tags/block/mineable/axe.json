@@ -1,5 +1,9 @@
 {
   "values": [
+    "vpu:zombie_effigy",
+    "vpu:skeleton_effigy",
+    "vpu:creeper_effigy",
+    "vpu:spider_effigy",
     "vpu:acacia_vertical_slab",
     "vpu:bamboo_vertical_slab",
     "vpu:bamboo_mosaic_vertical_slab",
