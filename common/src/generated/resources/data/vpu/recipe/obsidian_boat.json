@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "O": {
+      "item": "minecraft:obsidian"
+    }
+  },
+  "pattern": [
+    "O O",
+    "OOO"
+  ],
+  "result": {
+    "count": 1,
+    "id": "vpu:obsidian_boat"
+  }
+}

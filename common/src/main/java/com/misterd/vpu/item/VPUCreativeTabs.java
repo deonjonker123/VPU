@@ -19,6 +19,13 @@ public class VPUCreativeTabs {
                         output.accept(VPUBlocks.CHARCOAL_BLOCK);
                         output.accept(VPUBlocks.SCONCE);
                         VPUBlocks.EFFIGIES.values().forEach(output::accept);
+                        output.accept(VPUItems.STONE_PAXEL);
+                        output.accept(VPUItems.IRON_PAXEL);
+                        output.accept(VPUItems.DIAMOND_PAXEL);
+                        output.accept(VPUItems.NETHERITE_PAXEL);
+                        output.accept(VPUItems.BUILDERS_TROWEL);
+                        output.accept(VPUItems.OBSIDIAN_BOAT);
+                        output.accept(VPUItems.OBSIDIAN_CHEST_BOAT);
                     })).asHolder();
 
     public static final Holder<CreativeModeTab> VPU_BUILDING = Vanillaplusutils.creativeTabs.register("vpu_building_creativetab",

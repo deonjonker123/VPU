@@ -2,6 +2,7 @@ package com.misterd.vpu.fabric.datagen;
 
 import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.block.VPUBlocks;
+import com.misterd.vpu.item.VPUItems;
 import com.misterd.vpu.util.VPUBlockStateProperties;
 import com.misterd.vpu.util.VerticalSlabType;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
@@ -114,5 +115,12 @@ public class VPUModelProvider extends FabricModelProvider {
     public void generateItemModels(ItemModelGenerators gen) {
         gen.generateFlatItem(VPUBlocks.FILTERED_HOPPER.asItem(), ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(VPUBlocks.FAST_HOPPER.asItem(), ModelTemplates.FLAT_ITEM);
+        gen.generateFlatItem(VPUItems.OBSIDIAN_BOAT.asItem(), ModelTemplates.FLAT_ITEM);
+        gen.generateFlatItem(VPUItems.OBSIDIAN_CHEST_BOAT.asItem(), ModelTemplates.FLAT_ITEM);
+        gen.generateFlatItem(VPUItems.STONE_PAXEL.asItem(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        gen.generateFlatItem(VPUItems.IRON_PAXEL.asItem(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        gen.generateFlatItem(VPUItems.DIAMOND_PAXEL.asItem(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        gen.generateFlatItem(VPUItems.NETHERITE_PAXEL.asItem(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        gen.generateFlatItem(VPUItems.BUILDERS_TROWEL.asItem(), ModelTemplates.FLAT_HANDHELD_ITEM);
     }
 }

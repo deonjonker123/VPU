@@ -3,11 +3,14 @@ package com.misterd.vpu.fabric.datagen;
 import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.block.VPUBlocks;
 import com.misterd.vpu.block.VPUCobblemonBlocks;
+import com.misterd.vpu.item.VPUItems;
 import com.misterd.vpu.tag.VPUItemTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 
 import java.util.concurrent.CompletableFuture;
@@ -19,6 +22,10 @@ public class VPUItemTagsProvider extends FabricTagProvider.ItemTagProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+        addPaxels(ItemTags.PICKAXES);
+        addPaxels(ItemTags.AXES);
+        addPaxels(ItemTags.SHOVELS);
+
         var woodenSlabs = getOrCreateTagBuilder(ItemTags.WOODEN_SLABS);
         VPUBlocks.WOOD_VERTICAL_SLABS.keySet().forEach(slab -> woodenSlabs.add(slab.asItem()));
         VPUCobblemonBlocks.WOOD_VERTICAL_SLABS.keySet().forEach(slab -> woodenSlabs.addOptional(Vanillaplusutils.id(slab)));
@@ -66,5 +73,13 @@ public class VPUItemTagsProvider extends FabricTagProvider.ItemTagProvider {
                 .add(Items.GREEN_TERRACOTTA)
                 .add(Items.RED_TERRACOTTA)
                 .add(Items.BLACK_TERRACOTTA);
+    }
+
+    private void addPaxels(TagKey<Item> tag) {
+        getOrCreateTagBuilder(tag)
+                .add(VPUItems.STONE_PAXEL.asItem())
+                .add(VPUItems.IRON_PAXEL.asItem())
+                .add(VPUItems.DIAMOND_PAXEL.asItem())
+                .add(VPUItems.NETHERITE_PAXEL.asItem());
     }
 }

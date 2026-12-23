@@ -2,6 +2,7 @@ package com.misterd.vpu.fabric.datagen;
 
 import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.block.VPUBlocks;
+import com.misterd.vpu.item.VPUItems;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.core.HolderLookup;
@@ -63,12 +64,44 @@ public class VPURecipeProvider extends FabricRecipeProvider {
                 .define('I', Items.IRON_INGOT)
                 .unlockedBy("has_iron_ingot", has(Items.IRON_INGOT)).save(output);
 
+        shaped(RecipeCategory.TRANSPORTATION, VPUItems.OBSIDIAN_BOAT)
+                .pattern("O O").pattern("OOO")
+                .define('O', Items.OBSIDIAN)
+                .unlockedBy("has_obsidian", has(Items.OBSIDIAN)).save(output);
+
+        shapeless(RecipeCategory.TRANSPORTATION, VPUItems.OBSIDIAN_CHEST_BOAT)
+                .requires(VPUItems.OBSIDIAN_BOAT).requires(Items.CHEST)
+                .unlockedBy("has_obsidian_boat", has(VPUItems.OBSIDIAN_BOAT)).save(output);
+
+        shaped(RecipeCategory.TOOLS, VPUItems.BUILDERS_TROWEL)
+                .pattern("  I").pattern("SI ")
+                .define('S', Items.STICK)
+                .define('I', Items.IRON_INGOT)
+                .unlockedBy("has_iron_ingot", has(Items.IRON_INGOT)).save(output);
+
+        paxel(VPUItems.STONE_PAXEL, Items.STONE_AXE, Items.STONE_PICKAXE, Items.STONE_SHOVEL, output);
+        paxel(VPUItems.IRON_PAXEL, Items.IRON_AXE, Items.IRON_PICKAXE, Items.IRON_SHOVEL, output);
+        paxel(VPUItems.DIAMOND_PAXEL, Items.DIAMOND_AXE, Items.DIAMOND_PICKAXE, Items.DIAMOND_SHOVEL, output);
+        netheriteSmithing(output, VPUItems.DIAMOND_PAXEL.asItem(), RecipeCategory.TOOLS, VPUItems.NETHERITE_PAXEL.asItem());
+
         VPUBlocks.WOOD_VERTICAL_SLABS.forEach((slab, fullBlock) -> verticalSlab(slab, fullBlock, output));
         VPUBlocks.STONE_VERTICAL_SLABS.forEach((slab, fullBlock) -> {
             verticalSlab(slab, fullBlock, output);
             stonecutterResultFromBase(output, RecipeCategory.BUILDING_BLOCKS, slab, fullBlock, 2);
         });
         VPUBlocks.WOOD_WALLS.forEach((wall, planks) -> woodWall(wall, planks, output));
+    }
+
+    private static void paxel(ItemLike paxel, ItemLike axe, ItemLike pickaxe, ItemLike shovel, RecipeOutput output) {
+        shaped(RecipeCategory.TOOLS, paxel)
+                .pattern("ASP")
+                .pattern(" T ")
+                .pattern(" T ")
+                .define('A', axe)
+                .define('P', pickaxe)
+                .define('S', shovel)
+                .define('T', Items.STICK)
+                .unlockedBy(getHasName(pickaxe), has(pickaxe)).save(output);
     }
 
     private static void verticalSlab(ItemLike slab, ItemLike fullBlock, RecipeOutput output) {
