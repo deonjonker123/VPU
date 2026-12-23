@@ -20,7 +20,9 @@
   "client": [
     "EnchantmentScreenMixin",
     "GrindstoneScreenMixin",
+    "GuiMixin",
     "MerchantScreenMixin",
+    "MinecraftMixin",
     "MouseHandlerMixin"
   ],
   "injectors": {

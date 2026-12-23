@@ -231,5 +231,8 @@
   "block.vpu.mangrove_wall": "Mangrove Wall",
   "block.vpu.oak_wall": "Oak Wall",
   "block.vpu.spruce_wall": "Spruce Wall",
-  "block.vpu.warped_wall": "Warped Wall"
+  "block.vpu.warped_wall": "Warped Wall",
+  "tooltip.vpu.builders_trowel.lock": "Sneak + hotbar key to lock a slot",
+  "message.vpu.builders_trowel.locked": "Slot %s locked",
+  "message.vpu.builders_trowel.unlocked": "Slot %s unlocked"
 }

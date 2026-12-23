@@ -32,7 +32,7 @@ public class TrowelPreview {
         if (!(stack.getItem() instanceof BuildersTrowelItem)) return;
 
         int length = BuildersTrowelItem.getLength(stack);
-        int available = BuildersTrowelItem.getAvailableBlocks(player);
+        int available = BuildersTrowelItem.getAvailableBlocks(player, stack);
         if (length == 1 || available == 0) return;
 
         List<BlockPos> positions = new ArrayList<>();

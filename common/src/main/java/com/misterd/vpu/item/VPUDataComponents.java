@@ -11,5 +11,8 @@ public class VPUDataComponents {
     public static final Holder<DataComponentType<Integer>> TROWEL_LENGTH = Vanillaplusutils.dataComponents.register("trowel_length",
             Codec.intRange(1, BuildersTrowelItem.MAX_LENGTH), ByteBufCodecs.VAR_INT).asHolder();
 
+    public static final Holder<DataComponentType<Integer>> TROWEL_LOCKED_SLOTS = Vanillaplusutils.dataComponents.register("trowel_locked_slots",
+            Codec.intRange(0, BuildersTrowelItem.ALL_SLOTS_LOCKED), ByteBufCodecs.VAR_INT).asHolder();
+
     public static void register() {}
 }

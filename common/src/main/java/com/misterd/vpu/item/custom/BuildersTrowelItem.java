@@ -31,6 +31,7 @@ import java.util.List;
 public class BuildersTrowelItem extends Item {
 
     public static final int MAX_LENGTH = 9;
+    public static final int ALL_SLOTS_LOCKED = (1 << Inventory.getSelectionSize()) - 1;
 
     private static final int LENGTH_STEP = 2;
 
@@ -47,12 +48,30 @@ public class BuildersTrowelItem extends Item {
         stack.set(VPUDataComponents.TROWEL_LENGTH.value(), Mth.clamp(length, 1, MAX_LENGTH));
     }
 
-    public static int getAvailableBlocks(Player player) {
-        List<ItemStack> blocks = getHotbarBlocks(player.getInventory(), true);
+    public static boolean isSlotLocked(ItemStack trowel, int slot) {
+        return Inventory.isHotbarSlot(slot) && (getLockedSlots(trowel) & 1 << slot) != 0;
+    }
+
+    public static void toggleSlotLock(ItemStack trowel, int slot) {
+        trowel.set(VPUDataComponents.TROWEL_LOCKED_SLOTS.value(), getLockedSlots(trowel) ^ 1 << slot);
+    }
+
+    private static int getLockedSlots(ItemStack trowel) {
+        return trowel.getOrDefault(VPUDataComponents.TROWEL_LOCKED_SLOTS.value(), 0);
+    }
+
+    public static int getAvailableBlocks(Player player, ItemStack trowel) {
+        Inventory inventory = player.getInventory();
+        List<ItemStack> blocks = getHotbarBlocks(inventory, trowel, true);
         if (!blocks.isEmpty() && player.hasInfiniteMaterials()) return MAX_LENGTH;
-        return player.getInventory().items.stream()
-                .filter(stack -> blocks.stream().anyMatch(block -> ItemStack.isSameItemSameComponents(block, stack)))
-                .mapToInt(ItemStack::getCount).sum();
+
+        int available = 0;
+        for (int slot = 0; slot < inventory.items.size(); slot++) {
+            ItemStack stack = inventory.getItem(slot);
+            if (isSlotLocked(trowel, slot)) continue;
+            if (blocks.stream().anyMatch(block -> ItemStack.isSameItemSameComponents(block, stack))) available += stack.getCount();
+        }
+        return available;
     }
 
     @Override
@@ -63,7 +82,7 @@ public class BuildersTrowelItem extends Item {
         ItemStack trowel = context.getItemInHand();
         int length = getLength(trowel);
         boolean row = length > 1;
-        if (getHotbarBlocks(player.getInventory(), row).isEmpty()) return InteractionResult.PASS;
+        if (getHotbarBlocks(player.getInventory(), trowel, row).isEmpty()) return InteractionResult.PASS;
 
         Level level = context.getLevel();
         if (level.isClientSide) return InteractionResult.SUCCESS;
@@ -72,9 +91,9 @@ public class BuildersTrowelItem extends Item {
         BlockHitResult hit = new BlockHitResult(context.getClickLocation(), context.getClickedFace(), context.getClickedPos(), context.isInside());
         List<BlockPos> placed = new ArrayList<>();
         if (row) {
-            new TrowelRow(player, hand, trowel, hit).visit(length, target -> placeRandomBlock(level, player, hand, target, true, placed));
+            new TrowelRow(player, hand, trowel, hit).visit(length, target -> placeRandomBlock(level, player, hand, trowel, target, true, placed));
         } else {
-            placeRandomBlock(level, player, hand, hit, false, placed);
+            placeRandomBlock(level, player, hand, trowel, hit, false, placed);
         }
         if (placed.isEmpty()) return InteractionResult.FAIL;
 
@@ -83,9 +102,9 @@ public class BuildersTrowelItem extends Item {
         return InteractionResult.CONSUME;
     }
 
-    private static boolean placeRandomBlock(Level level, Player player, InteractionHand hand, BlockHitResult hit, boolean row, List<BlockPos> placed) {
+    private static boolean placeRandomBlock(Level level, Player player, InteractionHand hand, ItemStack trowel, BlockHitResult hit, boolean row, List<BlockPos> placed) {
         Inventory inventory = player.getInventory();
-        ItemStack chosen = pickRandom(getHotbarBlocks(inventory, row), level.getRandom());
+        ItemStack chosen = pickRandom(getHotbarBlocks(inventory, trowel, row), level.getRandom());
         if (chosen == null) return false;
 
         BlockPlaceContext context = new BlockPlaceContext(player, hand, chosen, hit);
@@ -109,9 +128,10 @@ public class BuildersTrowelItem extends Item {
         }
     }
 
-    private static List<ItemStack> getHotbarBlocks(Inventory inventory, boolean row) {
+    private static List<ItemStack> getHotbarBlocks(Inventory inventory, ItemStack trowel, boolean row) {
         List<ItemStack> blocks = new ArrayList<>();
         for (int slot = 0; slot < Inventory.getSelectionSize(); slot++) {
+            if (isSlotLocked(trowel, slot)) continue;
             ItemStack stack = inventory.getItem(slot);
             if (stack.getItem() instanceof BlockItem item && (!row || isRowBlock(item))) blocks.add(stack);
         }
@@ -141,5 +161,6 @@ public class BuildersTrowelItem extends Item {
         tooltip.add(Component.translatable("tooltip.vpu.builders_trowel").withStyle(ChatFormatting.GOLD));
         tooltip.add(Component.translatable("tooltip.vpu.builders_trowel.length", getLength(stack)).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable("tooltip.vpu.builders_trowel.scroll").withStyle(ChatFormatting.DARK_GRAY));
+        tooltip.add(Component.translatable("tooltip.vpu.builders_trowel.lock").withStyle(ChatFormatting.DARK_GRAY));
     }
 }

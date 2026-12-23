@@ -8,5 +8,7 @@ public class VPUNetwork {
                 NameTagNamePacket.STREAM_CODEC, NameTagNamePacket::handle);
         Balm.networking().registerServerboundPacket(TrowelLengthPacket.TYPE, TrowelLengthPacket.class,
                 TrowelLengthPacket.STREAM_CODEC, TrowelLengthPacket::handle);
+        Balm.networking().registerServerboundPacket(TrowelLockPacket.TYPE, TrowelLockPacket.class,
+                TrowelLockPacket.STREAM_CODEC, TrowelLockPacket::handle);
     }
 }
