@@ -2,9 +2,14 @@ package com.misterd.vpu;
 
 import net.blay09.mods.balm.api.config.reflection.Comment;
 import net.blay09.mods.balm.api.config.reflection.Config;
+import net.blay09.mods.balm.api.config.reflection.Synced;
 
 @Config(Vanillaplusutils.MOD_ID)
 public class VanillaplusutilsConfig {
+
+    @Synced
+    @Comment("Lets players jump over fences, walls and fence gates")
+    public boolean fenceAndWallJumping = true;
 
     public Effigies effigies = new Effigies();
 

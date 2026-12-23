@@ -1,0 +1,10 @@
+package com.misterd.vpu.network;
+
+import net.blay09.mods.balm.api.Balm;
+
+public class VPUNetwork {
+    public static void register() {
+        Balm.networking().registerServerboundPacket(NameTagNamePacket.TYPE, NameTagNamePacket.class,
+                NameTagNamePacket.STREAM_CODEC, NameTagNamePacket::handle);
+    }
+}

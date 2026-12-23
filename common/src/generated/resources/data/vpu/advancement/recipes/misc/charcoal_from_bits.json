@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_charcoal_bits": {
+      "conditions": {
+        "items": [
+          {
+            "items": "vpu:charcoal_bits"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "vpu:charcoal_from_bits"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_charcoal_bits"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "vpu:charcoal_from_bits"
+    ]
+  }
+}

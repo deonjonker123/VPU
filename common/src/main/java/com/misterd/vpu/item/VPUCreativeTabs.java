@@ -17,6 +17,8 @@ public class VPUCreativeTabs {
                         output.accept(VPUBlocks.FILTERED_HOPPER);
                         output.accept(VPUBlocks.FAST_HOPPER);
                         output.accept(VPUBlocks.CHARCOAL_BLOCK);
+                        output.accept(VPUItems.COAL_BITS);
+                        output.accept(VPUItems.CHARCOAL_BITS);
                         output.accept(VPUBlocks.SCONCE);
                         VPUBlocks.EFFIGIES.values().forEach(output::accept);
                         output.accept(VPUItems.STONE_PAXEL);

@@ -1,6 +1,12 @@
 {
   "creativetab.vpu": "VanillaPlusUtils",
   "creativetab.vpu.building": "VanillaPlusUtils: Building Blocks",
+  "screen.vpu.name_tag": "Name Tag",
+  "screen.vpu.name_tag.set": "Set",
+  "screen.vpu.name_tag.cancel": "Cancel",
+  "screen.vpu.name_tag.field": "Name",
+  "item.vpu.coal_bits": "Coal Bits",
+  "item.vpu.charcoal_bits": "Charcoal Bits",
   "item.vpu.obsidian_boat": "Obsidian Boat",
   "item.vpu.obsidian_chest_boat": "Obsidian Chest Boat",
   "item.vpu.stone_paxel": "Stone Paxel",

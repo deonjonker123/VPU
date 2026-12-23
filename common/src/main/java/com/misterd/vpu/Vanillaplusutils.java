@@ -4,9 +4,11 @@ import com.misterd.vpu.block.VPUBlocks;
 import com.misterd.vpu.blockentity.VPUBlockEntities;
 import com.misterd.vpu.entity.VPUEntities;
 import com.misterd.vpu.event.EffigyEvents;
+import com.misterd.vpu.event.NameTagEvents;
 import com.misterd.vpu.gui.VPUMenuTypes;
 import com.misterd.vpu.item.VPUCreativeTabs;
 import com.misterd.vpu.item.VPUItems;
+import com.misterd.vpu.network.VPUNetwork;
 import net.blay09.mods.balm.api.Balm;
 import net.blay09.mods.balm.core.BalmRegistrars;
 import net.blay09.mods.balm.world.entity.BalmEntityTypeRegistrar;
@@ -40,6 +42,7 @@ public class Vanillaplusutils {
 
     public static void initialize(BalmRegistrars registrars) {
         Balm.getConfig().registerConfig(VanillaplusutilsConfig.class);
+        VPUNetwork.register();
 
         registrars.blocks(registrar -> {
             blocks = registrar;
@@ -67,5 +70,6 @@ public class Vanillaplusutils {
         });
 
         EffigyEvents.register();
+        NameTagEvents.register();
     }
 }

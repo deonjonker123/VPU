@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "vpu:coal_bits"
+    },
+    {
+      "item": "vpu:coal_bits"
+    },
+    {
+      "item": "vpu:coal_bits"
+    },
+    {
+      "item": "vpu:coal_bits"
+    },
+    {
+      "item": "vpu:coal_bits"
+    },
+    {
+      "item": "vpu:coal_bits"
+    },
+    {
+      "item": "vpu:coal_bits"
+    },
+    {
+      "item": "vpu:coal_bits"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:coal"
+  }
+}

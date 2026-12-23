@@ -13,6 +13,10 @@ import net.minecraft.world.item.Tiers;
 import java.util.function.Function;
 
 public class VPUItems {
+    public static final DeferredItem COAL_BITS = registerItem("coal_bits", Item::new);
+
+    public static final DeferredItem CHARCOAL_BITS = registerItem("charcoal_bits", Item::new);
+
     public static final DeferredItem OBSIDIAN_BOAT = registerItem("obsidian_boat",
             p -> new ObsidianBoatItem(() -> VPUEntities.OBSIDIAN_BOAT.value(), p.stacksTo(1).fireResistant()));
 

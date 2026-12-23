@@ -33,6 +33,22 @@ public class VPURecipeProvider extends FabricRecipeProvider {
                 .requires(VPUBlocks.CHARCOAL_BLOCK)
                 .unlockedBy("has_charcoal_block", has(VPUBlocks.CHARCOAL_BLOCK)).save(output, Vanillaplusutils.id("charcoal_from_charcoal_block"));
 
+        shapeless(RecipeCategory.MISC, VPUItems.COAL_BITS, 8)
+                .requires(Items.COAL)
+                .unlockedBy("has_coal", has(Items.COAL)).save(output);
+
+        shapeless(RecipeCategory.MISC, VPUItems.CHARCOAL_BITS, 8)
+                .requires(Items.CHARCOAL)
+                .unlockedBy("has_charcoal", has(Items.CHARCOAL)).save(output);
+
+        shapeless(RecipeCategory.MISC, Items.COAL)
+                .requires(VPUItems.COAL_BITS, 8)
+                .unlockedBy("has_coal_bits", has(VPUItems.COAL_BITS)).save(output, Vanillaplusutils.id("coal_from_bits"));
+
+        shapeless(RecipeCategory.MISC, Items.CHARCOAL)
+                .requires(VPUItems.CHARCOAL_BITS, 8)
+                .unlockedBy("has_charcoal_bits", has(VPUItems.CHARCOAL_BITS)).save(output, Vanillaplusutils.id("charcoal_from_bits"));
+
         shaped(RecipeCategory.MISC, VPUBlocks.KILN)
                 .pattern("BBB").pattern("BFB").pattern("SSS")
                 .define('B', Items.IRON_INGOT)

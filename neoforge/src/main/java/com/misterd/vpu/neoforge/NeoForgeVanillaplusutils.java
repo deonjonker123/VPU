@@ -5,11 +5,14 @@ import com.misterd.vpu.blockentity.VPUBlockEntities;
 import com.misterd.vpu.util.VPUFuels;
 import net.blay09.mods.balm.api.Balm;
 import net.blay09.mods.balm.neoforge.NeoForgeLoadContext;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.Items;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
 import net.neoforged.neoforge.items.VanillaHopperItemHandler;
 import net.neoforged.neoforge.items.wrapper.SidedInvWrapper;
 
@@ -21,11 +24,18 @@ public class NeoForgeVanillaplusutils {
         Balm.initializeMod(Vanillaplusutils.MOD_ID, context, Vanillaplusutils::initialize);
         modEventBus.addListener(FMLCommonSetupEvent.class, event -> event.enqueueWork(VPUFuels::register));
         modEventBus.addListener(RegisterCapabilitiesEvent.class, NeoForgeVanillaplusutils::registerCapabilities);
+        modEventBus.addListener(ModifyDefaultComponentsEvent.class, NeoForgeVanillaplusutils::modifyComponents);
     }
 
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VPUBlockEntities.KILN_BE.get(), (kiln, side) -> new SidedInvWrapper(kiln, side));
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VPUBlockEntities.FILTERED_HOPPER_BE.get(), (hopper, side) -> new VanillaHopperItemHandler(hopper));
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VPUBlockEntities.FAST_HOPPER_BE.get(), (hopper, side) -> new VanillaHopperItemHandler(hopper));
+    }
+
+    private static void modifyComponents(ModifyDefaultComponentsEvent event) {
+        event.modify(Items.POTION, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 16));
+        event.modify(Items.SPLASH_POTION, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 16));
+        event.modify(Items.LINGERING_POTION, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 16));
     }
 }

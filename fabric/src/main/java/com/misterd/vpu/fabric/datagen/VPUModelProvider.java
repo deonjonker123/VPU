@@ -115,6 +115,8 @@ public class VPUModelProvider extends FabricModelProvider {
     public void generateItemModels(ItemModelGenerators gen) {
         gen.generateFlatItem(VPUBlocks.FILTERED_HOPPER.asItem(), ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(VPUBlocks.FAST_HOPPER.asItem(), ModelTemplates.FLAT_ITEM);
+        gen.generateFlatItem(VPUItems.COAL_BITS.asItem(), ModelTemplates.FLAT_ITEM);
+        gen.generateFlatItem(VPUItems.CHARCOAL_BITS.asItem(), ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(VPUItems.OBSIDIAN_BOAT.asItem(), ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(VPUItems.OBSIDIAN_CHEST_BOAT.asItem(), ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(VPUItems.STONE_PAXEL.asItem(), ModelTemplates.FLAT_HANDHELD_ITEM);

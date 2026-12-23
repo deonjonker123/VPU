@@ -5,8 +5,11 @@ import com.misterd.vpu.entity.VPUEntities;
 import com.misterd.vpu.entity.client.ObsidianBoatRenderer;
 import com.misterd.vpu.gui.VPUMenuTypes;
 import com.misterd.vpu.gui.custom.FilteredHopperScreen;
+import com.misterd.vpu.gui.custom.NameTagScreen;
 import net.blay09.mods.balm.client.BalmClientRegistrars;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.world.item.ItemStack;
 
 public class VanillaplusutilsClient {
 
@@ -20,5 +23,9 @@ public class VanillaplusutilsClient {
             registrar.setRenderLayer(VPUBlocks.FILTERED_HOPPER, RenderType.cutoutMipped());
             registrar.setRenderLayer(VPUBlocks.FAST_HOPPER, RenderType.cutoutMipped());
         });
+    }
+
+    public static void openNameTagScreen(ItemStack stack) {
+        Minecraft.getInstance().setScreen(new NameTagScreen(stack));
     }
 }
