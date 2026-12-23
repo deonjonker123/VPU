@@ -10,11 +10,14 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.WallBlock;
+import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.PushReaction;
 
+import java.util.EnumMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.function.BiFunction;
 import java.util.function.Function;
 
 public class VPUBlocks {
@@ -30,6 +33,9 @@ public class VPUBlocks {
 
     public static final DeferredBlock SCONCE = registerBlock("sconce",
             p -> new SconceBlock(p.strength(2F, 6F).sound(SoundType.METAL).noOcclusion().pushReaction(PushReaction.DESTROY)));
+
+    public static final Map<WeatherState, DeferredBlock> COPPER_SCONCES = registerCopperSconces("", WeatheringSconceBlock::new);
+    public static final Map<WeatherState, DeferredBlock> WAXED_COPPER_SCONCES = registerCopperSconces("waxed_", (state, p) -> new SconceBlock(p));
 
     public static final DeferredBlock KILN = registerBlock("kiln",
             p -> new KilnBlock(p.strength(3F, 6F).sound(SoundType.STONE).requiresCorrectToolForDrops()
@@ -123,6 +129,16 @@ public class VPUBlocks {
 
     static DeferredBlock registerBlock(String name, Function<BlockBehaviour.Properties, Block> function) {
         return Vanillaplusutils.blocks.register(name, function, p -> p).withDefaultItem().asDeferredBlock();
+    }
+
+    private static Map<WeatherState, DeferredBlock> registerCopperSconces(String prefix, BiFunction<WeatherState, BlockBehaviour.Properties, Block> factory) {
+        Map<WeatherState, DeferredBlock> sconces = new EnumMap<>(WeatherState.class);
+        for (WeatherState state : WeatherState.values()) {
+            String age = state == WeatherState.UNAFFECTED ? "" : state.getSerializedName() + "_";
+            sconces.put(state, registerBlock(prefix + age + "copper_sconce",
+                    p -> factory.apply(state, p.strength(2F, 6F).sound(SoundType.COPPER).noOcclusion().pushReaction(PushReaction.DESTROY))));
+        }
+        return sconces;
     }
 
     private static DeferredBlock registerChest(ChestTier tier, float resistance, SoundType sound, Function<Item.Properties, Item.Properties> itemProperties) {

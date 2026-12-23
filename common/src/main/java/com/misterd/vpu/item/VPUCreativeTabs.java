@@ -26,6 +26,8 @@ public class VPUCreativeTabs {
                         output.accept(VPUItems.COAL_BITS);
                         output.accept(VPUItems.CHARCOAL_BITS);
                         output.accept(VPUBlocks.SCONCE);
+                        VPUBlocks.COPPER_SCONCES.values().forEach(output::accept);
+                        VPUBlocks.WAXED_COPPER_SCONCES.values().forEach(output::accept);
                         VPUBlocks.EFFIGIES.values().forEach(output::accept);
                         output.accept(VPUItems.STONE_PAXEL);
                         output.accept(VPUItems.IRON_PAXEL);

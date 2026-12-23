@@ -1,20 +1,34 @@
 package com.misterd.vpu.fabric;
 
 import com.misterd.vpu.Vanillaplusutils;
+import com.misterd.vpu.block.VPUBlocks;
 import com.misterd.vpu.util.VPUFuels;
 import net.blay09.mods.balm.api.Balm;
 import net.blay09.mods.balm.api.EmptyLoadContext;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
+import net.fabricmc.fabric.api.registry.OxidizableBlocksRegistry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
 
 public class FabricVanillaplusutils implements ModInitializer {
     @Override
     public void onInitialize() {
         Balm.initializeMod(Vanillaplusutils.MOD_ID, EmptyLoadContext.INSTANCE, Vanillaplusutils::initialize);
         VPUFuels.register();
+        registerCopperSconces();
         DefaultItemComponentEvents.MODIFY.register(FabricVanillaplusutils::modifyComponents);
+    }
+
+    private static void registerCopperSconces() {
+        WeatherState[] states = WeatherState.values();
+        for (int i = 1; i < states.length; i++) {
+            OxidizableBlocksRegistry.registerOxidizableBlockPair(
+                    VPUBlocks.COPPER_SCONCES.get(states[i - 1]).asBlock(), VPUBlocks.COPPER_SCONCES.get(states[i]).asBlock());
+        }
+        VPUBlocks.COPPER_SCONCES.forEach((state, sconce) ->
+                OxidizableBlocksRegistry.registerWaxableBlockPair(sconce.asBlock(), VPUBlocks.WAXED_COPPER_SCONCES.get(state).asBlock()));
     }
 
     private static void modifyComponents(DefaultItemComponentEvents.ModifyContext context) {

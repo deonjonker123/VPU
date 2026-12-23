@@ -1,0 +1,13 @@
+{
+  "values": {
+    "vpu:copper_sconce": {
+      "next_oxidation_stage": "vpu:exposed_copper_sconce"
+    },
+    "vpu:exposed_copper_sconce": {
+      "next_oxidation_stage": "vpu:weathered_copper_sconce"
+    },
+    "vpu:weathered_copper_sconce": {
+      "next_oxidation_stage": "vpu:oxidized_copper_sconce"
+    }
+  }
+}

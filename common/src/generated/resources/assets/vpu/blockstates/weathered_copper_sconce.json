@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=east,mount=block": {
+      "model": "vpu:block/weathered_copper_sconce",
+      "y": 90
+    },
+    "facing=east,mount=fence": {
+      "model": "vpu:block/weathered_copper_sconce_fence",
+      "y": 90
+    },
+    "facing=east,mount=wall": {
+      "model": "vpu:block/weathered_copper_sconce_wall",
+      "y": 90
+    },
+    "facing=north,mount=block": {
+      "model": "vpu:block/weathered_copper_sconce"
+    },
+    "facing=north,mount=fence": {
+      "model": "vpu:block/weathered_copper_sconce_fence"
+    },
+    "facing=north,mount=wall": {
+      "model": "vpu:block/weathered_copper_sconce_wall"
+    },
+    "facing=south,mount=block": {
+      "model": "vpu:block/weathered_copper_sconce",
+      "y": 180
+    },
+    "facing=south,mount=fence": {
+      "model": "vpu:block/weathered_copper_sconce_fence",
+      "y": 180
+    },
+    "facing=south,mount=wall": {
+      "model": "vpu:block/weathered_copper_sconce_wall",
+      "y": 180
+    },
+    "facing=west,mount=block": {
+      "model": "vpu:block/weathered_copper_sconce",
+      "y": 270
+    },
+    "facing=west,mount=fence": {
+      "model": "vpu:block/weathered_copper_sconce_fence",
+      "y": 270
+    },
+    "facing=west,mount=wall": {
+      "model": "vpu:block/weathered_copper_sconce_wall",
+      "y": 270
+    }
+  }
+}

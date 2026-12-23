@@ -1,0 +1,16 @@
+{
+  "values": {
+    "vpu:copper_sconce": {
+      "waxed": "vpu:waxed_copper_sconce"
+    },
+    "vpu:exposed_copper_sconce": {
+      "waxed": "vpu:waxed_exposed_copper_sconce"
+    },
+    "vpu:weathered_copper_sconce": {
+      "waxed": "vpu:waxed_weathered_copper_sconce"
+    },
+    "vpu:oxidized_copper_sconce": {
+      "waxed": "vpu:waxed_oxidized_copper_sconce"
+    }
+  }
+}

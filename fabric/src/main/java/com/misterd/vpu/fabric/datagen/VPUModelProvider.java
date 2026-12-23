@@ -3,6 +3,7 @@ package com.misterd.vpu.fabric.datagen;
 import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.block.VPUBlocks;
 import com.misterd.vpu.item.VPUItems;
+import com.misterd.vpu.util.SconceMount;
 import com.misterd.vpu.util.VPUBlockStateProperties;
 import com.misterd.vpu.util.VerticalSlabType;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
@@ -24,8 +25,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
+import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -35,6 +39,9 @@ public class VPUModelProvider extends FabricModelProvider {
             Optional.empty(),
             TextureSlot.BOTTOM, TextureSlot.TOP, TextureSlot.SIDE
     );
+
+    private static final TextureSlot SCONCE_IRON = TextureSlot.create("iron");
+    private static final TextureSlot SCONCE_RIVET = TextureSlot.create("rivet");
 
     private static final Map<Block, TextureMapping> VERTICAL_SLAB_TEXTURES = Map.of(
             Blocks.SANDSTONE, textures("sandstone", "sandstone_top", "sandstone_bottom"),
@@ -61,6 +68,15 @@ public class VPUModelProvider extends FabricModelProvider {
 
     private static Variant variant(ResourceLocation model, VariantProperties.Rotation rotation) {
         return Variant.variant().with(VariantProperties.MODEL, model).with(VariantProperties.Y_ROT, rotation);
+    }
+
+    private static Variant horizontalVariant(ResourceLocation model, Direction facing) {
+        return switch (facing) {
+            case EAST -> variant(model, VariantProperties.Rotation.R90);
+            case SOUTH -> variant(model, VariantProperties.Rotation.R180);
+            case WEST -> variant(model, VariantProperties.Rotation.R270);
+            default -> Variant.variant().with(VariantProperties.MODEL, model);
+        };
     }
 
     private static Variant barrelVariant(ResourceLocation model, Direction facing) {
@@ -128,12 +144,40 @@ public class VPUModelProvider extends FabricModelProvider {
         gen.delegateItemModel(barrel, closedModel);
     }
 
+    private void createCopperSconce(BlockModelGenerators gen, WeatherState state, Block copper) {
+        Block sconce = VPUBlocks.COPPER_SCONCES.get(state).asBlock();
+        Block waxedSconce = VPUBlocks.WAXED_COPPER_SCONCES.get(state).asBlock();
+        TextureMapping mapping = new TextureMapping()
+                .put(TextureSlot.PARTICLE, TextureMapping.getBlockTexture(copper))
+                .put(SCONCE_IRON, TextureMapping.getBlockTexture(copper))
+                .put(SCONCE_RIVET, TextureMapping.getBlockTexture(Blocks.ANVIL));
+
+        Map<SconceMount, ResourceLocation> models = new EnumMap<>(SconceMount.class);
+        for (SconceMount mount : SconceMount.values()) {
+            String suffix = mount == SconceMount.BLOCK ? "" : "_" + mount.getSerializedName();
+            ModelTemplate template = new ModelTemplate(Optional.of(Vanillaplusutils.id("block/sconce" + suffix)), Optional.empty(),
+                    TextureSlot.PARTICLE, SCONCE_IRON, SCONCE_RIVET);
+            models.put(mount, template.createWithSuffix(sconce, suffix, mapping, gen.modelOutput));
+        }
+
+        for (Block block : List.of(sconce, waxedSconce)) {
+            gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(block)
+                    .with(PropertyDispatch.properties(BlockStateProperties.HORIZONTAL_FACING, VPUBlockStateProperties.SCONCE_MOUNT)
+                            .generate((facing, mount) -> horizontalVariant(models.get(mount), facing))));
+            gen.delegateItemModel(block, models.get(SconceMount.BLOCK));
+        }
+    }
+
     @Override
     public void generateBlockStateModels(BlockModelGenerators gen) {
         gen.createTrivialCube(VPUBlocks.CHARCOAL_BLOCK.asBlock());
         gen.createFurnace(VPUBlocks.KILN.asBlock(), TexturedModel.ORIENTABLE_ONLY_TOP);
         gen.delegateItemModel(VPUBlocks.KILN.asBlock(), ModelLocationUtils.getModelLocation(VPUBlocks.KILN.asBlock()));
         gen.delegateItemModel(VPUBlocks.SCONCE.asBlock(), Vanillaplusutils.id("block/sconce"));
+        createCopperSconce(gen, WeatherState.UNAFFECTED, Blocks.COPPER_BLOCK);
+        createCopperSconce(gen, WeatherState.EXPOSED, Blocks.EXPOSED_COPPER);
+        createCopperSconce(gen, WeatherState.WEATHERED, Blocks.WEATHERED_COPPER);
+        createCopperSconce(gen, WeatherState.OXIDIZED, Blocks.OXIDIZED_COPPER);
         createHopper(gen, VPUBlocks.FILTERED_HOPPER.asBlock());
         createHopper(gen, VPUBlocks.FAST_HOPPER.asBlock());
         createChest(gen, VPUBlocks.IRON_CHEST.asBlock(), Blocks.IRON_BLOCK);

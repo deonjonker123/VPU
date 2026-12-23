@@ -30,6 +30,8 @@ public class VPUBlockTagsProvider extends FabricTagProvider.BlockTagProvider {
         var pickaxe = getOrCreateTagBuilder(BlockTags.MINEABLE_WITH_PICKAXE);
         pickaxe.add(VPUBlocks.CHARCOAL_BLOCK.asBlock());
         pickaxe.add(VPUBlocks.SCONCE.asBlock());
+        VPUBlocks.COPPER_SCONCES.values().forEach(sconce -> pickaxe.add(sconce.asBlock()));
+        VPUBlocks.WAXED_COPPER_SCONCES.values().forEach(sconce -> pickaxe.add(sconce.asBlock()));
         pickaxe.add(VPUBlocks.KILN.asBlock());
         pickaxe.add(VPUBlocks.FILTERED_HOPPER.asBlock());
         pickaxe.add(VPUBlocks.FAST_HOPPER.asBlock());

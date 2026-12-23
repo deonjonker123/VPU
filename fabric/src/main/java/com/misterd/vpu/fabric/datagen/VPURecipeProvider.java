@@ -13,6 +13,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -97,11 +98,9 @@ public class VPURecipeProvider extends FabricRecipeProvider {
                 .unlocks("has_netherite_ingot", has(Items.NETHERITE_INGOT))
                 .save(output, Vanillaplusutils.id("netherite_chest_upgrade_smithing"));
 
-        shaped(RecipeCategory.DECORATIONS, VPUBlocks.SCONCE, 4)
-                .pattern("NIN").pattern(" I ")
-                .define('N', Items.IRON_NUGGET)
-                .define('I', Items.IRON_INGOT)
-                .unlockedBy("has_iron_ingot", has(Items.IRON_INGOT)).save(output);
+        sconce(VPUBlocks.SCONCE, Items.IRON_INGOT, output);
+        sconce(VPUBlocks.COPPER_SCONCES.get(WeatherState.UNAFFECTED), Items.COPPER_INGOT, output);
+        VPUBlocks.COPPER_SCONCES.forEach((state, sconce) -> waxed(VPUBlocks.WAXED_COPPER_SCONCES.get(state), sconce, output));
 
         shaped(RecipeCategory.TRANSPORTATION, VPUItems.OBSIDIAN_BOAT)
                 .pattern("O O").pattern("OOO")
@@ -196,6 +195,20 @@ public class VPURecipeProvider extends FabricRecipeProvider {
                 .define('M', material)
                 .define('P', ItemTags.PLANKS)
                 .unlockedBy(getHasName(material), has(material)).save(output);
+    }
+
+    private static void sconce(ItemLike sconce, ItemLike ingot, RecipeOutput output) {
+        shaped(RecipeCategory.DECORATIONS, sconce, 4)
+                .pattern("NIN").pattern(" I ")
+                .define('N', Items.IRON_NUGGET)
+                .define('I', ingot)
+                .unlockedBy(getHasName(ingot), has(ingot)).save(output);
+    }
+
+    private static void waxed(ItemLike waxed, ItemLike unwaxed, RecipeOutput output) {
+        shapeless(RecipeCategory.DECORATIONS, waxed)
+                .requires(unwaxed).requires(Items.HONEYCOMB)
+                .unlockedBy(getHasName(unwaxed), has(unwaxed)).save(output);
     }
 
     private static void paxel(ItemLike paxel, ItemLike axe, ItemLike pickaxe, ItemLike shovel, RecipeOutput output) {

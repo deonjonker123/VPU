@@ -26,6 +26,8 @@ public class VPULootTableProvider extends FabricBlockLootTableProvider {
     public void generate() {
         dropSelf(VPUBlocks.CHARCOAL_BLOCK.asBlock());
         dropSelf(VPUBlocks.SCONCE.asBlock());
+        VPUBlocks.COPPER_SCONCES.values().forEach(sconce -> dropSelf(sconce.asBlock()));
+        VPUBlocks.WAXED_COPPER_SCONCES.values().forEach(sconce -> dropSelf(sconce.asBlock()));
         add(VPUBlocks.KILN.asBlock(), createNameableBlockEntityTable(VPUBlocks.KILN.asBlock()));
         add(VPUBlocks.FILTERED_HOPPER.asBlock(), createNameableBlockEntityTable(VPUBlocks.FILTERED_HOPPER.asBlock()));
         add(VPUBlocks.FAST_HOPPER.asBlock(), createNameableBlockEntityTable(VPUBlocks.FAST_HOPPER.asBlock()));

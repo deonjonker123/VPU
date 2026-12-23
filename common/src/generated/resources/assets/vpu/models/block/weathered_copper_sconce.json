@@ -1,0 +1,8 @@
+{
+  "parent": "vpu:block/sconce",
+  "textures": {
+    "iron": "minecraft:block/weathered_copper",
+    "particle": "minecraft:block/weathered_copper",
+    "rivet": "minecraft:block/anvil"
+  }
+}
