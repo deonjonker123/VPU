@@ -1,37 +1,67 @@
-## Cool and useful vanilla plus stuff and things.
+Cool and useful vanilla plus stuff and things.
 
-Vertical slabs for wood and stone, walls made of wood, and sconces you can hang lanterns and chains from or stick candles on.
+## Building
 
-The kiln smelts stone, sand, clay and that kind of thing at twice the speed of a furnace. The filtered hopper only takes the item you tell it to. The fast hopper does the same, but moves an item every tick.
+**Vertical slabs** - For wood and stone.
 
-Right-click a stripped log with rotten flesh, a bone, gunpowder or a spider eye to carve an effigy. Stack up to four on mossy cobblestone, keep it dark, and mobs start spawning.
+**Wooden walls** - Walls, but wood.
 
-Pick up spawners with Silk Touch and upgrade them with Dragon's Breath. Reaping is a new enchantment that gives mobs a chance to drop their spawn egg.
+**Sconces** - Stick a torch or candle on top, or hang a lantern or chain from them. The copper ones oxidize, and you can wax them.
 
-Reroll enchantments for 1 lapis and a bit of XP. Put a catalyst in the new slot for more deterministic rolls. Diamonds give you Sharpness, for example. Hover over the slot to see what works on your item, or look it up in JEI.
+**Builder's Trowel** - Places random blocks from your hotbar. Sneak + scroll to place up to 9 in a row. It refills your hotbar from your inventory too.
 
-The grindstone pulls an enchantment off gear and puts it on a book.
+## Storage and machines
 
-Villagers follow while holding an emerald, and can be lead with a lead. You can reroll a new villager's trades until you buy something, and lock the ones you want to keep.
+**Bigger chests and barrels** - Iron, emerald, diamond and netherite. Every tier adds another vanilla chest worth of slots, the chests can be doubled.
 
-Paxels
+**Chest upgrades** - Right-click a placed chest or barrel to bump it up a tier. Your stuff stays inside. Double chests need two.
 
-A trowel that places random blocks from your hotbar
+**Kiln** - Smelts stone, sand, clay and that kind of thing at twice the speed of a furnace.
 
-An obsidian boat for lava. It sinks in water.
+**Filtered hopper** - Only takes the item you tell it to.
 
-Set of Emerald gear.
+**Fast hopper** - Same thing, but moves an item every tick.
 
-Bigger chests.
+## Gear
 
-Jump over fences and walls
+**Emerald tools and armor** - Sits between iron and diamond.
 
-Right-click a name tag to name it, no anvil needed
+**Paxels** - Pickaxe, axe and shovel in one, with 3x the durability.
 
-Potions stack to 16
+**Obsidian boat** - For lava. It sinks in water.
 
-Coal and charcoal bits that smelt one item each
+## Mobs
 
-Block of Charcoal
+**Effigies** - Right-click a stripped log with rotten flesh, a bone, gunpowder or a spider eye to carve one. Stack up to four on mossy cobblestone, keep it dark, and mobs start spawning.
 
-With Cobblemon installed you get slabs and walls for its blocks, plus a Berry Finder. Name it after a berry, right-click, and it tells you where the nearest one is.
+**Spawners** - Pick them up with Silk Touch and upgrade them with Dragon's Breath.
+
+**Reaping** - A new enchantment that gives mobs a chance to drop their spawn egg.
+
+**Villagers** - They follow you while you're holding an emerald, and you can put them on a lead. Reroll a new villager's trades until you buy something, and lock the ones you want to keep.
+
+## Enchanting
+
+**Rerolls** - Don't like your enchantments? Reroll them for 1 lapis and a bit of XP.
+
+**Catalysts** - Put one in the new slot to steer the roll. Diamonds give you Sharpness, for example. Hover over the slot to see what works on your item, or look it up in JEI.
+
+**Grindstone** - Pulls an enchantment off your gear and puts it on a book.
+
+## Small stuff
+
+- Jump over fences and walls
+- Right-click a name tag to name it, no anvil needed
+- Potions stack to 16
+- Coal and charcoal bits that smelt one item each
+- Block of Charcoal
+
+## Works with
+
+**Cobblemon** - Slabs and walls for its blocks, plus a Berry Finder. Name it after a berry, right-click, and it tells you where the nearest one is.
+
+**Vanilla Backport** (1.2 or newer) - Vertical slabs for pale oak, poplar, sulfur, cinnabar, wool and concrete, plus pale oak and poplar walls.
+
+## Config
+
+Fence jumping, Reaping's drop chance, and pretty much everything about the effigies.
