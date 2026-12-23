@@ -1,15 +1,19 @@
 package com.misterd.vpu.mixin;
 
+import com.misterd.vpu.util.SpawnerUpgrade;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
@@ -63,6 +67,12 @@ public abstract class SpawnerBlockMixin extends BaseEntityBlock {
         CustomData data = stack.get(DataComponents.BLOCK_ENTITY_DATA);
         BlockEntity spawner = level.getBlockEntity(pos);
         if (data != null && spawner != null) data.loadInto(spawner, level.registryAccess());
+    }
+
+    @Inject(method = "appendHoverText", at = @At("TAIL"))
+    private void vpu$showUpgrade(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag, CallbackInfo ci) {
+        CustomData data = stack.get(DataComponents.BLOCK_ENTITY_DATA);
+        if (data != null) tooltip.addAll(SpawnerUpgrade.tooltip(data.copyTag()));
     }
 
     @Inject(method = "spawnAfterBreak", at = @At("HEAD"), cancellable = true)

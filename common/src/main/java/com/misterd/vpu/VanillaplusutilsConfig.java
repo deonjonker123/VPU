@@ -11,6 +11,9 @@ public class VanillaplusutilsConfig {
     @Comment("Lets players jump over fences, walls and fence gates")
     public boolean fenceAndWallJumping = true;
 
+    @Comment("Chance per level of Reaping to drop the killed mob's spawn egg (0.0 - 1.0)")
+    public double reapingChancePerLevel = 0.05;
+
     public Effigies effigies = new Effigies();
 
     public static class Effigies {

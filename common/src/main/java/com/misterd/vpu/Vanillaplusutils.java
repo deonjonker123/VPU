@@ -5,6 +5,7 @@ import com.misterd.vpu.blockentity.VPUBlockEntities;
 import com.misterd.vpu.entity.VPUEntities;
 import com.misterd.vpu.event.EffigyEvents;
 import com.misterd.vpu.event.NameTagEvents;
+import com.misterd.vpu.event.SpawnerEvents;
 import com.misterd.vpu.gui.VPUMenuTypes;
 import com.misterd.vpu.item.VPUCreativeTabs;
 import com.misterd.vpu.item.VPUItems;
@@ -71,5 +72,6 @@ public class Vanillaplusutils {
 
         EffigyEvents.register();
         NameTagEvents.register();
+        SpawnerEvents.register();
     }
 }

@@ -1,0 +1,12 @@
+{
+  "values": [
+    "minecraft:warden",
+    "minecraft:wither",
+    "minecraft:ender_dragon",
+    "minecraft:ravager",
+    "minecraft:iron_golem",
+    "minecraft:villager",
+    "minecraft:wandering_trader",
+    "minecraft:phantom"
+  ]
+}

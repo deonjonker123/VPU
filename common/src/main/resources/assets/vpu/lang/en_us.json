@@ -1,6 +1,13 @@
 {
   "creativetab.vpu": "VanillaPlusUtils",
   "creativetab.vpu.building": "VanillaPlusUtils: Building Blocks",
+  "enchantment.vpu.reaping": "Reaping",
+  "tooltip.vpu.spawner.upgrade": "Dragon's Breath: %s/%s",
+  "tooltip.vpu.spawner.delay": "Spawn Delay: %s-%ss",
+  "tooltip.vpu.spawner.range": "Player Range: %s blocks",
+  "tooltip.vpu.spawner.mob_limit": "Nearby Mob Limit: %s",
+  "config.jade.plugin_vpu": "VanillaPlusUtils",
+  "config.jade.plugin_vpu.spawner_upgrade": "Spawner Upgrades",
   "screen.vpu.name_tag": "Name Tag",
   "screen.vpu.name_tag.set": "Set",
   "screen.vpu.name_tag.cancel": "Cancel",

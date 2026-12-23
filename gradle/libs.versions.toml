@@ -6,6 +6,7 @@ neoForge = "21.1.268"
 fabricApi = "0.116.19+1.21.1"
 fabricLoader = "0.20.1"
 kuma = "21.0.8+1.21"
+jade = "15.10.5"
 
 [libraries]
 minecraft = { module = "com.mojang:minecraft", version.ref = "minecraft" }

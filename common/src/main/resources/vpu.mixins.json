@@ -4,6 +4,7 @@
   "package": "com.misterd.vpu.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "BaseSpawnerMixin",
     "BoatMixin",
     "EntityMixin",
     "HopperBlockEntityAccessor",
