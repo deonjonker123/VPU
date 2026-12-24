@@ -9,5 +9,5 @@ import net.minecraft.world.item.Item;
 public class VPUItemTags {
     public static final TagKey<Item> KILN_SMELTABLES = TagKey.create(Registries.ITEM, Vanillaplusutils.id("kiln_smeltables"));
     public static final TagKey<Item> CURIOS_CRAFTING_STICK = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("curios", "crafting_stick"));
-    public static final TagKey<Item> TRINKETS_CRAFTING_STICK = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("trinkets", "legs/crafting_stick"));
+    public static final TagKey<Item> TRINKETS_CRAFTING_STICK = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("trinkets", "vpu/crafting_stick"));
 }

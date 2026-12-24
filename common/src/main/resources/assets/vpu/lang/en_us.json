@@ -253,7 +253,7 @@
   "jei.vpu.spawners.redstone_control": "Power it to switch it off",
 
   "curios.identifier.crafting_stick": "Crafting Stick",
-  "trinkets.slot.legs.crafting_stick": "Crafting Stick",
+  "trinkets.slot.vpu.crafting_stick": "Crafting Stick",
 
   "advancements.vpu.root.title": "Vanilla Plus Utils",
   "advancements.vpu.root.description": "Cool and useful vanilla plus stuff and things",
