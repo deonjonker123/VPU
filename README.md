@@ -57,6 +57,7 @@ Cool and useful vanilla plus stuff and things.
 - Coal and charcoal bits that smelt one item each
 - Block of Charcoal
 - Crafting table on a stick with a dedicated curious/trinkets slot
+- Right-click a ladder with a ladder to extend it. Look up to add to the top, look down to add to the bottom. Climb up and down ladders faster
 
 ## Works with
 

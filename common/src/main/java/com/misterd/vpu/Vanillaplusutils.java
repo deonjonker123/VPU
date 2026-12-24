@@ -90,5 +90,6 @@ public class Vanillaplusutils {
         NameTagEvents.register();
         SpawnerEvents.register();
         AnvilEvents.register();
+        LadderEvents.register();
     }
 }

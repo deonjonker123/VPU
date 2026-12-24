@@ -1,17 +1,24 @@
 package com.misterd.vpu.mixin;
 
 import com.misterd.vpu.event.FenceJump;
+import com.misterd.vpu.event.LadderSpeed;
 import com.misterd.vpu.event.Reaping;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin {
+
+    @Shadow
+    protected boolean jumping;
 
     @Inject(method = "jumpFromGround", at = @At("TAIL"))
     private void vpu$jumpOverFences(CallbackInfo ci) {
@@ -21,5 +28,16 @@ public abstract class LivingEntityMixin {
     @Inject(method = "dropFromLootTable", at = @At("TAIL"))
     private void vpu$dropSpawnEgg(DamageSource source, boolean hitByPlayer, CallbackInfo ci) {
         Reaping.onDropLoot((LivingEntity) (Object) this, source);
+    }
+
+    @Inject(method = "handleRelativeFrictionAndCalculateMovement", at = @At("RETURN"), cancellable = true)
+    private void vpu$climbLaddersFaster(Vec3 deltaMovement, float friction, CallbackInfoReturnable<Vec3> cir) {
+        if (!((Object) this instanceof Player player)) return;
+        if (player.horizontalCollision || jumping) cir.setReturnValue(LadderSpeed.ascend(player, cir.getReturnValue()));
+    }
+
+    @Inject(method = "handleOnClimbable", at = @At("RETURN"), cancellable = true)
+    private void vpu$descendLaddersFaster(Vec3 deltaMovement, CallbackInfoReturnable<Vec3> cir) {
+        if ((Object) this instanceof Player player) cir.setReturnValue(LadderSpeed.descend(player, deltaMovement, cir.getReturnValue()));
     }
 }

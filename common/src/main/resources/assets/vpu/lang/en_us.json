@@ -275,6 +275,8 @@
   "config.vpu.fenceAndWallJumping.tooltip": "Lets players jump over fences, walls and fence gates",
   "config.vpu.reapingPercentPerLevel": "Reaping Chance (%%)",
   "config.vpu.reapingPercentPerLevel.tooltip": "Spawn egg drop chance per level of Reaping, from 0 to 100",
+  "config.vpu.ladderSpeedPercent": "Ladder Speed Boost (%%)",
+  "config.vpu.ladderSpeedPercent.tooltip": "How much faster you climb up and down ladders. 0 is vanilla speed",
 
   "config.vpu.effigies.spawnAreaSize": "Spawn Area Size",
   "config.vpu.effigies.spawnAreaSize.tooltip": "Size of the spawn area around the pole's base, in blocks",
