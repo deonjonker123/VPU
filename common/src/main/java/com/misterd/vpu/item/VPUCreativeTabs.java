@@ -5,6 +5,7 @@ import com.misterd.vpu.block.VPUBackportBlocks;
 import com.misterd.vpu.block.VPUBlocks;
 import com.misterd.vpu.block.VPUCobblemonBlocks;
 import com.misterd.vpu.block.VPUCopperBlocks;
+import com.misterd.vpu.block.VPUGlassBlocks;
 import com.misterd.vpu.block.VPUPostBlocks;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
@@ -73,6 +74,7 @@ public class VPUCreativeTabs {
                         VPUBlocks.WOOD_WALLS.keySet().forEach(output::accept);
                         VPUBackportBlocks.WALLS.forEach(output::accept);
                         VPUCobblemonBlocks.WALLS.forEach(output::accept);
+                        output.accept(VPUGlassBlocks.TINTED_GLASS_PANE);
                     })).asHolder();
 
     public static void register() {}

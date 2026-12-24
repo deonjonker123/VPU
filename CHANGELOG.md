@@ -10,6 +10,7 @@ All notable changes to this project will be documented here.
 - Posts
 - Ladder speed and building convenience
 - Anvil repair and convenience
+- Tinted glass panes
 ### Changed
 - Trowel row preview and placement improvements
 - Netherite paxel now requires the component netherite tools as opposed to a smithing table recipe

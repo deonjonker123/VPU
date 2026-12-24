@@ -25,7 +25,8 @@
     "MerchantScreenMixin",
     "MinecraftMixin",
     "MouseHandlerMixin",
-    "AnvilScreenMixin"
+    "AnvilScreenMixin",
+    "LevelRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -3,6 +3,7 @@ package com.misterd.vpu.fabric.datagen;
 import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.block.VPUBlocks;
 import com.misterd.vpu.block.VPUCopperBlocks;
+import com.misterd.vpu.block.VPUGlassBlocks;
 import com.misterd.vpu.block.VPUPostBlocks;
 import com.misterd.vpu.block.custom.PostBlock;
 import com.misterd.vpu.item.VPUItems;
@@ -77,8 +78,12 @@ public class VPUModelProvider extends FabricModelProvider {
                 .put(TextureSlot.BOTTOM, ResourceLocation.withDefaultNamespace("block/" + bottom));
     }
 
+    private static Variant variant(ResourceLocation model) {
+        return Variant.variant().with(VariantProperties.MODEL, model);
+    }
+
     private static Variant variant(ResourceLocation model, VariantProperties.Rotation rotation) {
-        return Variant.variant().with(VariantProperties.MODEL, model).with(VariantProperties.Y_ROT, rotation);
+        return variant(model).with(VariantProperties.Y_ROT, rotation);
     }
 
     private static Variant horizontalVariant(ResourceLocation model, Direction facing) {
@@ -86,12 +91,12 @@ public class VPUModelProvider extends FabricModelProvider {
             case EAST -> variant(model, VariantProperties.Rotation.R90);
             case SOUTH -> variant(model, VariantProperties.Rotation.R180);
             case WEST -> variant(model, VariantProperties.Rotation.R270);
-            default -> Variant.variant().with(VariantProperties.MODEL, model);
+            default -> variant(model);
         };
     }
 
     private static Variant barrelVariant(ResourceLocation model, Direction facing) {
-        Variant variant = Variant.variant().with(VariantProperties.MODEL, model);
+        Variant variant = variant(model);
         if (facing == Direction.UP) return variant;
         if (facing == Direction.DOWN) return variant.with(VariantProperties.X_ROT, VariantProperties.Rotation.R180);
 
@@ -109,11 +114,11 @@ public class VPUModelProvider extends FabricModelProvider {
         ResourceLocation modelId = VERTICAL_SLAB_TEMPLATE.create(slabBlock, mapping, gen.modelOutput);
         gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(slabBlock)
                 .with(PropertyDispatch.property(VPUBlockStateProperties.VERTICAL_SLAB_TYPE)
-                        .select(VerticalSlabType.NORTH, Variant.variant().with(VariantProperties.MODEL, modelId))
+                        .select(VerticalSlabType.NORTH, variant(modelId))
                         .select(VerticalSlabType.SOUTH, variant(modelId, VariantProperties.Rotation.R180))
                         .select(VerticalSlabType.EAST, variant(modelId, VariantProperties.Rotation.R90))
                         .select(VerticalSlabType.WEST, variant(modelId, VariantProperties.Rotation.R270))
-                        .select(VerticalSlabType.DOUBLE, Variant.variant().with(VariantProperties.MODEL, ModelLocationUtils.getModelLocation(fullBlock)))));
+                        .select(VerticalSlabType.DOUBLE, variant(ModelLocationUtils.getModelLocation(fullBlock)))));
         gen.delegateItemModel(slabBlock, modelId);
     }
 
@@ -121,7 +126,7 @@ public class VPUModelProvider extends FabricModelProvider {
         TextureMapping mapping = VERTICAL_SLAB_TEXTURES.getOrDefault(fullBlock, TextureMapping.cube(fullBlock));
         ResourceLocation modelId = POST_TEMPLATE.create(post, mapping, gen.modelOutput);
         gen.blockStateOutput.accept(MultiPartGenerator.multiPart(post)
-                .with(Condition.condition().term(PostBlock.NORTH_WEST, true), Variant.variant().with(VariantProperties.MODEL, modelId))
+                .with(Condition.condition().term(PostBlock.NORTH_WEST, true), variant(modelId))
                 .with(Condition.condition().term(PostBlock.NORTH_EAST, true), postVariant(modelId, VariantProperties.Rotation.R90))
                 .with(Condition.condition().term(PostBlock.SOUTH_EAST, true), postVariant(modelId, VariantProperties.Rotation.R180))
                 .with(Condition.condition().term(PostBlock.SOUTH_WEST, true), postVariant(modelId, VariantProperties.Rotation.R270)));
@@ -130,6 +135,28 @@ public class VPUModelProvider extends FabricModelProvider {
 
     private static Variant postVariant(ResourceLocation model, VariantProperties.Rotation rotation) {
         return variant(model, rotation).with(VariantProperties.UV_LOCK, true);
+    }
+
+    private void createGlassPane(BlockModelGenerators gen, Block pane, Block glass, Block edge) {
+        TextureMapping mapping = new TextureMapping()
+                .put(TextureSlot.PANE, TextureMapping.getBlockTexture(glass))
+                .put(TextureSlot.EDGE, TextureMapping.getBlockTexture(edge, "_top"));
+        ResourceLocation post = ModelTemplates.STAINED_GLASS_PANE_POST.create(pane, mapping, gen.modelOutput);
+        ResourceLocation side = ModelTemplates.STAINED_GLASS_PANE_SIDE.create(pane, mapping, gen.modelOutput);
+        ResourceLocation sideAlt = ModelTemplates.STAINED_GLASS_PANE_SIDE_ALT.create(pane, mapping, gen.modelOutput);
+        ResourceLocation noSide = ModelTemplates.STAINED_GLASS_PANE_NOSIDE.create(pane, mapping, gen.modelOutput);
+        ResourceLocation noSideAlt = ModelTemplates.STAINED_GLASS_PANE_NOSIDE_ALT.create(pane, mapping, gen.modelOutput);
+        gen.blockStateOutput.accept(MultiPartGenerator.multiPart(pane)
+                .with(variant(post))
+                .with(Condition.condition().term(BlockStateProperties.NORTH, true), variant(side))
+                .with(Condition.condition().term(BlockStateProperties.EAST, true), variant(side, VariantProperties.Rotation.R90))
+                .with(Condition.condition().term(BlockStateProperties.SOUTH, true), variant(sideAlt))
+                .with(Condition.condition().term(BlockStateProperties.WEST, true), variant(sideAlt, VariantProperties.Rotation.R90))
+                .with(Condition.condition().term(BlockStateProperties.NORTH, false), variant(noSide))
+                .with(Condition.condition().term(BlockStateProperties.EAST, false), variant(noSideAlt))
+                .with(Condition.condition().term(BlockStateProperties.SOUTH, false), variant(noSideAlt, VariantProperties.Rotation.R90))
+                .with(Condition.condition().term(BlockStateProperties.WEST, false), variant(noSide, VariantProperties.Rotation.R270)));
+        ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(pane.asItem()), TextureMapping.layer0(glass), gen.modelOutput);
     }
 
     private void createWoodWall(BlockModelGenerators gen, Block wall, Block planks) {
@@ -147,8 +174,8 @@ public class VPUModelProvider extends FabricModelProvider {
         ResourceLocation side = ModelLocationUtils.getModelLocation(hopper, "_side");
         gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(hopper)
                 .with(PropertyDispatch.property(BlockStateProperties.FACING_HOPPER)
-                        .select(Direction.DOWN, Variant.variant().with(VariantProperties.MODEL, down))
-                        .select(Direction.NORTH, Variant.variant().with(VariantProperties.MODEL, side))
+                        .select(Direction.DOWN, variant(down))
+                        .select(Direction.NORTH, variant(side))
                         .select(Direction.EAST, variant(side, VariantProperties.Rotation.R90))
                         .select(Direction.SOUTH, variant(side, VariantProperties.Rotation.R180))
                         .select(Direction.WEST, variant(side, VariantProperties.Rotation.R270))));
@@ -156,7 +183,7 @@ public class VPUModelProvider extends FabricModelProvider {
 
     private void createChest(BlockModelGenerators gen, Block chest, Block particle) {
         ResourceLocation model = ModelTemplates.PARTICLE_ONLY.create(chest, TextureMapping.particle(particle), gen.modelOutput);
-        gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(chest, Variant.variant().with(VariantProperties.MODEL, model)));
+        gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(chest, variant(model)));
         gen.delegateItemModel(chest, ResourceLocation.withDefaultNamespace("item/chest"));
     }
 
@@ -220,6 +247,7 @@ public class VPUModelProvider extends FabricModelProvider {
         });
         VPUPostBlocks.POSTS.forEach((post, fullBlock) -> createPost(gen, post.asBlock(), fullBlock));
         VPUBlocks.WOOD_WALLS.forEach((wall, planks) -> createWoodWall(gen, wall.asBlock(), planks));
+        createGlassPane(gen, VPUGlassBlocks.TINTED_GLASS_PANE.asBlock(), Blocks.TINTED_GLASS, VPUGlassBlocks.TINTED_GLASS_PANE.asBlock());
     }
 
     @Override

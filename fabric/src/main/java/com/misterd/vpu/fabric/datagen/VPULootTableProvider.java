@@ -2,6 +2,7 @@ package com.misterd.vpu.fabric.datagen;
 
 import com.misterd.vpu.block.VPUBlocks;
 import com.misterd.vpu.block.VPUCopperBlocks;
+import com.misterd.vpu.block.VPUGlassBlocks;
 import com.misterd.vpu.block.VPUPostBlocks;
 import com.misterd.vpu.block.custom.PostBlock;
 import com.misterd.vpu.util.VPUBlockStateProperties;
@@ -49,6 +50,7 @@ public class VPULootTableProvider extends FabricBlockLootTableProvider {
         });
         VPUPostBlocks.POSTS.keySet().forEach(post -> add(post.asBlock(), createPostItemTable(post.asBlock())));
         VPUBlocks.WOOD_WALLS.keySet().forEach(wall -> dropSelf(wall.asBlock()));
+        dropSelf(VPUGlassBlocks.TINTED_GLASS_PANE.asBlock());
     }
 
     private LootTable.Builder createVerticalSlabItemTable(Block slab) {

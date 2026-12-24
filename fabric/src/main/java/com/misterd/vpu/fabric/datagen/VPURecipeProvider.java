@@ -4,6 +4,7 @@ import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.block.VPUBlocks;
 import com.misterd.vpu.block.VPUCopperBlocks;
 import com.misterd.vpu.block.VPUCopperBlocks.CopperSlab;
+import com.misterd.vpu.block.VPUGlassBlocks;
 import com.misterd.vpu.item.VPUItems;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
@@ -180,11 +181,15 @@ public class VPURecipeProvider extends FabricRecipeProvider {
         paxel(VPUItems.DIAMOND_PAXEL, Items.DIAMOND_AXE, Items.DIAMOND_PICKAXE, Items.DIAMOND_SHOVEL, output);
         paxel(VPUItems.NETHERITE_PAXEL, Items.NETHERITE_AXE, Items.NETHERITE_PICKAXE, Items.NETHERITE_SHOVEL, output);
 
-
         VPUBlocks.WOOD_VERTICAL_SLABS.forEach((slab, fullBlock) -> verticalSlab(slab, fullBlock, output));
         VPUBlocks.STONE_VERTICAL_SLABS.forEach((slab, fullBlock) -> cuttableVerticalSlab(slab, fullBlock, output));
         copperVerticalSlabs(output);
         VPUBlocks.WOOD_WALLS.forEach((wall, planks) -> woodWall(wall, planks, output));
+
+        shaped(RecipeCategory.DECORATIONS, VPUGlassBlocks.TINTED_GLASS_PANE, 16)
+                .pattern("GGG").pattern("GGG")
+                .define('G', Items.TINTED_GLASS)
+                .unlockedBy("has_tinted_glass", has(Items.TINTED_GLASS)).save(output);
     }
 
     private static void copperVerticalSlabs(RecipeOutput output) {
