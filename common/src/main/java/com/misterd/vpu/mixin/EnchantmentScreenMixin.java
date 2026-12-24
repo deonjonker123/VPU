@@ -5,10 +5,10 @@ import com.misterd.vpu.client.VPUKeyMappings;
 import com.misterd.vpu.enchantment.CatalystMenu;
 import com.misterd.vpu.enchantment.Catalysts;
 import com.misterd.vpu.enchantment.TableReroll;
+import com.misterd.vpu.gui.custom.IconButton;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.EnchantmentScreen;
@@ -43,7 +43,7 @@ public abstract class EnchantmentScreenMixin extends AbstractContainerScreen<Enc
     private final ButtonHotkey vpu$rerollKey = new ButtonHotkey(VPUKeyMappings.REROLL_ENCHANTMENTS);
 
     @Unique
-    private Button vpu$rerollButton;
+    private IconButton vpu$rerollButton;
 
     protected EnchantmentScreenMixin(EnchantmentMenu menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title);
@@ -61,12 +61,13 @@ public abstract class EnchantmentScreenMixin extends AbstractContainerScreen<Enc
 
     @Inject(method = "init", at = @At("TAIL"))
     private void vpu$addRerollButton(CallbackInfo ci) {
-        vpu$rerollButton = addRenderableWidget(Button.builder(Component.translatable("screen.vpu.enchanting.reroll"),
-                        button -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, TableReroll.BUTTON_ID))
-                .bounds(leftPos + 118, topPos + 72, 50, 11)
-                .tooltip(Tooltip.create(Component.translatable("screen.vpu.enchanting.reroll.cost", TableReroll.LAPIS_COST, TableReroll.XP_COST)))
-                .build());
+        Component label = Component.translatable("screen.vpu.enchanting.reroll");
+        Component cost = Component.translatable("screen.vpu.enchanting.reroll.cost", TableReroll.LAPIS_COST, TableReroll.XP_COST).withStyle(ChatFormatting.GRAY);
+        vpu$rerollButton = new IconButton(leftPos + 41, topPos + 34, IconButton.REROLL_U, label,
+                button -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, TableReroll.BUTTON_ID));
+        vpu$rerollButton.setTooltip(Tooltip.create(Component.empty().append(label).append("\n").append(cost)));
         vpu$rerollButton.active = TableReroll.canReroll(menu, minecraft.player);
+        addRenderableWidget(vpu$rerollButton);
     }
 
     @Inject(method = "containerTick", at = @At("TAIL"))
@@ -88,9 +89,16 @@ public abstract class EnchantmentScreenMixin extends AbstractContainerScreen<Enc
     @Inject(method = "renderBg", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/gui/screens/inventory/EnchantmentScreen;renderBook(Lnet/minecraft/client/gui/GuiGraphics;IIF)V"))
     private void vpu$drawSlots(GuiGraphics graphics, float partialTick, int mouseX, int mouseY, CallbackInfo ci) {
+        graphics.blit(ENCHANTING_TABLE_LOCATION, leftPos + 14, topPos + 46, 14, 65, 38, 18);
         for (int x = 5; x <= 41; x += 18) {
-            graphics.blit(ENCHANTING_TABLE_LOCATION, leftPos + x, topPos + 46, 14, 46, 18, 18);
+            graphics.blit(ENCHANTING_TABLE_LOCATION, leftPos + x, topPos + 53, 14, 46, 18, 18);
         }
+    }
+
+    @ModifyArg(method = "renderBg", index = 1, at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/client/gui/screens/inventory/EnchantmentScreen;renderBook(Lnet/minecraft/client/gui/GuiGraphics;IIF)V"))
+    private int vpu$moveBook(int x) {
+        return x - 10;
     }
 
     @Redirect(method = "renderBg", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/EnchantmentMenu;getGoldCount()I"))

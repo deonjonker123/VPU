@@ -88,10 +88,15 @@ public abstract class EnchantmentMenuMixin extends AbstractContainerMenu impleme
         return 24;
     }
 
+    @ModifyConstant(method = "<init>(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/inventory/ContainerLevelAccess;)V", constant = @Constant(intValue = 47))
+    private static int vpu$lowerSlots(int y) {
+        return 54;
+    }
+
     @Inject(method = "<init>(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/inventory/ContainerLevelAccess;)V", at = @At("TAIL"))
     private void vpu$addCatalystSlot(int containerId, Inventory playerInventory, ContainerLevelAccess access, CallbackInfo ci) {
         vpu$catalysts = new CatalystContainer(() -> slotsChanged(enchantSlots));
-        vpu$catalystSlot = addSlot(new CatalystSlot(vpu$catalysts, 42, 47));
+        vpu$catalystSlot = addSlot(new CatalystSlot(vpu$catalysts, 42, 54));
     }
 
     @Override
