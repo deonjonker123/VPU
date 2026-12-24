@@ -14,5 +14,6 @@ All notable changes to this project will be documented here.
 ### Changed
 - Trowel row preview and placement improvements
 - Netherite paxel now requires the component netherite tools as opposed to a smithing table recipe
+- Mob variant and Reaping chances are now whole percentages with new config names, so custom values need to be set again
 ### Fixed
-- Config screens translabtable entries
+- Config screens translatable entries
