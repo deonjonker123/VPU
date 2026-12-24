@@ -5,7 +5,15 @@
       "required": false
     },
     {
+      "id": "vpu:white_wool_post",
+      "required": false
+    },
+    {
       "id": "vpu:orange_wool_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "vpu:orange_wool_post",
       "required": false
     },
     {
@@ -13,7 +21,15 @@
       "required": false
     },
     {
+      "id": "vpu:magenta_wool_post",
+      "required": false
+    },
+    {
       "id": "vpu:light_blue_wool_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "vpu:light_blue_wool_post",
       "required": false
     },
     {
@@ -21,7 +37,15 @@
       "required": false
     },
     {
+      "id": "vpu:yellow_wool_post",
+      "required": false
+    },
+    {
       "id": "vpu:lime_wool_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "vpu:lime_wool_post",
       "required": false
     },
     {
@@ -29,7 +53,15 @@
       "required": false
     },
     {
+      "id": "vpu:pink_wool_post",
+      "required": false
+    },
+    {
       "id": "vpu:gray_wool_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "vpu:gray_wool_post",
       "required": false
     },
     {
@@ -37,7 +69,15 @@
       "required": false
     },
     {
+      "id": "vpu:light_gray_wool_post",
+      "required": false
+    },
+    {
       "id": "vpu:cyan_wool_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "vpu:cyan_wool_post",
       "required": false
     },
     {
@@ -45,7 +85,15 @@
       "required": false
     },
     {
+      "id": "vpu:purple_wool_post",
+      "required": false
+    },
+    {
       "id": "vpu:blue_wool_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "vpu:blue_wool_post",
       "required": false
     },
     {
@@ -53,7 +101,15 @@
       "required": false
     },
     {
+      "id": "vpu:brown_wool_post",
+      "required": false
+    },
+    {
       "id": "vpu:green_wool_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "vpu:green_wool_post",
       "required": false
     },
     {
@@ -61,7 +117,15 @@
       "required": false
     },
     {
+      "id": "vpu:red_wool_post",
+      "required": false
+    },
+    {
       "id": "vpu:black_wool_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "vpu:black_wool_post",
       "required": false
     }
   ]

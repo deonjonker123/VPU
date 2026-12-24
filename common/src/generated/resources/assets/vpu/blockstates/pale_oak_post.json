@@ -1,0 +1,42 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "vpu:block/pale_oak_post"
+      },
+      "when": {
+        "north_west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "vpu:block/pale_oak_post",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "north_east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "vpu:block/pale_oak_post",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "south_east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "vpu:block/pale_oak_post",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "south_west": "true"
+      }
+    }
+  ]
+}

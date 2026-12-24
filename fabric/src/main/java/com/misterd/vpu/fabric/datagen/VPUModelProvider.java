@@ -3,6 +3,8 @@ package com.misterd.vpu.fabric.datagen;
 import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.block.VPUBlocks;
 import com.misterd.vpu.block.VPUCopperBlocks;
+import com.misterd.vpu.block.VPUPostBlocks;
+import com.misterd.vpu.block.custom.PostBlock;
 import com.misterd.vpu.item.VPUItems;
 import com.misterd.vpu.util.SconceMount;
 import com.misterd.vpu.util.VPUBlockStateProperties;
@@ -12,6 +14,8 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
 import net.minecraft.core.Direction;
 import net.minecraft.data.models.BlockModelGenerators;
 import net.minecraft.data.models.ItemModelGenerators;
+import net.minecraft.data.models.blockstates.Condition;
+import net.minecraft.data.models.blockstates.MultiPartGenerator;
 import net.minecraft.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.data.models.blockstates.PropertyDispatch;
 import net.minecraft.data.models.blockstates.Variant;
@@ -37,6 +41,12 @@ import java.util.Optional;
 public class VPUModelProvider extends FabricModelProvider {
     private static final ModelTemplate VERTICAL_SLAB_TEMPLATE = new ModelTemplate(
             Optional.of(Vanillaplusutils.id("block/vertical_slab")),
+            Optional.empty(),
+            TextureSlot.BOTTOM, TextureSlot.TOP, TextureSlot.SIDE
+    );
+
+    private static final ModelTemplate POST_TEMPLATE = new ModelTemplate(
+            Optional.of(Vanillaplusutils.id("block/post")),
             Optional.empty(),
             TextureSlot.BOTTOM, TextureSlot.TOP, TextureSlot.SIDE
     );
@@ -105,6 +115,21 @@ public class VPUModelProvider extends FabricModelProvider {
                         .select(VerticalSlabType.WEST, variant(modelId, VariantProperties.Rotation.R270))
                         .select(VerticalSlabType.DOUBLE, Variant.variant().with(VariantProperties.MODEL, ModelLocationUtils.getModelLocation(fullBlock)))));
         gen.delegateItemModel(slabBlock, modelId);
+    }
+
+    private void createPost(BlockModelGenerators gen, Block post, Block fullBlock) {
+        TextureMapping mapping = VERTICAL_SLAB_TEXTURES.getOrDefault(fullBlock, TextureMapping.cube(fullBlock));
+        ResourceLocation modelId = POST_TEMPLATE.create(post, mapping, gen.modelOutput);
+        gen.blockStateOutput.accept(MultiPartGenerator.multiPart(post)
+                .with(Condition.condition().term(PostBlock.NORTH_WEST, true), Variant.variant().with(VariantProperties.MODEL, modelId))
+                .with(Condition.condition().term(PostBlock.NORTH_EAST, true), postVariant(modelId, VariantProperties.Rotation.R90))
+                .with(Condition.condition().term(PostBlock.SOUTH_EAST, true), postVariant(modelId, VariantProperties.Rotation.R180))
+                .with(Condition.condition().term(PostBlock.SOUTH_WEST, true), postVariant(modelId, VariantProperties.Rotation.R270)));
+        gen.delegateItemModel(post, modelId);
+    }
+
+    private static Variant postVariant(ResourceLocation model, VariantProperties.Rotation rotation) {
+        return variant(model, rotation).with(VariantProperties.UV_LOCK, true);
     }
 
     private void createWoodWall(BlockModelGenerators gen, Block wall, Block planks) {
@@ -193,6 +218,7 @@ public class VPUModelProvider extends FabricModelProvider {
             createVerticalSlab(gen, copper.slab().asBlock(), copper.fullBlock());
             createVerticalSlab(gen, copper.waxedSlab().asBlock(), copper.fullBlock());
         });
+        VPUPostBlocks.POSTS.forEach((post, fullBlock) -> createPost(gen, post.asBlock(), fullBlock));
         VPUBlocks.WOOD_WALLS.forEach((wall, planks) -> createWoodWall(gen, wall.asBlock(), planks));
     }
 

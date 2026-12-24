@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_crimson_vertical_slab": {
+      "conditions": {
+        "items": [
+          {
+            "items": "vpu:crimson_vertical_slab"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "vpu:crimson_post"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_crimson_vertical_slab"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "vpu:crimson_post"
+    ]
+  }
+}

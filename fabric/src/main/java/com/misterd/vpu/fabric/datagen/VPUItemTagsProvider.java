@@ -4,6 +4,7 @@ import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.block.VPUBackportBlocks;
 import com.misterd.vpu.block.VPUBlocks;
 import com.misterd.vpu.block.VPUCobblemonBlocks;
+import com.misterd.vpu.block.VPUPostBlocks;
 import com.misterd.vpu.item.VPUItems;
 import com.misterd.vpu.tag.VPUItemTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
@@ -56,13 +57,19 @@ public class VPUItemTagsProvider extends FabricTagProvider.ItemTagProvider {
         VPUBackportBlocks.WOOD_WALLS.keySet().forEach(wall -> walls.addOptional(Vanillaplusutils.id(wall)));
 
         var dampening = getOrCreateTagBuilder(ItemTags.DAMPENS_VIBRATIONS);
-        VPUBackportBlocks.WOOL_VERTICAL_SLABS.keySet().forEach(slab -> dampening.addOptional(Vanillaplusutils.id(slab)));
+        VPUBackportBlocks.WOOL_VERTICAL_SLABS.keySet().forEach(slab -> {
+            dampening.addOptional(Vanillaplusutils.id(slab));
+            dampening.addOptional(Vanillaplusutils.id(VPUPostBlocks.getPostName(slab)));
+        });
 
-        getOrCreateTagBuilder(ItemTags.NON_FLAMMABLE_WOOD)
+        var nonFlammable = getOrCreateTagBuilder(ItemTags.NON_FLAMMABLE_WOOD)
                 .add(VPUBlocks.CRIMSON_VERTICAL_SLAB.asItem())
                 .add(VPUBlocks.WARPED_VERTICAL_SLAB.asItem())
                 .add(VPUBlocks.CRIMSON_WALL.asItem())
                 .add(VPUBlocks.WARPED_WALL.asItem());
+        VPUPostBlocks.WOOD_POSTS.forEach((post, slab) -> {
+            if (slab == VPUBlocks.CRIMSON_VERTICAL_SLAB || slab == VPUBlocks.WARPED_VERTICAL_SLAB) nonFlammable.add(post.asItem());
+        });
 
         getOrCreateTagBuilder(VPUItemTags.KILN_SMELTABLES)
                 .addOptionalTag(ItemTags.SMELTS_TO_GLASS)

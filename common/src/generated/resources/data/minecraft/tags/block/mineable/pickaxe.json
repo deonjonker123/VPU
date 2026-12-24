@@ -60,6 +60,45 @@
     "vpu:purpur_vertical_slab",
     "vpu:quartz_vertical_slab",
     "vpu:smooth_quartz_vertical_slab",
+    "vpu:stone_post",
+    "vpu:smooth_stone_post",
+    "vpu:cobblestone_post",
+    "vpu:mossy_cobblestone_post",
+    "vpu:stone_brick_post",
+    "vpu:mossy_stone_brick_post",
+    "vpu:granite_post",
+    "vpu:polished_granite_post",
+    "vpu:diorite_post",
+    "vpu:polished_diorite_post",
+    "vpu:andesite_post",
+    "vpu:polished_andesite_post",
+    "vpu:cobbled_deepslate_post",
+    "vpu:polished_deepslate_post",
+    "vpu:deepslate_brick_post",
+    "vpu:deepslate_tile_post",
+    "vpu:tuff_post",
+    "vpu:polished_tuff_post",
+    "vpu:tuff_brick_post",
+    "vpu:brick_post",
+    "vpu:mud_brick_post",
+    "vpu:sandstone_post",
+    "vpu:cut_sandstone_post",
+    "vpu:smooth_sandstone_post",
+    "vpu:red_sandstone_post",
+    "vpu:cut_red_sandstone_post",
+    "vpu:smooth_red_sandstone_post",
+    "vpu:prismarine_post",
+    "vpu:prismarine_brick_post",
+    "vpu:dark_prismarine_post",
+    "vpu:nether_brick_post",
+    "vpu:red_nether_brick_post",
+    "vpu:blackstone_post",
+    "vpu:polished_blackstone_post",
+    "vpu:polished_blackstone_brick_post",
+    "vpu:end_stone_brick_post",
+    "vpu:purpur_post",
+    "vpu:quartz_post",
+    "vpu:smooth_quartz_post",
     {
       "id": "vpu:polished_tumblestone_vertical_slab",
       "required": false
@@ -85,6 +124,30 @@
       "required": false
     },
     {
+      "id": "vpu:polished_tumblestone_post",
+      "required": false
+    },
+    {
+      "id": "vpu:tumblestone_brick_post",
+      "required": false
+    },
+    {
+      "id": "vpu:polished_black_tumblestone_post",
+      "required": false
+    },
+    {
+      "id": "vpu:black_tumblestone_brick_post",
+      "required": false
+    },
+    {
+      "id": "vpu:polished_sky_tumblestone_post",
+      "required": false
+    },
+    {
+      "id": "vpu:sky_tumblestone_brick_post",
+      "required": false
+    },
+    {
       "id": "vpu:sulfur_vertical_slab",
       "required": false
     },
@@ -106,6 +169,30 @@
     },
     {
       "id": "vpu:cinnabar_brick_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "vpu:sulfur_post",
+      "required": false
+    },
+    {
+      "id": "vpu:polished_sulfur_post",
+      "required": false
+    },
+    {
+      "id": "vpu:sulfur_brick_post",
+      "required": false
+    },
+    {
+      "id": "vpu:cinnabar_post",
+      "required": false
+    },
+    {
+      "id": "vpu:polished_cinnabar_post",
+      "required": false
+    },
+    {
+      "id": "vpu:cinnabar_brick_post",
       "required": false
     },
     {
@@ -172,6 +259,70 @@
       "id": "vpu:black_concrete_vertical_slab",
       "required": false
     },
+    {
+      "id": "vpu:white_concrete_post",
+      "required": false
+    },
+    {
+      "id": "vpu:orange_concrete_post",
+      "required": false
+    },
+    {
+      "id": "vpu:magenta_concrete_post",
+      "required": false
+    },
+    {
+      "id": "vpu:light_blue_concrete_post",
+      "required": false
+    },
+    {
+      "id": "vpu:yellow_concrete_post",
+      "required": false
+    },
+    {
+      "id": "vpu:lime_concrete_post",
+      "required": false
+    },
+    {
+      "id": "vpu:pink_concrete_post",
+      "required": false
+    },
+    {
+      "id": "vpu:gray_concrete_post",
+      "required": false
+    },
+    {
+      "id": "vpu:light_gray_concrete_post",
+      "required": false
+    },
+    {
+      "id": "vpu:cyan_concrete_post",
+      "required": false
+    },
+    {
+      "id": "vpu:purple_concrete_post",
+      "required": false
+    },
+    {
+      "id": "vpu:blue_concrete_post",
+      "required": false
+    },
+    {
+      "id": "vpu:brown_concrete_post",
+      "required": false
+    },
+    {
+      "id": "vpu:green_concrete_post",
+      "required": false
+    },
+    {
+      "id": "vpu:red_concrete_post",
+      "required": false
+    },
+    {
+      "id": "vpu:black_concrete_post",
+      "required": false
+    },
     "vpu:copper_vertical_slab",
     "vpu:waxed_copper_vertical_slab",
     "vpu:exposed_copper_vertical_slab",
@@ -187,6 +338,22 @@
     "vpu:weathered_cut_copper_vertical_slab",
     "vpu:waxed_weathered_cut_copper_vertical_slab",
     "vpu:oxidized_cut_copper_vertical_slab",
-    "vpu:waxed_oxidized_cut_copper_vertical_slab"
+    "vpu:waxed_oxidized_cut_copper_vertical_slab",
+    "vpu:copper_post",
+    "vpu:waxed_copper_post",
+    "vpu:exposed_copper_post",
+    "vpu:waxed_exposed_copper_post",
+    "vpu:weathered_copper_post",
+    "vpu:waxed_weathered_copper_post",
+    "vpu:oxidized_copper_post",
+    "vpu:waxed_oxidized_copper_post",
+    "vpu:cut_copper_post",
+    "vpu:waxed_cut_copper_post",
+    "vpu:exposed_cut_copper_post",
+    "vpu:waxed_exposed_cut_copper_post",
+    "vpu:weathered_cut_copper_post",
+    "vpu:waxed_weathered_cut_copper_post",
+    "vpu:oxidized_cut_copper_post",
+    "vpu:waxed_oxidized_cut_copper_post"
   ]
 }

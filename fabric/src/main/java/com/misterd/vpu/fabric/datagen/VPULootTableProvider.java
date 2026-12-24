@@ -2,6 +2,8 @@ package com.misterd.vpu.fabric.datagen;
 
 import com.misterd.vpu.block.VPUBlocks;
 import com.misterd.vpu.block.VPUCopperBlocks;
+import com.misterd.vpu.block.VPUPostBlocks;
+import com.misterd.vpu.block.custom.PostBlock;
 import com.misterd.vpu.util.VPUBlockStateProperties;
 import com.misterd.vpu.util.VerticalSlabType;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
@@ -9,6 +11,7 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootTableProvider;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
@@ -16,9 +19,12 @@ import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 public class VPULootTableProvider extends FabricBlockLootTableProvider {
+    private static final List<BooleanProperty> POST_CORNERS = List.of(PostBlock.NORTH_WEST, PostBlock.NORTH_EAST, PostBlock.SOUTH_EAST, PostBlock.SOUTH_WEST);
+
     public VPULootTableProvider(FabricDataOutput dataOutput, CompletableFuture<HolderLookup.Provider> provider) {
         super(dataOutput, provider);
     }
@@ -41,6 +47,7 @@ public class VPULootTableProvider extends FabricBlockLootTableProvider {
             add(copper.slab().asBlock(), createVerticalSlabItemTable(copper.slab().asBlock()));
             add(copper.waxedSlab().asBlock(), createVerticalSlabItemTable(copper.waxedSlab().asBlock()));
         });
+        VPUPostBlocks.POSTS.keySet().forEach(post -> add(post.asBlock(), createPostItemTable(post.asBlock())));
         VPUBlocks.WOOD_WALLS.keySet().forEach(wall -> dropSelf(wall.asBlock()));
     }
 
@@ -52,5 +59,17 @@ public class VPULootTableProvider extends FabricBlockLootTableProvider {
                                 .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(slab)
                                         .setProperties(StatePropertiesPredicate.Builder.properties()
                                                 .hasProperty(VPUBlockStateProperties.VERTICAL_SLAB_TYPE, VerticalSlabType.DOUBLE)))))));
+    }
+
+    private LootTable.Builder createPostItemTable(Block post) {
+        LootTable.Builder table = LootTable.lootTable();
+        for (BooleanProperty corner : POST_CORNERS) {
+            table.withPool(LootPool.lootPool()
+                    .setRolls(ConstantValue.exactly(1))
+                    .add(applyExplosionDecay(post, LootItem.lootTableItem(post)))
+                    .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(post)
+                            .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(corner, true))));
+        }
+        return table;
     }
 }

@@ -35,6 +35,30 @@
     },
     "vpu:oxidized_cut_copper_vertical_slab": {
       "waxed": "vpu:waxed_oxidized_cut_copper_vertical_slab"
+    },
+    "vpu:copper_post": {
+      "waxed": "vpu:waxed_copper_post"
+    },
+    "vpu:exposed_copper_post": {
+      "waxed": "vpu:waxed_exposed_copper_post"
+    },
+    "vpu:weathered_copper_post": {
+      "waxed": "vpu:waxed_weathered_copper_post"
+    },
+    "vpu:oxidized_copper_post": {
+      "waxed": "vpu:waxed_oxidized_copper_post"
+    },
+    "vpu:cut_copper_post": {
+      "waxed": "vpu:waxed_cut_copper_post"
+    },
+    "vpu:exposed_cut_copper_post": {
+      "waxed": "vpu:waxed_exposed_cut_copper_post"
+    },
+    "vpu:weathered_cut_copper_post": {
+      "waxed": "vpu:waxed_weathered_cut_copper_post"
+    },
+    "vpu:oxidized_cut_copper_post": {
+      "waxed": "vpu:waxed_oxidized_cut_copper_post"
     }
   }
 }

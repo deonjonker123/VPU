@@ -3,6 +3,7 @@ package com.misterd.vpu;
 import com.misterd.vpu.block.VPUBackportBlocks;
 import com.misterd.vpu.block.VPUBlocks;
 import com.misterd.vpu.block.VPUCopperBlocks;
+import com.misterd.vpu.block.VPUPostBlocks;
 import com.misterd.vpu.blockentity.VPUBlockEntities;
 import com.misterd.vpu.entity.VPUEntities;
 import com.misterd.vpu.event.*;
@@ -55,6 +56,7 @@ public class Vanillaplusutils {
             VPUBlocks.register();
             VPUCopperBlocks.register();
             VPUBackportBlocks.register();
+            VPUPostBlocks.register();
         });
         registrars.blockEntityTypes(registrar -> {
             blockEntityTypes = registrar;

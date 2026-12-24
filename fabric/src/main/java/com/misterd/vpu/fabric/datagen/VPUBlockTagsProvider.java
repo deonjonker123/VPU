@@ -5,6 +5,7 @@ import com.misterd.vpu.block.VPUBackportBlocks;
 import com.misterd.vpu.block.VPUBlocks;
 import com.misterd.vpu.block.VPUCobblemonBlocks;
 import com.misterd.vpu.block.VPUCopperBlocks;
+import com.misterd.vpu.block.VPUPostBlocks;
 import com.misterd.vpu.tag.VPUBlockTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
@@ -13,6 +14,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Blocks;
 
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 public class VPUBlockTagsProvider extends FabricTagProvider.BlockTagProvider {
@@ -25,10 +27,13 @@ public class VPUBlockTagsProvider extends FabricTagProvider.BlockTagProvider {
         var axe = getOrCreateTagBuilder(BlockTags.MINEABLE_WITH_AXE);
         VPUBlocks.EFFIGIES.values().forEach(effigy -> axe.add(effigy.asBlock()));
         VPUBlocks.WOOD_VERTICAL_SLABS.keySet().forEach(slab -> axe.add(slab.asBlock()));
+        VPUPostBlocks.WOOD_POSTS.keySet().forEach(post -> axe.add(post.asBlock()));
         VPUBlocks.WOOD_WALLS.keySet().forEach(wall -> axe.add(wall.asBlock()));
-        VPUCobblemonBlocks.WOOD_VERTICAL_SLABS.keySet().forEach(slab -> axe.addOptional(Vanillaplusutils.id(slab)));
+        for (var slabs : List.of(VPUCobblemonBlocks.WOOD_VERTICAL_SLABS, VPUBackportBlocks.WOOD_VERTICAL_SLABS)) {
+            slabs.keySet().forEach(slab -> axe.addOptional(Vanillaplusutils.id(slab)));
+            slabs.keySet().forEach(slab -> axe.addOptional(Vanillaplusutils.id(VPUPostBlocks.getPostName(slab))));
+        }
         VPUCobblemonBlocks.WOOD_WALLS.keySet().forEach(wall -> axe.addOptional(Vanillaplusutils.id(wall)));
-        VPUBackportBlocks.WOOD_VERTICAL_SLABS.keySet().forEach(slab -> axe.addOptional(Vanillaplusutils.id(slab)));
         VPUBackportBlocks.WOOD_WALLS.keySet().forEach(wall -> axe.addOptional(Vanillaplusutils.id(wall)));
 
         var pickaxe = getOrCreateTagBuilder(BlockTags.MINEABLE_WITH_PICKAXE);
@@ -47,9 +52,11 @@ public class VPUBlockTagsProvider extends FabricTagProvider.BlockTagProvider {
         VPUBlocks.BARRELS.values().forEach(barrel -> guarded.add(barrel.asBlock()));
 
         VPUBlocks.STONE_VERTICAL_SLABS.keySet().forEach(slab -> pickaxe.add(slab.asBlock()));
-        VPUCobblemonBlocks.STONE_VERTICAL_SLABS.keySet().forEach(slab -> pickaxe.addOptional(Vanillaplusutils.id(slab)));
-        VPUBackportBlocks.STONE_VERTICAL_SLABS.keySet().forEach(slab -> pickaxe.addOptional(Vanillaplusutils.id(slab)));
-        VPUBackportBlocks.CONCRETE_VERTICAL_SLABS.keySet().forEach(slab -> pickaxe.addOptional(Vanillaplusutils.id(slab)));
+        VPUPostBlocks.STONE_POSTS.keySet().forEach(post -> pickaxe.add(post.asBlock()));
+        for (var slabs : List.of(VPUCobblemonBlocks.STONE_VERTICAL_SLABS, VPUBackportBlocks.STONE_VERTICAL_SLABS, VPUBackportBlocks.CONCRETE_VERTICAL_SLABS)) {
+            slabs.keySet().forEach(slab -> pickaxe.addOptional(Vanillaplusutils.id(slab)));
+            slabs.keySet().forEach(slab -> pickaxe.addOptional(Vanillaplusutils.id(VPUPostBlocks.getPostName(slab))));
+        }
 
         var needsStoneTool = getOrCreateTagBuilder(BlockTags.NEEDS_STONE_TOOL);
         VPUCopperBlocks.VERTICAL_SLABS.forEach(copper -> {
@@ -58,6 +65,14 @@ public class VPUBlockTagsProvider extends FabricTagProvider.BlockTagProvider {
             needsStoneTool.add(copper.slab().asBlock());
             needsStoneTool.add(copper.waxedSlab().asBlock());
         });
+        for (var posts : List.of(VPUPostBlocks.COPPER_POSTS, VPUPostBlocks.CUT_COPPER_POSTS)) {
+            posts.forEach(copper -> {
+                pickaxe.add(copper.post().asBlock());
+                pickaxe.add(copper.waxedPost().asBlock());
+                needsStoneTool.add(copper.post().asBlock());
+                needsStoneTool.add(copper.waxedPost().asBlock());
+            });
+        }
 
         getOrCreateTagBuilder(VPUBlockTags.PAXEL_MINEABLE)
                 .forceAddTag(BlockTags.MINEABLE_WITH_PICKAXE)
@@ -70,7 +85,10 @@ public class VPUBlockTagsProvider extends FabricTagProvider.BlockTagProvider {
         VPUBackportBlocks.WOOD_WALLS.keySet().forEach(wall -> walls.addOptional(Vanillaplusutils.id(wall)));
 
         var dampening = getOrCreateTagBuilder(BlockTags.DAMPENS_VIBRATIONS);
-        VPUBackportBlocks.WOOL_VERTICAL_SLABS.keySet().forEach(slab -> dampening.addOptional(Vanillaplusutils.id(slab)));
+        VPUBackportBlocks.WOOL_VERTICAL_SLABS.keySet().forEach(slab -> {
+            dampening.addOptional(Vanillaplusutils.id(slab));
+            dampening.addOptional(Vanillaplusutils.id(VPUPostBlocks.getPostName(slab)));
+        });
 
         getOrCreateTagBuilder(VPUBlockTags.EFFIGY_CARVABLE)
                 .add(Blocks.STRIPPED_OAK_LOG)
