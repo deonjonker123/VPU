@@ -213,6 +213,7 @@ public class VPUModelProvider extends FabricModelProvider {
         gen.generateFlatItem(VPUItems.DIAMOND_PAXEL.asItem(), ModelTemplates.FLAT_HANDHELD_ITEM);
         gen.generateFlatItem(VPUItems.NETHERITE_PAXEL.asItem(), ModelTemplates.FLAT_HANDHELD_ITEM);
         gen.generateFlatItem(VPUItems.BUILDERS_TROWEL.asItem(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        gen.generateFlatItem(VPUItems.CRAFTING_TABLE_ON_A_STICK.asItem(), ModelTemplates.FLAT_HANDHELD_ITEM);
         gen.generateFlatItem(VPUItems.EMERALD_PAXEL.asItem(), ModelTemplates.FLAT_HANDHELD_ITEM);
         gen.generateFlatItem(VPUItems.EMERALD_SWORD.asItem(), ModelTemplates.FLAT_HANDHELD_ITEM);
         gen.generateFlatItem(VPUItems.EMERALD_PICKAXE.asItem(), ModelTemplates.FLAT_HANDHELD_ITEM);

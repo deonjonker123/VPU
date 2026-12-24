@@ -4,7 +4,9 @@
   "key.categories.vpu": "Vanilla Plus Utils",
   "key.vpu.reroll_trades": "Reroll Trades",
   "key.vpu.reroll_enchantments": "Reroll Enchantments",
+  "key.vpu.open_crafting_stick": "Open Crafting Table on a Stick",
   "enchantment.vpu.reaping": "Reaping",
+  "enchantment.vpu.reaping.desc": "Gives mobs a chance to drop their spawn egg when killed. Higher levels raise the chance.",
 
   "screen.vpu.enchanting.reroll": "Reroll",
   "screen.vpu.enchanting.reroll.cost": "Costs %s Lapis Lazuli and %s experience points",
@@ -38,6 +40,7 @@
   "item.vpu.emerald_leggings": "Emerald Leggings",
   "item.vpu.emerald_boots": "Emerald Boots",
   "item.vpu.builders_trowel": "Builder's Trowel",
+  "item.vpu.crafting_table_on_a_stick": "Crafting Table on a Stick",
   "item.vpu.iron_chest_upgrade": "Iron Chest Upgrade",
   "item.vpu.emerald_chest_upgrade": "Emerald Chest Upgrade",
   "item.vpu.diamond_chest_upgrade": "Diamond Chest Upgrade",
@@ -248,6 +251,9 @@
   "jei.vpu.spawners.keeps_upgrades": "Keeps its mob and upgrades",
   "jei.vpu.spawners.right_click": "Right-click the spawner",
   "jei.vpu.spawners.redstone_control": "Power it to switch it off",
+
+  "curios.identifier.crafting_stick": "Crafting Stick",
+  "trinkets.slot.legs.crafting_stick": "Crafting Stick",
 
   "advancements.vpu.root.title": "Vanilla Plus Utils",
   "advancements.vpu.root.description": "Cool and useful vanilla plus stuff and things",

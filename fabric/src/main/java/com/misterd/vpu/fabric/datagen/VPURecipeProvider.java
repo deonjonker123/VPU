@@ -119,6 +119,11 @@ public class VPURecipeProvider extends FabricRecipeProvider {
                 .define('I', Items.IRON_INGOT)
                 .unlockedBy("has_iron_ingot", has(Items.IRON_INGOT)).save(output);
 
+        shapeless(RecipeCategory.TOOLS, VPUItems.CRAFTING_TABLE_ON_A_STICK)
+                .requires(Items.CRAFTING_TABLE)
+                .requires(Items.STICK)
+                .unlockedBy("has_crafting_table", has(Items.CRAFTING_TABLE)).save(output);
+
         shaped(RecipeCategory.COMBAT, VPUItems.EMERALD_SWORD)
                 .pattern("E").pattern("E").pattern("S")
                 .define('E', Items.EMERALD)
