@@ -178,7 +178,8 @@ public class VPURecipeProvider extends FabricRecipeProvider {
         paxel(VPUItems.IRON_PAXEL, Items.IRON_AXE, Items.IRON_PICKAXE, Items.IRON_SHOVEL, output);
         paxel(VPUItems.EMERALD_PAXEL, VPUItems.EMERALD_AXE, VPUItems.EMERALD_PICKAXE, VPUItems.EMERALD_SHOVEL, output);
         paxel(VPUItems.DIAMOND_PAXEL, Items.DIAMOND_AXE, Items.DIAMOND_PICKAXE, Items.DIAMOND_SHOVEL, output);
-        netheriteSmithing(output, VPUItems.DIAMOND_PAXEL.asItem(), RecipeCategory.TOOLS, VPUItems.NETHERITE_PAXEL.asItem());
+        paxel(VPUItems.NETHERITE_PAXEL, Items.NETHERITE_AXE, Items.NETHERITE_PICKAXE, Items.NETHERITE_SHOVEL, output);
+
 
         VPUBlocks.WOOD_VERTICAL_SLABS.forEach((slab, fullBlock) -> verticalSlab(slab, fullBlock, output));
         VPUBlocks.STONE_VERTICAL_SLABS.forEach((slab, fullBlock) -> cuttableVerticalSlab(slab, fullBlock, output));
