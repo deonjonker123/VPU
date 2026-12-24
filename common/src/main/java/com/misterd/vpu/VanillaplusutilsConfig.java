@@ -14,7 +14,7 @@ public class VanillaplusutilsConfig {
 
     @Synced
     @Comment("How much faster players climb up and down ladders, in percent. 0 is vanilla speed")
-    public int ladderSpeedPercent = 120;
+    public int ladderSpeedPercent = 200;
 
     @Comment("Chance per level of Reaping to drop the killed mob's spawn egg, in percent (0 - 100)")
     public int reapingPercentPerLevel = 1;
