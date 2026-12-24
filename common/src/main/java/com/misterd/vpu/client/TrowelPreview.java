@@ -11,9 +11,11 @@ import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -28,21 +30,31 @@ public class TrowelPreview {
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null) return;
 
-        ItemStack stack = player.getMainHandItem();
-        if (!(stack.getItem() instanceof BuildersTrowelItem)) return;
+        InteractionHand hand = getTrowelHand(player);
+        if (hand == null) return;
 
+        ItemStack stack = player.getItemInHand(hand);
         int length = BuildersTrowelItem.getLength(stack);
         int available = BuildersTrowelItem.getAvailableBlocks(player, stack);
         if (length == 1 || available == 0) return;
 
         List<BlockPos> positions = new ArrayList<>();
-        new TrowelRow(player, InteractionHand.MAIN_HAND, stack, event.getHitResult())
-                .visit(length, target -> positions.size() < available && positions.add(target.getBlockPos()));
+        new TrowelRow(player, hand, stack, event.getHitResult()).visit(length, target -> positions.size() < available
+                && BuildersTrowelItem.hasRoom(player, stack, target.getBlockPos())
+                && positions.add(target.getBlockPos()));
 
         Vec3 offset = event.getCamera().getPosition().reverse();
         VertexConsumer consumer = event.getMultiBufferSource().getBuffer(RenderType.lines());
         for (BlockPos pos : positions) {
             LevelRenderer.renderLineBox(event.getPoseStack(), consumer, new AABB(pos).move(offset), 1.0F, 1.0F, 1.0F, 0.6F);
         }
+    }
+
+    @Nullable
+    private static InteractionHand getTrowelHand(LocalPlayer player) {
+        ItemStack mainHand = player.getMainHandItem();
+        if (mainHand.getItem() instanceof BuildersTrowelItem) return InteractionHand.MAIN_HAND;
+        if (mainHand.getItem() instanceof BlockItem) return null;
+        return player.getOffhandItem().getItem() instanceof BuildersTrowelItem ? InteractionHand.OFF_HAND : null;
     }
 }

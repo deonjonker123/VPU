@@ -24,6 +24,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -34,8 +35,6 @@ public class BuildersTrowelItem extends Item {
     public static final int MAX_LENGTH = 9;
     public static final int ALL_SLOTS_LOCKED = (1 << Inventory.getSelectionSize()) - 1;
 
-    private static final int LENGTH_STEP = 2;
-
     public BuildersTrowelItem(Properties properties) {
         super(properties);
     }
@@ -45,7 +44,7 @@ public class BuildersTrowelItem extends Item {
     }
 
     public static void changeLength(ItemStack stack, boolean longer) {
-        int length = getLength(stack) + (longer ? LENGTH_STEP : -LENGTH_STEP);
+        int length = getLength(stack) + (longer ? 1 : -1);
         stack.set(VPUDataComponents.TROWEL_LENGTH.value(), Mth.clamp(length, 1, MAX_LENGTH));
     }
 
@@ -73,6 +72,13 @@ public class BuildersTrowelItem extends Item {
             if (blocks.stream().anyMatch(block -> ItemStack.isSameItemSameComponents(block, stack))) available += stack.getCount();
         }
         return available;
+    }
+
+    public static boolean hasRoom(Player player, ItemStack trowel, BlockPos pos) {
+        CollisionContext context = CollisionContext.of(player);
+        return getHotbarBlocks(player.getInventory(), trowel, true).stream()
+                .map(stack -> ((BlockItem) stack.getItem()).getBlock().defaultBlockState())
+                .anyMatch(state -> player.level().isUnobstructed(state, pos, context));
     }
 
     @Override

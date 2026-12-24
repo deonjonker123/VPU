@@ -8,7 +8,8 @@ Cool and useful vanilla plus stuff and things.
 
 **Sconces** - Stick a torch or candle on top, or hang a lantern or chain from them. The copper ones oxidize, and you can wax them.
 
-**Builder's Trowel** - Places random blocks from your hotbar. Sneak + scroll to place up to 9 in a row, and sneak + a number key to lock slots you don't want it to use. It refills your hotbar from your inventory too.
+**Builder's Trowel** - Places random blocks from your hotbar. Sneak + scroll to place up to 9 in a row, and the row runs toward the edge of the block you're aiming at. Sneak + a number key locks slots you don't want it to use. It refills your hotbar from your inventory too.
+
 ## Storage and machines
 
 **Bigger chests and barrels** - Iron, emerald, diamond and netherite. Every tier adds another vanilla chest worth of slots, the chests can be doubled.
