@@ -59,17 +59,17 @@ public class EffigyCategory extends AbstractRecipeCategory<EffigyType> {
         switch (type) {
             case ZOMBIE -> {
                 lines.add(spawns(EntityType.ZOMBIE));
-                lines.add(variant(EntityType.HUSK, config.huskChance, "jei.vpu.effigies.husk"));
+                lines.add(variant(EntityType.HUSK, config.huskPercent, "jei.vpu.effigies.husk"));
             }
             case SKELETON -> {
                 lines.add(spawns(EntityType.SKELETON));
-                lines.add(variant(EntityType.STRAY, config.strayChance, "jei.vpu.effigies.stray"));
-                lines.add(variant(EntityType.BOGGED, config.boggedChance, "jei.vpu.effigies.bogged"));
+                lines.add(variant(EntityType.STRAY, config.strayPercent, "jei.vpu.effigies.stray"));
+                lines.add(variant(EntityType.BOGGED, config.boggedPercent, "jei.vpu.effigies.bogged"));
             }
             case CREEPER -> lines.add(spawns(EntityType.CREEPER));
             case SPIDER -> {
                 lines.add(spawns(EntityType.SPIDER));
-                lines.add(variant(EntityType.CAVE_SPIDER, config.caveSpiderChance, "jei.vpu.effigies.cave_spider"));
+                lines.add(variant(EntityType.CAVE_SPIDER, config.caveSpiderPercent, "jei.vpu.effigies.cave_spider"));
             }
         }
 
@@ -82,7 +82,7 @@ public class EffigyCategory extends AbstractRecipeCategory<EffigyType> {
         return Component.translatable("jei.vpu.effigies.spawns", mob.getDescription());
     }
 
-    private static Component variant(EntityType<?> mob, double chance, String key) {
-        return Component.translatable(key, mob.getDescription(), Math.round(chance * 100));
+    private static Component variant(EntityType<?> mob, int percent, String key) {
+        return Component.translatable(key, mob.getDescription(), percent);
     }
 }

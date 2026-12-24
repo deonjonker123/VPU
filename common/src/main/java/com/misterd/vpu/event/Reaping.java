@@ -19,7 +19,7 @@ public class Reaping {
         if (weapon == null || !(source.getEntity() instanceof Player player) || entity.getType().is(VPUEntityTags.REAPING_BLACKLIST)) return;
 
         int level = getLevel(entity, weapon);
-        if (level <= 0 || entity.getRandom().nextDouble() >= level * Vanillaplusutils.config().reapingChancePerLevel) return;
+        if (level <= 0 || entity.getRandom().nextInt(100) >= level * Vanillaplusutils.config().reapingPercentPerLevel) return;
 
         SpawnEggItem egg = SpawnEggItem.byId(entity.getType());
         if (egg == null) return;

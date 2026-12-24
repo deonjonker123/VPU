@@ -12,8 +12,8 @@ public class VanillaplusutilsConfig {
     @Comment("Lets players jump over fences, walls and fence gates")
     public boolean fenceAndWallJumping = true;
 
-    @Comment("Chance per level of Reaping to drop the killed mob's spawn egg (0.0 - 1.0)")
-    public double reapingChancePerLevel = 0.01;
+    @Comment("Chance per level of Reaping to drop the killed mob's spawn egg, in percent (0 - 100)")
+    public int reapingPercentPerLevel = 1;
 
     public Effigies effigies = new Effigies();
 
@@ -50,20 +50,20 @@ public class VanillaplusutilsConfig {
         public int ticksBetweenSpawns = 60;
 
         @Synced
-        @Comment("Chance for a zombie effigy to spawn a husk in deserts and badlands (0.0 - 1.0)")
-        public double huskChance = 0.3;
+        @Comment("Chance for a zombie effigy to spawn a husk in deserts and badlands, in percent (0 - 100)")
+        public int huskPercent = 30;
 
         @Synced
-        @Comment("Chance for a skeleton effigy to spawn a stray in snowy biomes (0.0 - 1.0)")
-        public double strayChance = 0.3;
+        @Comment("Chance for a skeleton effigy to spawn a stray in snowy biomes, in percent (0 - 100)")
+        public int strayPercent = 30;
 
         @Synced
-        @Comment("Chance for a skeleton effigy to spawn a bogged in swamps (0.0 - 1.0)")
-        public double boggedChance = 0.3;
+        @Comment("Chance for a skeleton effigy to spawn a bogged in swamps, in percent (0 - 100)")
+        public int boggedPercent = 30;
 
         @Synced
-        @Comment("Chance for a spider effigy to spawn a cave spider in any biome (0.0 - 1.0)")
-        public double caveSpiderChance = 0.05;
+        @Comment("Chance for a spider effigy to spawn a cave spider in any biome, in percent (0 - 100)")
+        public int caveSpiderPercent = 5;
     }
 
     public abstract static class SpawnerLevel {

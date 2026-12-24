@@ -42,15 +42,15 @@ public enum EffigyType {
         RandomSource random = level.getRandom();
 
         return switch (this) {
-            case ZOMBIE -> biome.is(VPUBiomeTags.HUSK_EFFIGY_SPAWNS) && random.nextDouble() < config.huskChance
+            case ZOMBIE -> biome.is(VPUBiomeTags.HUSK_EFFIGY_SPAWNS) && random.nextInt(100) < config.huskPercent
                     ? EntityType.HUSK : EntityType.ZOMBIE;
             case SKELETON -> {
-                if (biome.is(VPUBiomeTags.STRAY_EFFIGY_SPAWNS) && random.nextDouble() < config.strayChance) yield EntityType.STRAY;
-                if (biome.is(VPUBiomeTags.BOGGED_EFFIGY_SPAWNS) && random.nextDouble() < config.boggedChance) yield EntityType.BOGGED;
+                if (biome.is(VPUBiomeTags.STRAY_EFFIGY_SPAWNS) && random.nextInt(100) < config.strayPercent) yield EntityType.STRAY;
+                if (biome.is(VPUBiomeTags.BOGGED_EFFIGY_SPAWNS) && random.nextInt(100) < config.boggedPercent) yield EntityType.BOGGED;
                 yield EntityType.SKELETON;
             }
             case CREEPER -> EntityType.CREEPER;
-            case SPIDER -> random.nextDouble() < config.caveSpiderChance ? EntityType.CAVE_SPIDER : EntityType.SPIDER;
+            case SPIDER -> random.nextInt(100) < config.caveSpiderPercent ? EntityType.CAVE_SPIDER : EntityType.SPIDER;
         };
     }
 }
