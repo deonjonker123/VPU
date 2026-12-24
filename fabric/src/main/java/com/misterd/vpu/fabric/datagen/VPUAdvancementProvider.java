@@ -42,6 +42,7 @@ public class VPUAdvancementProvider extends FabricAdvancementProvider {
         task(output, root, VPUAdvancements.NAME_TAG, Items.NAME_TAG);
         task(output, root, VPUAdvancements.CHEST_UPGRADE, VPUItems.IRON_CHEST_UPGRADE.asItem());
         task(output, root, VPUAdvancements.REROLL_TRADES, Items.EMERALD);
+        task(output, root, VPUAdvancements.ANVIL_REPAIR, Items.ANVIL);
 
         AdvancementHolder trowelRow = task(output, root, VPUAdvancements.TROWEL_ROW, VPUItems.BUILDERS_TROWEL.asItem());
         task(output, trowelRow, VPUAdvancements.TROWEL_LOCK, Items.IRON_BARS);

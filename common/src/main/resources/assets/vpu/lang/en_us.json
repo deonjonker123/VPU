@@ -284,5 +284,7 @@
   "advancements.vpu.spawner_max.title": "This Is Fine",
   "advancements.vpu.spawner_max.description": "Fully upgrade a spawner",
   "advancements.vpu.spawner_redstone.title": "Silence Is Golden",
-  "advancements.vpu.spawner_redstone.description": "Right-click a spawner with a comparator to control it with redstone"
+  "advancements.vpu.spawner_redstone.description": "Right-click a spawner with a comparator to control it with redstone",
+  "advancements.vpu.anvil_repair.title": "Iron Out the Dents",
+  "advancements.vpu.anvil_repair.description": "Right-click a damaged anvil with a Block of Iron to repair it"
 }

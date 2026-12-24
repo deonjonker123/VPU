@@ -23,6 +23,7 @@ public class VPUAdvancements {
     public static final String CATALYST = "catalyst";
     public static final String EXTRACT_ENCHANTMENT = "extract_enchantment";
     public static final String REROLL_TRADES = "reroll_trades";
+    public static final String ANVIL_REPAIR = "anvil_repair";
 
     public static void award(Player player, String name) {
         if (!(player instanceof ServerPlayer serverPlayer)) return;

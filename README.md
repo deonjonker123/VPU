@@ -47,6 +47,8 @@ Cool and useful vanilla plus stuff and things.
 
 **Grindstone** - Pulls an enchantment off your gear and puts it on a book.
 
+**Anvil** - No more "Too Expensive!", and renaming always costs 1 level. Right-click a worn one with a Block of Iron to repair it by one stage: damaged to chipped, chipped to normal.
+
 ## Small stuff
 
 - Jump over fences and walls

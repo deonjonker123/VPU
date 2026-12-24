@@ -15,7 +15,8 @@
     "PotionItemMixin",
     "SpawnerBlockMixin",
     "VillagerMixin",
-    "SlotAccessor"
+    "SlotAccessor",
+    "AnvilMenuMixin"
   ],
   "client": [
     "EnchantmentScreenMixin",
@@ -23,7 +24,8 @@
     "GuiMixin",
     "MerchantScreenMixin",
     "MinecraftMixin",
-    "MouseHandlerMixin"
+    "MouseHandlerMixin",
+    "AnvilScreenMixin"
   ],
   "injectors": {
     "defaultRequire": 1
