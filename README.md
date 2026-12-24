@@ -54,6 +54,7 @@ Cool and useful vanilla plus stuff and things.
 - Potions stack to 16
 - Coal and charcoal bits that smelt one item each
 - Block of Charcoal
+- Crafting table on a stick with a dedicated curious/trinkets slot
 
 ## Works with
 
