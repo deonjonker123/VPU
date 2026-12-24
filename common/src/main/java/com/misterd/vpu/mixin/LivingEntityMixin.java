@@ -38,6 +38,6 @@ public abstract class LivingEntityMixin {
 
     @Inject(method = "handleOnClimbable", at = @At("RETURN"), cancellable = true)
     private void vpu$descendLaddersFaster(Vec3 deltaMovement, CallbackInfoReturnable<Vec3> cir) {
-        if ((Object) this instanceof Player player) cir.setReturnValue(LadderSpeed.descend(player, deltaMovement, cir.getReturnValue()));
+        if ((Object) this instanceof Player player) cir.setReturnValue(LadderSpeed.descend(player, cir.getReturnValue()));
     }
 }

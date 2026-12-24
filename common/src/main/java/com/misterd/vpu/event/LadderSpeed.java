@@ -7,8 +7,6 @@ import net.minecraft.world.phys.Vec3;
 
 public class LadderSpeed {
 
-    private static final double DESCENT_SPEED = 0.15;
-
     public static Vec3 ascend(Player player, Vec3 movement) {
         if (!isOnLadder(player)) return movement;
 
@@ -16,10 +14,10 @@ public class LadderSpeed {
         return new Vec3(movement.x, movement.y + climb * getBoost(), movement.z);
     }
 
-    public static Vec3 descend(Player player, Vec3 original, Vec3 limited) {
-        if (limited.y >= 0.0 || !isOnLadder(player)) return limited;
+    public static Vec3 descend(Player player, Vec3 movement) {
+        if (movement.y >= 0.0 || !isOnLadder(player)) return movement;
 
-        return new Vec3(limited.x, Math.max(original.y, -DESCENT_SPEED * (1.0 + getBoost())), limited.z);
+        return new Vec3(movement.x, movement.y * (1.0 + getBoost()), movement.z);
     }
 
     private static boolean isOnLadder(Player player) {
