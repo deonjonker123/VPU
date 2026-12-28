@@ -507,5 +507,7 @@
   "config.vpu.features.enchanting": "Enchanting",
   "config.vpu.features.enchanting.tooltip": "Rerolls and catalysts in the enchanting table, pulling enchantments off in the grindstone, and the anvil changes",
   "config.vpu.features.wallCarpets": "Wall Carpets",
-  "config.vpu.features.wallCarpets.tooltip": "Hanging carpets on walls"
+  "config.vpu.features.wallCarpets.tooltip": "Hanging carpets on walls",
+  "config.vpu.features.pickaxeTorches": "Pickaxe Torches",
+  "config.vpu.features.pickaxeTorches.tooltip": "Placing torches from the inventory by right-clicking with a pickaxe or paxel"
 }

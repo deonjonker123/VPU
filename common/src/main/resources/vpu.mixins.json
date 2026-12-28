@@ -12,6 +12,7 @@
     "EntityMixin",
     "GrindstoneMenuMixin",
     "HopperBlockEntityAccessor",
+    "ItemStackMixin",
     "LivingEntityMixin",
     "MerchantMenuMixin",
     "PotionItemMixin",

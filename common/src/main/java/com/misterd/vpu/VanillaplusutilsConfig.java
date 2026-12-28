@@ -69,6 +69,10 @@ public class VanillaplusutilsConfig {
         @Synced
         @Comment("Hanging carpets on walls")
         public boolean wallCarpets = true;
+
+        @Synced
+        @Comment("Placing torches from the inventory by right-clicking with a pickaxe or paxel")
+        public boolean pickaxeTorches = true;
     }
 
     public static class Effigies {
