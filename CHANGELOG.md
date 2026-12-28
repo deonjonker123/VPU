@@ -28,4 +28,7 @@ All notable changes to this project will be documented here.
 - Carpets can be hung on walls. Can be turned off in the config
 - Right-click with a pickaxe or paxel to place a torch from your inventory. Can be turned off in the config
 - The Builder's Trowel works with Bridging Mod, and extends platforms a whole row at a time
+- Undo for the Builder's Trowel
+- Ropes. Can be turned off in the config
+- Iron and copper braziers. Can be turned off in the config
 - Config toggles for chests and barrels, hoppers, emerald gear, paxels, obsidian boats, effigies, spawners (with Reaping) and enchanting

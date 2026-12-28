@@ -1,5 +1,17 @@
 {
   "values": {
+    "vpu:copper_brazier": {
+      "waxed": "vpu:waxed_copper_brazier"
+    },
+    "vpu:exposed_copper_brazier": {
+      "waxed": "vpu:waxed_exposed_copper_brazier"
+    },
+    "vpu:weathered_copper_brazier": {
+      "waxed": "vpu:waxed_weathered_copper_brazier"
+    },
+    "vpu:oxidized_copper_brazier": {
+      "waxed": "vpu:waxed_oxidized_copper_brazier"
+    },
     "vpu:copper_sconce": {
       "waxed": "vpu:waxed_copper_sconce"
     },

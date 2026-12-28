@@ -1,12 +1,7 @@
 package com.misterd.vpu.fabric.datagen;
 
 import com.misterd.vpu.Vanillaplusutils;
-import com.misterd.vpu.block.VPUBackportBlocks;
-import com.misterd.vpu.block.VPUBlocks;
-import com.misterd.vpu.block.VPUCarpetBlocks;
-import com.misterd.vpu.block.VPUCobblemonBlocks;
-import com.misterd.vpu.block.VPUCopperBlocks;
-import com.misterd.vpu.block.VPUPostBlocks;
+import com.misterd.vpu.block.*;
 import com.misterd.vpu.tag.VPUBlockTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
@@ -24,8 +19,19 @@ public class VPUBlockTagsProvider extends FabricTagProvider.BlockTagProvider {
         super(output, registriesFuture);
     }
 
+    private void addDecorTags() {
+        var pickaxe = getOrCreateTagBuilder(BlockTags.MINEABLE_WITH_PICKAXE);
+        var campfires = getOrCreateTagBuilder(BlockTags.CAMPFIRES);
+        VPUDecorBlocks.BRAZIERS.forEach(brazier -> {
+            pickaxe.add(brazier.asBlock());
+            campfires.add(brazier.asBlock());
+        });
+        getOrCreateTagBuilder(BlockTags.CLIMBABLE).add(VPUDecorBlocks.ROPE.asBlock());
+    }
+
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+        addDecorTags();
         var axe = getOrCreateTagBuilder(BlockTags.MINEABLE_WITH_AXE);
         VPUBlocks.EFFIGIES.values().forEach(effigy -> axe.add(effigy.asBlock()));
         VPUBlocks.WOOD_VERTICAL_SLABS.keySet().forEach(slab -> axe.add(slab.asBlock()));

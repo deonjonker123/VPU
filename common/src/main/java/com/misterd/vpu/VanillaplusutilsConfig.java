@@ -17,7 +17,7 @@ public class VanillaplusutilsConfig {
 
     @Synced
     @Comment("How much faster players climb up and down ladders, in percent. 0 is vanilla speed")
-    public int ladderSpeedPercent = 200;
+    public int ladderSpeedPercent = 100;
 
     @Comment("Chance per level of Reaping to drop the killed mob's spawn egg, in percent (0 - 100)")
     public int reapingPercentPerLevel = 1;
@@ -73,6 +73,14 @@ public class VanillaplusutilsConfig {
         @Synced
         @Comment("Placing torches from the inventory by right-clicking with a pickaxe or paxel")
         public boolean pickaxeTorches = true;
+
+        @Synced
+        @Comment("Climbable ropes")
+        public boolean ropes = true;
+
+        @Synced
+        @Comment("Iron and copper braziers")
+        public boolean braziers = true;
     }
 
     public static class Effigies {

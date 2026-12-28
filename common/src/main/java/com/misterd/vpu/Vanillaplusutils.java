@@ -14,6 +14,7 @@ import com.misterd.vpu.item.VPUCreativeTabs;
 import com.misterd.vpu.item.VPUDataComponents;
 import com.misterd.vpu.item.VPUItems;
 import com.misterd.vpu.network.VPUNetwork;
+import com.misterd.vpu.util.TrowelUndo;
 import net.blay09.mods.balm.api.Balm;
 import net.blay09.mods.balm.core.BalmRegistrar;
 import net.blay09.mods.balm.core.BalmRegistrars;
@@ -96,5 +97,6 @@ public class Vanillaplusutils {
         AnvilEvents.register();
         LadderEvents.register();
         HarvestEvents.register();
+        TrowelUndo.register();
     }
 }

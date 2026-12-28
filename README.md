@@ -10,7 +10,11 @@ Cool and useful vanilla plus stuff and things.
 
 **Sconces** - Stick a torch or candle on top, or hang a lantern or chain from them. The copper ones oxidize, and you can wax them.
 
-**Builder's Trowel** - Places random blocks from your hotbar. Sneak + scroll to place up to 9 in a row, and the row runs toward the edge of the block you're aiming at. Sneak + a number key locks slots you don't want it to use. It refills your hotbar from your inventory too.
+**Braziers** - Light them with flint and steel, a fire charge or a burning arrow. Put them out with a shovel or water. The copper ones oxidize, and you can wax them.
+
+**Rope** - Hang it from a ceiling or hook it on a wall, and it unrolls to the ground. Sneak to place just one, or right-click a rope with more rope to make it longer. Break it and everything below comes down too.
+
+**Builder's Trowel** - Places random blocks from your hotbar. Sneak + scroll to place up to 9 in a row, and the row runs toward the edge of the block you're aiming at. Sneak + a number key locks slots you don't want it to use. It refills your hotbar from your inventory too. Press Z to take back your last placement, up to 5 times.
 
 **Tinted glass panes** - Tinted glass, but thin. They block light just like the full block.
 
@@ -78,7 +82,7 @@ Cool and useful vanilla plus stuff and things.
 **Bridging Mod** - Works with the Builder's Trowel. In row mode, each click extends your platform by a whole row, as wide as the row you're building off. The trowel's row length is the maximum.
 
 ## Config
-You can turn off chests and barrels, hoppers, emerald gear, paxels, obsidian boats, effigies, spawners (with Reaping), the enchanting changes, wall carpets and pickaxe torches. Restart the game after changing one.
+You can turn off chests and barrels, hoppers, emerald gear, paxels, obsidian boats, effigies, spawners (with Reaping), the enchanting changes, wall carpets, pickaxe torches, ropes and braziers. Restart the game after changing one.
 
 Items and blocks you already have stay in your world. Effigies stop spawning, and upgraded spawners go back to vanilla speed until you turn them on again.
 

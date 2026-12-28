@@ -1,0 +1,58 @@
+{
+  "variants": {
+    "end=false,facing=east,hooked=false": {
+      "model": "vpu:block/rope"
+    },
+    "end=false,facing=east,hooked=true": {
+      "model": "vpu:block/rope_hook",
+      "y": 90
+    },
+    "end=false,facing=north,hooked=false": {
+      "model": "vpu:block/rope"
+    },
+    "end=false,facing=north,hooked=true": {
+      "model": "vpu:block/rope_hook"
+    },
+    "end=false,facing=south,hooked=false": {
+      "model": "vpu:block/rope"
+    },
+    "end=false,facing=south,hooked=true": {
+      "model": "vpu:block/rope_hook",
+      "y": 180
+    },
+    "end=false,facing=west,hooked=false": {
+      "model": "vpu:block/rope"
+    },
+    "end=false,facing=west,hooked=true": {
+      "model": "vpu:block/rope_hook",
+      "y": 270
+    },
+    "end=true,facing=east,hooked=false": {
+      "model": "vpu:block/rope_end"
+    },
+    "end=true,facing=east,hooked=true": {
+      "model": "vpu:block/rope_hook",
+      "y": 90
+    },
+    "end=true,facing=north,hooked=false": {
+      "model": "vpu:block/rope_end"
+    },
+    "end=true,facing=north,hooked=true": {
+      "model": "vpu:block/rope_hook"
+    },
+    "end=true,facing=south,hooked=false": {
+      "model": "vpu:block/rope_end"
+    },
+    "end=true,facing=south,hooked=true": {
+      "model": "vpu:block/rope_hook",
+      "y": 180
+    },
+    "end=true,facing=west,hooked=false": {
+      "model": "vpu:block/rope_end"
+    },
+    "end=true,facing=west,hooked=true": {
+      "model": "vpu:block/rope_hook",
+      "y": 270
+    }
+  }
+}

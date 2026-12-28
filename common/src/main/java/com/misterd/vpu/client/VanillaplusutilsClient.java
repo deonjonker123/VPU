@@ -1,6 +1,7 @@
 package com.misterd.vpu.client;
 
 import com.misterd.vpu.block.VPUBlocks;
+import com.misterd.vpu.block.VPUDecorBlocks;
 import com.misterd.vpu.block.VPUGlassBlocks;
 import com.misterd.vpu.blockentity.VPUBlockEntities;
 import com.misterd.vpu.blockentity.client.TieredChestRenderer;
@@ -36,6 +37,7 @@ public class VanillaplusutilsClient {
             registrar.setRenderLayer(VPUBlocks.FILTERED_HOPPER, RenderType.cutoutMipped());
             registrar.setRenderLayer(VPUBlocks.FAST_HOPPER, RenderType.cutoutMipped());
             registrar.setRenderLayer(VPUGlassBlocks.TINTED_GLASS_PANE, RenderType.translucent());
+            VPUDecorBlocks.BRAZIERS.forEach(brazier -> registrar.setRenderLayer(brazier, RenderType.cutout()));
         });
     }
 

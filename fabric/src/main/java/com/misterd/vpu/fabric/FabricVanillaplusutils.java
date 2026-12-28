@@ -4,11 +4,13 @@ import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.block.VPUBlocks;
 import com.misterd.vpu.block.VPUCopperBlocks;
 import com.misterd.vpu.block.VPUCopperBlocks.CopperSlab;
+import com.misterd.vpu.block.VPUDecorBlocks;
 import com.misterd.vpu.block.VPUPostBlocks;
 import com.misterd.vpu.block.VPUPostBlocks.CopperPost;
 import com.misterd.vpu.util.VPUFuels;
 import net.blay09.mods.balm.api.Balm;
 import net.blay09.mods.balm.api.EmptyLoadContext;
+import net.blay09.mods.balm.world.level.block.DeferredBlock;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.fabricmc.fabric.api.registry.OxidizableBlocksRegistry;
@@ -17,13 +19,15 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
 
 import java.util.List;
+import java.util.Map;
 
 public class FabricVanillaplusutils implements ModInitializer {
     @Override
     public void onInitialize() {
         Balm.initializeMod(Vanillaplusutils.MOD_ID, EmptyLoadContext.INSTANCE, Vanillaplusutils::initialize);
         VPUFuels.register();
-        registerCopperSconces();
+        registerCopperBlocks(VPUBlocks.COPPER_SCONCES, VPUBlocks.WAXED_COPPER_SCONCES);
+        registerCopperBlocks(VPUDecorBlocks.COPPER_BRAZIERS, VPUDecorBlocks.WAXED_COPPER_BRAZIERS);
         registerCopperSlabs(VPUCopperBlocks.COPPER_VERTICAL_SLABS);
         registerCopperSlabs(VPUCopperBlocks.CUT_COPPER_VERTICAL_SLABS);
         registerCopperPosts(VPUPostBlocks.COPPER_POSTS);
@@ -31,14 +35,13 @@ public class FabricVanillaplusutils implements ModInitializer {
         DefaultItemComponentEvents.MODIFY.register(FabricVanillaplusutils::modifyComponents);
     }
 
-    private static void registerCopperSconces() {
+    private static void registerCopperBlocks(Map<WeatherState, DeferredBlock> blocks, Map<WeatherState, DeferredBlock> waxedBlocks) {
         WeatherState[] states = WeatherState.values();
         for (int i = 1; i < states.length; i++) {
-            OxidizableBlocksRegistry.registerOxidizableBlockPair(
-                    VPUBlocks.COPPER_SCONCES.get(states[i - 1]).asBlock(), VPUBlocks.COPPER_SCONCES.get(states[i]).asBlock());
+            OxidizableBlocksRegistry.registerOxidizableBlockPair(blocks.get(states[i - 1]).asBlock(), blocks.get(states[i]).asBlock());
         }
-        VPUBlocks.COPPER_SCONCES.forEach((state, sconce) ->
-                OxidizableBlocksRegistry.registerWaxableBlockPair(sconce.asBlock(), VPUBlocks.WAXED_COPPER_SCONCES.get(state).asBlock()));
+        blocks.forEach((state, block) ->
+                OxidizableBlocksRegistry.registerWaxableBlockPair(block.asBlock(), waxedBlocks.get(state).asBlock()));
     }
 
     private static void registerCopperSlabs(List<CopperSlab> slabs) {

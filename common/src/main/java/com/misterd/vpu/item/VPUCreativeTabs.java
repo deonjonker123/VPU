@@ -1,12 +1,7 @@
 package com.misterd.vpu.item;
 
 import com.misterd.vpu.Vanillaplusutils;
-import com.misterd.vpu.block.VPUBackportBlocks;
-import com.misterd.vpu.block.VPUBlocks;
-import com.misterd.vpu.block.VPUCobblemonBlocks;
-import com.misterd.vpu.block.VPUCopperBlocks;
-import com.misterd.vpu.block.VPUGlassBlocks;
-import com.misterd.vpu.block.VPUPostBlocks;
+import com.misterd.vpu.block.*;
 import com.misterd.vpu.util.VPUFeatures;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
@@ -30,6 +25,8 @@ public class VPUCreativeTabs {
                         output.accept(VPUBlocks.SCONCE);
                         VPUBlocks.COPPER_SCONCES.values().forEach(output::accept);
                         VPUBlocks.WAXED_COPPER_SCONCES.values().forEach(output::accept);
+                        VPUDecorBlocks.BRAZIERS.forEach(output::accept);
+                        output.accept(VPUDecorBlocks.ROPE);
                         VPUBlocks.EFFIGIES.values().forEach(output::accept);
                         output.accept(VPUBlocks.CHARCOAL_BLOCK);
                         output.accept(VPUItems.STONE_PAXEL);

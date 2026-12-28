@@ -3,6 +3,7 @@ package com.misterd.vpu.item.custom;
 import com.misterd.vpu.advancement.VPUAdvancements;
 import com.misterd.vpu.item.VPUDataComponents;
 import com.misterd.vpu.util.TrowelRow;
+import com.misterd.vpu.util.TrowelUndo;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -37,6 +38,10 @@ public class BuildersTrowelItem extends Item {
 
     public BuildersTrowelItem(Properties properties) {
         super(properties);
+    }
+
+    public static boolean isHeldBy(Player player) {
+        return player.isHolding(stack -> stack.getItem() instanceof BuildersTrowelItem);
     }
 
     public static int getLength(ItemStack stack) {
@@ -96,7 +101,7 @@ public class BuildersTrowelItem extends Item {
 
         InteractionHand hand = context.getHand();
         BlockHitResult hit = new BlockHitResult(context.getClickLocation(), context.getClickedFace(), context.getClickedPos(), context.isInside());
-        List<BlockPos> placed = new ArrayList<>();
+        List<TrowelUndo.Placement> placed = new ArrayList<>();
         if (row) {
             new TrowelRow(player, hand, trowel, hit).visit(length, target -> placeRandomBlock(level, player, hand, trowel, target, true, placed));
         } else {
@@ -104,13 +109,14 @@ public class BuildersTrowelItem extends Item {
         }
         if (placed.isEmpty()) return InteractionResult.FAIL;
 
+        TrowelUndo.remember(player, placed);
         if (placed.size() > 1) VPUAdvancements.award(player, VPUAdvancements.TROWEL_ROW);
-        SoundType sound = level.getBlockState(placed.getFirst()).getSoundType();
+        SoundType sound = placed.getFirst().state().getSoundType();
         player.playNotifySound(sound.getPlaceSound(), SoundSource.BLOCKS, (sound.getVolume() + 1.0F) / 2.0F, sound.getPitch() * 0.8F);
         return InteractionResult.CONSUME;
     }
 
-    private static boolean placeRandomBlock(Level level, Player player, InteractionHand hand, ItemStack trowel, BlockHitResult hit, boolean row, List<BlockPos> placed) {
+    private static boolean placeRandomBlock(Level level, Player player, InteractionHand hand, ItemStack trowel, BlockHitResult hit, boolean row, List<TrowelUndo.Placement> placed) {
         Inventory inventory = player.getInventory();
         ItemStack chosen = pickRandom(getHotbarBlocks(inventory, trowel, row), level.getRandom());
         if (chosen == null) return false;
@@ -121,11 +127,12 @@ public class BuildersTrowelItem extends Item {
         if (!level.mayInteract(player, pos)) return false;
 
         int slot = inventory.items.indexOf(chosen);
-        ItemStack used = chosen.copy();
+        ItemStack used = chosen.copyWithCount(1);
+        BlockState previous = level.getBlockState(pos);
         if (!chosen.useOn(context).consumesAction()) return false;
 
         if (inventory.getItem(slot).isEmpty()) refill(inventory, slot, used);
-        return placed.add(pos);
+        return placed.add(new TrowelUndo.Placement(pos.immutable(), previous, level.getBlockState(pos), used));
     }
 
     private static void refill(Inventory inventory, int hotbarSlot, ItemStack used) {
@@ -170,5 +177,6 @@ public class BuildersTrowelItem extends Item {
         tooltip.add(Component.translatable("tooltip.vpu.builders_trowel.length", getLength(stack)).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable("tooltip.vpu.builders_trowel.scroll").withStyle(ChatFormatting.DARK_GRAY));
         tooltip.add(Component.translatable("tooltip.vpu.builders_trowel.lock").withStyle(ChatFormatting.DARK_GRAY));
+        tooltip.add(Component.translatable("tooltip.vpu.builders_trowel.undo", Component.keybind("key.vpu.undo_trowel")).withStyle(ChatFormatting.DARK_GRAY));
     }
 }

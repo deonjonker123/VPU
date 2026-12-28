@@ -3,6 +3,7 @@ package com.misterd.vpu.fabric.datagen;
 import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.block.*;
 import com.misterd.vpu.block.custom.PostBlock;
+import com.misterd.vpu.block.custom.RopeBlock;
 import com.misterd.vpu.item.VPUItems;
 import com.misterd.vpu.util.SconceMount;
 import com.misterd.vpu.util.VPUBlockStateProperties;
@@ -218,6 +219,40 @@ public class VPUModelProvider extends FabricModelProvider {
         }
     }
 
+    private void createBrazier(BlockModelGenerators gen, Block brazier, ResourceLocation unlit, ResourceLocation lit) {
+        gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(brazier)
+                .with(PropertyDispatch.property(BlockStateProperties.LIT)
+                        .select(false, variant(unlit))
+                        .select(true, variant(lit))));
+        gen.delegateItemModel(brazier, unlit);
+    }
+
+    private void createCopperBrazier(BlockModelGenerators gen, WeatherState state, Block copper) {
+        Block brazier = VPUDecorBlocks.COPPER_BRAZIERS.get(state).asBlock();
+        Block waxedBrazier = VPUDecorBlocks.WAXED_COPPER_BRAZIERS.get(state).asBlock();
+        TextureMapping mapping = new TextureMapping()
+                .put(TextureSlot.PARTICLE, TextureMapping.getBlockTexture(copper))
+                .put(SCONCE_IRON, TextureMapping.getBlockTexture(copper))
+                .put(SCONCE_RIVET, TextureMapping.getBlockTexture(Blocks.ANVIL));
+        ModelTemplate unlitTemplate = new ModelTemplate(Optional.of(Vanillaplusutils.id("block/brazier")), Optional.empty(),
+                TextureSlot.PARTICLE, SCONCE_IRON, SCONCE_RIVET);
+        ModelTemplate litTemplate = new ModelTemplate(Optional.of(Vanillaplusutils.id("block/brazier_lit")), Optional.empty(),
+                TextureSlot.PARTICLE, SCONCE_IRON, SCONCE_RIVET);
+        ResourceLocation unlit = unlitTemplate.create(brazier, mapping, gen.modelOutput);
+        ResourceLocation lit = litTemplate.createWithSuffix(brazier, "_lit", mapping, gen.modelOutput);
+        createBrazier(gen, brazier, unlit, lit);
+        createBrazier(gen, waxedBrazier, unlit, lit);
+    }
+
+    private void createRope(BlockModelGenerators gen, Block rope) {
+        ResourceLocation middle = ModelLocationUtils.getModelLocation(rope);
+        ResourceLocation end = ModelLocationUtils.getModelLocation(rope, "_end");
+        ResourceLocation hook = ModelLocationUtils.getModelLocation(rope, "_hook");
+        gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(rope)
+                .with(PropertyDispatch.properties(BlockStateProperties.HORIZONTAL_FACING, RopeBlock.HOOKED, RopeBlock.END)
+                        .generate((facing, hooked, last) -> hooked ? horizontalVariant(hook, facing) : variant(last ? end : middle))));
+    }
+
     private void createWallCarpet(BlockModelGenerators gen, Block wallCarpet, Block carpet) {
         ResourceLocation model = ModelLocationUtils.getModelLocation(carpet);
         gen.blockStateOutput.accept(MultiPartGenerator.multiPart(wallCarpet)
@@ -242,6 +277,12 @@ public class VPUModelProvider extends FabricModelProvider {
         createCopperSconce(gen, WeatherState.EXPOSED, Blocks.EXPOSED_COPPER);
         createCopperSconce(gen, WeatherState.WEATHERED, Blocks.WEATHERED_COPPER);
         createCopperSconce(gen, WeatherState.OXIDIZED, Blocks.OXIDIZED_COPPER);
+        createBrazier(gen, VPUDecorBlocks.BRAZIER.asBlock(), Vanillaplusutils.id("block/brazier"), Vanillaplusutils.id("block/brazier_lit"));
+        createCopperBrazier(gen, WeatherState.UNAFFECTED, Blocks.COPPER_BLOCK);
+        createCopperBrazier(gen, WeatherState.EXPOSED, Blocks.EXPOSED_COPPER);
+        createCopperBrazier(gen, WeatherState.WEATHERED, Blocks.WEATHERED_COPPER);
+        createCopperBrazier(gen, WeatherState.OXIDIZED, Blocks.OXIDIZED_COPPER);
+        createRope(gen, VPUDecorBlocks.ROPE.asBlock());
         createHopper(gen, VPUBlocks.FILTERED_HOPPER.asBlock());
         createHopper(gen, VPUBlocks.FAST_HOPPER.asBlock());
         createChest(gen, VPUBlocks.IRON_CHEST.asBlock(), Blocks.IRON_BLOCK);
@@ -264,6 +305,7 @@ public class VPUModelProvider extends FabricModelProvider {
 
     @Override
     public void generateItemModels(ItemModelGenerators gen) {
+        gen.generateFlatItem(VPUDecorBlocks.ROPE.asItem(), ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(VPUBlocks.FILTERED_HOPPER.asItem(), ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(VPUBlocks.FAST_HOPPER.asItem(), ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(VPUItems.COAL_BITS.asItem(), ModelTemplates.FLAT_ITEM);

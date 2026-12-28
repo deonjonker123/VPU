@@ -4,6 +4,7 @@ import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.block.VPUBlocks;
 import com.misterd.vpu.block.VPUCopperBlocks;
 import com.misterd.vpu.block.VPUCopperBlocks.CopperSlab;
+import com.misterd.vpu.block.VPUDecorBlocks;
 import com.misterd.vpu.block.VPUGlassBlocks;
 import com.misterd.vpu.item.VPUItems;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
@@ -30,6 +31,7 @@ public class VPURecipeProvider extends FabricRecipeProvider {
 
     @Override
     public void buildRecipes(RecipeOutput output) {
+        decorations(output);
         shaped(RecipeCategory.MISC, VPUBlocks.CHARCOAL_BLOCK)
                 .pattern("CCC").pattern("CCC").pattern("CCC")
                 .define('C', Items.CHARCOAL)
@@ -236,6 +238,26 @@ public class VPURecipeProvider extends FabricRecipeProvider {
                 .pattern("NIN").pattern(" I ")
                 .define('N', Items.IRON_NUGGET)
                 .define('I', ingot)
+                .unlockedBy(getHasName(ingot), has(ingot)).save(output);
+    }
+
+    private static void decorations(RecipeOutput output) {
+        shaped(RecipeCategory.DECORATIONS, VPUDecorBlocks.ROPE, 3)
+                .pattern("S").pattern("S").pattern("S")
+                .define('S', Items.STRING)
+                .unlockedBy("has_string", has(Items.STRING)).save(output);
+
+        brazier(VPUDecorBlocks.BRAZIER, Items.IRON_INGOT, output);
+        brazier(VPUDecorBlocks.COPPER_BRAZIERS.get(WeatherState.UNAFFECTED), Items.COPPER_INGOT, output);
+        VPUDecorBlocks.COPPER_BRAZIERS.forEach((state, brazier) -> waxed(VPUDecorBlocks.WAXED_COPPER_BRAZIERS.get(state), brazier, output));
+    }
+
+    private static void brazier(ItemLike brazier, ItemLike ingot, RecipeOutput output) {
+        shaped(RecipeCategory.DECORATIONS, brazier)
+                .pattern("ICI").pattern("III").pattern("N N")
+                .define('I', ingot)
+                .define('C', ItemTags.COALS)
+                .define('N', Items.IRON_NUGGET)
                 .unlockedBy(getHasName(ingot), has(ingot)).save(output);
     }
 

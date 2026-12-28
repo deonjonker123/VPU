@@ -1,10 +1,6 @@
 package com.misterd.vpu.fabric.datagen;
 
-import com.misterd.vpu.block.VPUBlocks;
-import com.misterd.vpu.block.VPUCarpetBlocks;
-import com.misterd.vpu.block.VPUCopperBlocks;
-import com.misterd.vpu.block.VPUGlassBlocks;
-import com.misterd.vpu.block.VPUPostBlocks;
+import com.misterd.vpu.block.*;
 import com.misterd.vpu.block.custom.PostBlock;
 import com.misterd.vpu.block.custom.WallCarpetBlock;
 import com.misterd.vpu.util.VPUBlockStateProperties;
@@ -38,6 +34,8 @@ public class VPULootTableProvider extends FabricBlockLootTableProvider {
         dropSelf(VPUBlocks.SCONCE.asBlock());
         VPUBlocks.COPPER_SCONCES.values().forEach(sconce -> dropSelf(sconce.asBlock()));
         VPUBlocks.WAXED_COPPER_SCONCES.values().forEach(sconce -> dropSelf(sconce.asBlock()));
+        dropSelf(VPUDecorBlocks.ROPE.asBlock());
+        VPUDecorBlocks.BRAZIERS.forEach(brazier -> dropSelf(brazier.asBlock()));
         add(VPUBlocks.KILN.asBlock(), createNameableBlockEntityTable(VPUBlocks.KILN.asBlock()));
         add(VPUBlocks.FILTERED_HOPPER.asBlock(), createNameableBlockEntityTable(VPUBlocks.FILTERED_HOPPER.asBlock()));
         add(VPUBlocks.FAST_HOPPER.asBlock(), createNameableBlockEntityTable(VPUBlocks.FAST_HOPPER.asBlock()));

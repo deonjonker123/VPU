@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "vpu:block/weathered_copper_brazier"
+    },
+    "lit=true": {
+      "model": "vpu:block/weathered_copper_brazier_lit"
+    }
+  }
+}
