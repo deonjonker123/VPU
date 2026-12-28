@@ -12,7 +12,7 @@ Cool and useful vanilla plus stuff and things.
 
 **Braziers** - Light them with flint and steel, a fire charge or a burning arrow. Put them out with a shovel or water. The copper ones oxidize, and you can wax them.
 
-**Rope** - Hang it from a ceiling or hook it on a wall, and it unrolls to the ground. Sneak to place just one, or right-click a rope with more rope to make it longer. Break it and everything below comes down too.
+**Rope** - Hang it from a ceiling or hook it on a wall, and it unrolls to the ground. Sneak to place just one, or right-click a rope with more rope to make it longer. Hold sprint to slide down. Sneak + right-click with empty hands to roll it back up. Break it and everything below comes down too.
 
 **Builder's Trowel** - Places random blocks from your hotbar. Sneak + scroll to place up to 9 in a row, and the row runs toward the edge of the block you're aiming at. Sneak + a number key locks slots you don't want it to use. It refills your hotbar from your inventory too. Press Z to take back your last placement, up to 5 times.
 

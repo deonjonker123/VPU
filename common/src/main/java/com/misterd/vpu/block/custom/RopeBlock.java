@@ -3,10 +3,12 @@ package com.misterd.vpu.block.custom;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -27,6 +29,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
@@ -61,6 +64,12 @@ public class RopeBlock extends Block implements SimpleWaterloggedBlock {
         return state.is(this) && !state.getValue(HOOKED);
     }
 
+    private BlockPos findBottom(Level level, BlockPos pos) {
+        BlockPos bottom = pos;
+        while (isHangingRope(level.getBlockState(bottom.below()))) bottom = bottom.below();
+        return bottom;
+    }
+
     private static boolean canExtendInto(Level level, BlockPos pos) {
         if (level.isOutsideBuildHeight(pos) || !level.getBlockState(pos).canBeReplaced()) return false;
         FluidState fluid = level.getFluidState(pos);
@@ -77,6 +86,27 @@ public class RopeBlock extends Block implements SimpleWaterloggedBlock {
             placed++;
         }
         return placed;
+    }
+
+    private int rollUp(Level level, BlockPos top, Player player) {
+        int removed = 0;
+        for (BlockPos pos = findBottom(level, top); pos.getY() >= top.getY(); pos = pos.above()) {
+            if (!level.mayInteract(player, pos)) break;
+            level.removeBlock(pos, false);
+            removed++;
+        }
+        return removed;
+    }
+
+    private void giveRope(Player player, int count) {
+        ItemStack rope = new ItemStack(this);
+        for (int left = count; left > 0; left -= rope.getMaxStackSize()) {
+            player.getInventory().placeItemBackInInventory(rope.copyWithCount(Math.min(left, rope.getMaxStackSize())));
+        }
+    }
+
+    private static void playSound(Level level, BlockPos pos, SoundType type, SoundEvent sound) {
+        level.playSound(null, pos, sound, SoundSource.BLOCKS, (type.getVolume() + 1.0F) / 2.0F, type.getPitch() * 0.8F);
     }
 
     @Override
@@ -119,18 +149,30 @@ public class RopeBlock extends Block implements SimpleWaterloggedBlock {
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (!stack.is(this.asItem())) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 
-        BlockPos bottom = pos;
-        while (isHangingRope(level.getBlockState(bottom.below()))) bottom = bottom.below();
-
+        BlockPos bottom = findBottom(level, pos);
         BlockPos target = bottom.below();
         if (!canExtendInto(level, target) || !player.mayUseItemAt(target, hit.getDirection(), stack)) return ItemInteractionResult.CONSUME;
 
         if (!level.isClientSide && extend(level, bottom, player, 1) > 0) {
             stack.consume(1, player);
-            SoundType sound = state.getSoundType();
-            level.playSound(null, target, sound.getPlaceSound(), SoundSource.BLOCKS, (sound.getVolume() + 1.0F) / 2.0F, sound.getPitch() * 0.8F);
+            playSound(level, target, state.getSoundType(), state.getSoundType().getPlaceSound());
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!player.isSecondaryUseActive() || !player.getMainHandItem().isEmpty() || !player.mayBuild()) return InteractionResult.PASS;
+
+        if (!level.isClientSide) {
+            int removed = rollUp(level, pos, player);
+            if (removed == 0) return InteractionResult.FAIL;
+
+            if (!player.hasInfiniteMaterials()) giveRope(player, removed);
+            level.gameEvent(GameEvent.BLOCK_DESTROY, pos, GameEvent.Context.of(player, state));
+            playSound(level, pos, state.getSoundType(), state.getSoundType().getBreakSound());
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
     @Override

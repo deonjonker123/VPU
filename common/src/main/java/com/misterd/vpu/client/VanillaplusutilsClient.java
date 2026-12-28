@@ -8,6 +8,7 @@ import com.misterd.vpu.blockentity.client.TieredChestRenderer;
 import com.misterd.vpu.compat.bridging.BridgingCompat;
 import com.misterd.vpu.entity.VPUEntities;
 import com.misterd.vpu.entity.client.ObsidianBoatRenderer;
+import com.misterd.vpu.event.LadderSpeed;
 import com.misterd.vpu.gui.VPUMenuTypes;
 import com.misterd.vpu.gui.custom.FilteredHopperScreen;
 import com.misterd.vpu.gui.custom.NameTagScreen;
@@ -23,6 +24,7 @@ public class VanillaplusutilsClient {
         VPUKeyMappings.register();
         TrowelPreview.register();
         BridgingCompat.register();
+        LadderSpeed.setSlideKey(() -> Minecraft.getInstance().options.keySprint.isDown());
 
         registrars.menuScreens(registrar -> {
             registrar.register(VPUMenuTypes.FILTERED_HOPPER_MENU, FilteredHopperScreen::new);
