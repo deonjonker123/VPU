@@ -1,6 +1,7 @@
 package com.misterd.vpu.mixin;
 
 import com.misterd.vpu.block.custom.TintedGlassPaneBlock;
+import com.misterd.vpu.client.HealthBars;
 import com.misterd.vpu.client.TrowelPreview;
 import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
@@ -45,7 +46,8 @@ public abstract class LevelRendererMixin {
 
     @Inject(method = "renderLevel", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/renderer/debug/DebugRenderer;render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource$BufferSource;DDD)V"))
-    private void vpu$drawTrowelBridge(DeltaTracker deltaTracker, boolean renderBlockOutline, Camera camera, GameRenderer gameRenderer, LightTexture lightTexture, Matrix4f frustumMatrix, Matrix4f projectionMatrix, CallbackInfo ci) {
+    private void vpu$drawOverlays(DeltaTracker deltaTracker, boolean renderBlockOutline, Camera camera, GameRenderer gameRenderer, LightTexture lightTexture, Matrix4f frustumMatrix, Matrix4f projectionMatrix, CallbackInfo ci) {
         if (renderBlockOutline) TrowelPreview.drawBridge(camera, renderBuffers.bufferSource());
+        HealthBars.draw(camera, renderBuffers.bufferSource(), deltaTracker);
     }
 }

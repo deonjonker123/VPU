@@ -1,5 +1,6 @@
 package com.misterd.vpu;
 
+import com.misterd.vpu.client.HealthBars;
 import net.blay09.mods.balm.api.config.reflection.Comment;
 import net.blay09.mods.balm.api.config.reflection.Config;
 import net.blay09.mods.balm.api.config.reflection.Synced;
@@ -24,6 +25,9 @@ public class VanillaplusutilsConfig {
 
     public Effigies effigies = new Effigies();
 
+    @Comment("Health bars over mobs that were just hurt. Always off when Neat is installed")
+    public HealthBars healthBars = new HealthBars();
+
     @Comment("Spawners upgraded once with Dragon's Breath")
     public SpawnerLevel1 spawnerLevel1 = new SpawnerLevel1();
 
@@ -32,6 +36,17 @@ public class VanillaplusutilsConfig {
 
     @Comment("Spawners upgraded three times with Dragon's Breath")
     public SpawnerLevel3 spawnerLevel3 = new SpawnerLevel3();
+
+    public static class HealthBars {
+        @Comment("Shows a health bar over mobs that were just hurt")
+        public boolean enabled = true;
+
+        @Comment("Shows bars for any damage, instead of only yours and your pets'")
+        public boolean anyDamage = false;
+
+        @Comment("How long a bar stays after the last hit, in seconds")
+        public int seconds = 5;
+    }
 
     public static class Features {
         @Synced

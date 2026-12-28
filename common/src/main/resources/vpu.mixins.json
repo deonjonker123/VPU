@@ -28,6 +28,7 @@
     "EnchantmentScreenMixin",
     "GrindstoneScreenMixin",
     "GuiMixin",
+    "HealthBarMixin",
     "MerchantScreenMixin",
     "MinecraftMixin",
     "MouseHandlerMixin",

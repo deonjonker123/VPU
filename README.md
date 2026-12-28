@@ -72,6 +72,7 @@ Cool and useful vanilla plus stuff and things.
 - Right-click crops with a hoe to harvest and replant a 3x3. Sneak to harvest just the one
 - Right-click the side of a block with a carpet to hang it on the wall
 - Right-click a block with a pickaxe or paxel to place a torch from your inventory
+- Slim health bars over mobs you or your pets just hurt. Bosses don't get one, and they stay off if you have Neat
 
 ## Works with
 
@@ -86,4 +87,4 @@ You can turn off chests and barrels, hoppers, emerald gear, paxels, obsidian boa
 
 Items and blocks you already have stay in your world. Effigies stop spawning, and upgraded spawners go back to vanilla speed until you turn them on again.
 
-You can also change fence jumping, ladder speed, Reaping's drop chance, the spawner upgrades, and pretty much everything about the effigies.
+You can also change the health bars, fence jumping, ladder speed, Reaping's drop chance, the spawner upgrades, and pretty much everything about the effigies.

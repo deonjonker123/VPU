@@ -530,5 +530,15 @@
   "config.vpu.features.wallCarpets": "Wall Carpets",
   "config.vpu.features.wallCarpets.tooltip": "Hanging carpets on walls",
   "config.vpu.features.pickaxeTorches": "Pickaxe Torches",
-  "config.vpu.features.pickaxeTorches.tooltip": "Placing torches from the inventory by right-clicking with a pickaxe or paxel"
+  "config.vpu.features.pickaxeTorches.tooltip": "Placing torches from the inventory by right-clicking with a pickaxe or paxel",
+
+  "config.vpu.healthBars": "Health Bars",
+  "vpu.configuration.healthBars": "Health Bars",
+  "vpu.configuration.healthBars.tooltip": "Health bars over mobs that were just hurt. Always off when Neat is installed",
+  "config.vpu.healthBars.enabled": "Show Health Bars",
+  "config.vpu.healthBars.enabled.tooltip": "Shows a health bar over mobs that were just hurt",
+  "config.vpu.healthBars.anyDamage": "Show Any Damage",
+  "config.vpu.healthBars.anyDamage.tooltip": "Shows bars for any damage, instead of only yours and your pets'",
+  "config.vpu.healthBars.seconds": "Bar Duration",
+  "config.vpu.healthBars.seconds.tooltip": "How long a bar stays after the last hit, in seconds"
 }
