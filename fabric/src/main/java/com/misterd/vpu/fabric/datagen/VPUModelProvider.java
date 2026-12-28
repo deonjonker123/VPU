@@ -278,5 +278,6 @@ public class VPUModelProvider extends FabricModelProvider {
         gen.generateArmorTrims((ArmorItem) VPUItems.EMERALD_CHESTPLATE.asItem());
         gen.generateArmorTrims((ArmorItem) VPUItems.EMERALD_LEGGINGS.asItem());
         gen.generateArmorTrims((ArmorItem) VPUItems.EMERALD_BOOTS.asItem());
+        gen.generateFlatItem(VPUItems.EMERALD_HORSE_ARMOR.asItem(), ModelTemplates.FLAT_ITEM);
     }
 }

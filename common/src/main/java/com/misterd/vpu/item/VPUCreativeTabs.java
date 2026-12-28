@@ -41,6 +41,7 @@ public class VPUCreativeTabs {
                         output.accept(VPUItems.EMERALD_CHESTPLATE);
                         output.accept(VPUItems.EMERALD_LEGGINGS);
                         output.accept(VPUItems.EMERALD_BOOTS);
+                        output.accept(VPUItems.EMERALD_HORSE_ARMOR);
                         output.accept(VPUItems.BUILDERS_TROWEL);
                         output.accept(VPUItems.CRAFTING_TABLE_ON_A_STICK);
                         output.accept(VPUItems.OBSIDIAN_BOAT);
@@ -52,6 +53,7 @@ public class VPUCreativeTabs {
                         output.accept(VPUItems.COAL_BITS);
                         output.accept(VPUItems.CHARCOAL_BITS);
                         VPUCobblemonItems.ITEMS.forEach(output::accept);
+                        VPUBackportItems.ITEMS.forEach(output::accept);
                     })).asHolder();
 
     public static final Holder<CreativeModeTab> VPU_BUILDING = Vanillaplusutils.creativeTabs.register("vpu_building_creativetab",

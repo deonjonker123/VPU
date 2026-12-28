@@ -73,6 +73,9 @@ public class VPUItems {
     public static final DeferredItem EMERALD_LEGGINGS = registerEmeraldArmor("emerald_leggings", ArmorItem.Type.LEGGINGS);
     public static final DeferredItem EMERALD_BOOTS = registerEmeraldArmor("emerald_boots", ArmorItem.Type.BOOTS);
 
+    public static final DeferredItem EMERALD_HORSE_ARMOR = registerItem("emerald_horse_armor",
+            p -> new AnimalArmorItem(VPUArmorMaterials.EMERALD, AnimalArmorItem.BodyType.EQUESTRIAN, false, p.stacksTo(1)));
+
     private static DeferredItem registerEmeraldArmor(String name, ArmorItem.Type type) {
         return registerItem(name, p -> new ArmorItem(VPUArmorMaterials.EMERALD, type,
                 p.durability(type.getDurability(VPUArmorMaterials.EMERALD_DURABILITY))));
@@ -84,5 +87,6 @@ public class VPUItems {
 
     public static void register() {
         VPUCobblemonItems.register();
+        VPUBackportItems.register();
     }
 }

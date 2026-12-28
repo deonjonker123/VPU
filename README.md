@@ -28,7 +28,7 @@ Cool and useful vanilla plus stuff and things.
 
 ## Gear
 
-**Emerald tools and armor** - Sits between iron and diamond.
+**Emerald tools and armor, including horse and nautilus** - Sits between iron and diamond.
 
 **Paxels** - Pickaxe, axe and shovel in one, with 3x the durability.
 
@@ -68,7 +68,7 @@ Cool and useful vanilla plus stuff and things.
 
 **Cobblemon** - Slabs and walls for its blocks, plus a Berry Finder. Name it after a berry, right-click, and it tells you where the nearest one is.
 
-**Vanilla Backport** (1.2 or newer) - Vertical slabs for pale oak, poplar, sulfur, cinnabar, wool and concrete, plus pale oak and poplar walls.
+**Vanilla Backport** (1.2 or newer) - Vertical slabs for pale oak, poplar, sulfur, cinnabar, wool and concrete, plus pale oak and poplar walls, and emerald gear.
 
 ## Config
 

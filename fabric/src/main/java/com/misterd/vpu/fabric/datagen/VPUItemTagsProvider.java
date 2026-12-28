@@ -5,6 +5,7 @@ import com.misterd.vpu.block.VPUBackportBlocks;
 import com.misterd.vpu.block.VPUBlocks;
 import com.misterd.vpu.block.VPUCobblemonBlocks;
 import com.misterd.vpu.block.VPUPostBlocks;
+import com.misterd.vpu.item.VPUBackportItems;
 import com.misterd.vpu.item.VPUItems;
 import com.misterd.vpu.tag.VPUItemTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
@@ -43,6 +44,7 @@ public class VPUItemTagsProvider extends FabricTagProvider.ItemTagProvider {
                 .add(VPUItems.EMERALD_CHESTPLATE.asItem())
                 .add(VPUItems.EMERALD_LEGGINGS.asItem())
                 .add(VPUItems.EMERALD_BOOTS.asItem());
+        getOrCreateTagBuilder(VPUItemTags.SPEARS).addOptional(Vanillaplusutils.id(VPUBackportItems.EMERALD_SPEAR));
         getOrCreateTagBuilder(VPUItemTags.CURIOS_CRAFTING_STICK).add(VPUItems.CRAFTING_TABLE_ON_A_STICK.asItem());
         getOrCreateTagBuilder(VPUItemTags.TRINKETS_CRAFTING_STICK).add(VPUItems.CRAFTING_TABLE_ON_A_STICK.asItem());
 

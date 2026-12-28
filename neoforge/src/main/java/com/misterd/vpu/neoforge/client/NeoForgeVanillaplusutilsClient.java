@@ -1,6 +1,7 @@
 package com.misterd.vpu.neoforge.client;
 
 import com.misterd.vpu.block.VPUBlocks;
+import com.misterd.vpu.client.BackportSpearRenderer;
 import net.blay09.mods.balm.api.client.BalmClient;
 import net.blay09.mods.balm.neoforge.NeoForgeLoadContext;
 import net.minecraft.world.item.Item;
@@ -9,6 +10,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.client.VanillaplusutilsClient;
+import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
 @Mod(value = Vanillaplusutils.MOD_ID, dist = Dist.CLIENT)
@@ -18,5 +20,6 @@ public class NeoForgeVanillaplusutilsClient {
         final var context = new NeoForgeLoadContext(modEventBus);
         BalmClient.initializeMod(Vanillaplusutils.MOD_ID, context, VanillaplusutilsClient::initialize);
         modEventBus.addListener(RegisterClientExtensionsEvent.class, event -> event.registerItem(new TieredChestItemExtensions(), VPUBlocks.CHESTS.values().stream().map(chest -> chest.asItem()).toArray(Item[]::new)));
+        modEventBus.addListener(ModelEvent.RegisterAdditional.class, event -> BackportSpearRenderer.register());
     }
 }

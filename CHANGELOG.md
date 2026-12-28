@@ -22,3 +22,4 @@ All notable changes to this project will be documented here.
 ### Added
 - Emerald horse armor
 - Emerald nautilus shell and emerald spear (for Vanilla Backport)
+- Crafting recipes for iron, golden, diamond and copper (for Vanilla Backport) horse armor

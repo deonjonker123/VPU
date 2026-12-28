@@ -175,6 +175,11 @@ public class VPURecipeProvider extends FabricRecipeProvider {
                 .define('E', Items.EMERALD)
                 .unlockedBy("has_emerald", has(Items.EMERALD)).save(output);
 
+        horseArmor(Items.IRON_HORSE_ARMOR, Items.IRON_INGOT, output);
+        horseArmor(Items.GOLDEN_HORSE_ARMOR, Items.GOLD_INGOT, output);
+        horseArmor(VPUItems.EMERALD_HORSE_ARMOR, Items.EMERALD, output);
+        horseArmor(Items.DIAMOND_HORSE_ARMOR, Items.DIAMOND, output);
+
         paxel(VPUItems.STONE_PAXEL, Items.STONE_AXE, Items.STONE_PICKAXE, Items.STONE_SHOVEL, output);
         paxel(VPUItems.IRON_PAXEL, Items.IRON_AXE, Items.IRON_PICKAXE, Items.IRON_SHOVEL, output);
         paxel(VPUItems.EMERALD_PAXEL, VPUItems.EMERALD_AXE, VPUItems.EMERALD_PICKAXE, VPUItems.EMERALD_SHOVEL, output);
@@ -250,6 +255,13 @@ public class VPURecipeProvider extends FabricRecipeProvider {
                 .define('S', shovel)
                 .define('T', Items.STICK)
                 .unlockedBy(getHasName(pickaxe), has(pickaxe)).save(output);
+    }
+
+    private static void horseArmor(ItemLike armor, ItemLike material, RecipeOutput output) {
+        shaped(RecipeCategory.COMBAT, armor)
+                .pattern("M M").pattern("MMM").pattern("M M")
+                .define('M', material)
+                .unlockedBy(getHasName(material), has(material)).save(output, Vanillaplusutils.id(getItemName(armor)));
     }
 
     private static void verticalSlab(ItemLike slab, ItemLike fullBlock, RecipeOutput output) {
