@@ -85,6 +85,7 @@ Cool and useful vanilla plus stuff and things.
 - Right-click a block with a pickaxe or paxel to place a torch from your inventory
 - Slim health bars over mobs you or your pets just hurt. Bosses don't get one, and they stay off if you have Neat
 - Chop a tree with an axe or paxel and the whole thing comes down, leaves included. Sneak to cut just one log
+- Spiders can't climb while they're in water or hanging up to 4 blocks above it, so they can't dodge your mob farm
 
 ## Works with
 
@@ -96,7 +97,7 @@ Cool and useful vanilla plus stuff and things.
 
 ## Config
 
-You can turn off chests and barrels, hoppers, emerald gear, paxels, obsidian boats, effigies, spawners (with Reaping), the enchanting changes, wall carpets, pickaxe torches, ropes, braziers, tree felling, redstone cogs, redstone clocks and XP banks. Restart the game after changing one.
+You can turn off chests and barrels, hoppers, emerald gear, paxels, obsidian boats, effigies, spawners (with Reaping), the enchanting changes, wall carpets, pickaxe torches, ropes, braziers, tree felling, redstone cogs, redstone clocks, XP banks and washed out spiders. Restart the game after changing one.
 
 Items and blocks you already have stay in your world. Effigies stop spawning, and upgraded spawners go back to vanilla speed until you turn them on again.
 

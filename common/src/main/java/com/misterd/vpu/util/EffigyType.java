@@ -18,7 +18,7 @@ public enum EffigyType {
     ZOMBIE(Items.ROTTEN_FLESH, Set.of(EntityType.ZOMBIE, EntityType.HUSK)),
     SKELETON(Items.BONE, Set.of(EntityType.SKELETON, EntityType.STRAY, EntityType.BOGGED)),
     CREEPER(Items.GUNPOWDER, Set.of(EntityType.CREEPER)),
-    SPIDER(Items.SPIDER_EYE, Set.of(EntityType.SPIDER, EntityType.CAVE_SPIDER));
+    SPIDER(Items.SPIDER_EYE, Set.of(EntityType.SPIDER));
 
     private final Item carvingItem;
     private final Set<EntityType<?>> mobs;
@@ -50,7 +50,7 @@ public enum EffigyType {
                 yield EntityType.SKELETON;
             }
             case CREEPER -> EntityType.CREEPER;
-            case SPIDER -> random.nextInt(100) < config.caveSpiderPercent ? EntityType.CAVE_SPIDER : EntityType.SPIDER;
+            case SPIDER -> EntityType.SPIDER;
         };
     }
 }

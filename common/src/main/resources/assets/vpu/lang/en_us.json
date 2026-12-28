@@ -379,9 +379,10 @@
   "jei.vpu.catalysts.cost": "Costs %s / %s / %s",
   "jei.vpu.effigies": "Effigies",
   "jei.vpu.effigies.spawns": "Spawns: %s",
-  "jei.vpu.effigies.husk": "%s: %s%% in deserts and badlands",
-  "jei.vpu.effigies.stray": "%s: %s%% in snowy biomes",
-  "jei.vpu.effigies.bogged": "%s: %s%% in swamps",
+  "jei.vpu.effigies.chance": "%s %s%%",
+  "jei.vpu.effigies.husk": "In deserts and badlands",
+  "jei.vpu.effigies.stray": "In snowy biomes",
+  "jei.vpu.effigies.bogged": "In swamps",
   "jei.vpu.effigies.cave_spider": "%s: %s%% in any biome",
   "jei.vpu.effigies.pole": "Up to %s on Mossy Cobblestone",
   "jei.vpu.effigies.light": "Needs light level 0",
@@ -595,5 +596,8 @@
   "config.vpu.features.redstoneClock": "Redstone Clock",
   "config.vpu.features.redstoneClock.tooltip": "Pulses on a timer",
   "config.vpu.features.xpBank": "XP Bank",
-  "config.vpu.features.xpBank.tooltip": "Stores your XP"
+  "config.vpu.features.xpBank.tooltip": "Stores your XP",
+
+  "config.vpu.features.washedOutSpiders": "Washed Out Spiders",
+  "config.vpu.features.washedOutSpiders.tooltip": "Stops spiders from climbing while they're in water or hanging over it"
 }

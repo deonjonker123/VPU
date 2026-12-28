@@ -21,11 +21,11 @@
     "ServerPlayerGameModeMixin",
     "ServerPlayerMixin",
     "SpawnerBlockMixin",
+    "SpiderMixin",
     "TagLoaderMixin",
     "VillagerMixin",
     "SlotAccessor",
-    "AnvilMenuMixin",
-    "PlayerMixin"
+    "AnvilMenuMixin"
   ],
   "client": [
     "EnchantmentScreenMixin",

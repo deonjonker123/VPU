@@ -36,4 +36,7 @@ All notable changes to this project will be documented here.
 - A spirit holds your items where you die, including Curios and Trinkets. Can be turned off in the config
 - Use ender pearls on a lit brazier to go back to where you last died. Can be turned off in the config
 - Chop down whole trees with an axe or paxel. Can be turned off in the config
+- Spiders can't climb while they're in water or over it. Can be turned off in the config
 - Toggles for a bunch of features to turn them on or off
+### Changed
+- Spider effigies no longer spawn cave spiders

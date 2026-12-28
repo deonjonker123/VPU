@@ -159,6 +159,10 @@ public class VanillaplusutilsConfig {
         @Synced
         @Comment("XP banks, which store your XP")
         public boolean xpBank = true;
+
+        @Synced
+        @Comment("Stops spiders from climbing while they're in water or hanging over it")
+        public boolean washedOutSpiders = true;
     }
 
     public static class Effigies {
@@ -195,10 +199,6 @@ public class VanillaplusutilsConfig {
         @Synced
         @Comment("Chance for a skeleton effigy to spawn a bogged in swamps, in percent (0 - 100)")
         public int boggedPercent = 30;
-
-        @Synced
-        @Comment("Chance for a spider effigy to spawn a cave spider in any biome, in percent (0 - 100)")
-        public int caveSpiderPercent = 5;
     }
 
     public abstract static class SpawnerLevel {
