@@ -27,4 +27,5 @@ All notable changes to this project will be documented here.
 - Right-click crops with a hoe to harvest and replant a 3x3
 - Carpets can be hung on walls. Can be turned off in the config
 - Right-click with a pickaxe or paxel to place a torch from your inventory. Can be turned off in the config
+- The Builder's Trowel works with Bridging Mod, and extends platforms a whole row at a time
 - Config toggles for chests and barrels, hoppers, emerald gear, paxels, obsidian boats, effigies, spawners (with Reaping) and enchanting

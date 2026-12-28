@@ -4,6 +4,7 @@ import com.misterd.vpu.block.VPUBlocks;
 import com.misterd.vpu.block.VPUGlassBlocks;
 import com.misterd.vpu.blockentity.VPUBlockEntities;
 import com.misterd.vpu.blockentity.client.TieredChestRenderer;
+import com.misterd.vpu.compat.bridging.BridgingCompat;
 import com.misterd.vpu.entity.VPUEntities;
 import com.misterd.vpu.entity.client.ObsidianBoatRenderer;
 import com.misterd.vpu.gui.VPUMenuTypes;
@@ -20,6 +21,7 @@ public class VanillaplusutilsClient {
     public static void initialize(BalmClientRegistrars registrars) {
         VPUKeyMappings.register();
         TrowelPreview.register();
+        BridgingCompat.register();
 
         registrars.menuScreens(registrar -> {
             registrar.register(VPUMenuTypes.FILTERED_HOPPER_MENU, FilteredHopperScreen::new);

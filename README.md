@@ -75,6 +75,8 @@ Cool and useful vanilla plus stuff and things.
 
 **Vanilla Backport** (1.2 or newer) - Vertical slabs for pale oak, poplar, sulfur, cinnabar, wool and concrete, plus pale oak and poplar walls. Also adds an emerald spear, emerald nautilus armor, and recipes for copper horse armor and the other nautilus armors.
 
+**Bridging Mod** - Works with the Builder's Trowel. In row mode, each click extends your platform by a whole row, as wide as the row you're building off. The trowel's row length is the maximum.
+
 ## Config
 You can turn off chests and barrels, hoppers, emerald gear, paxels, obsidian boats, effigies, spawners (with Reaping), the enchanting changes, wall carpets and pickaxe torches. Restart the game after changing one.
 

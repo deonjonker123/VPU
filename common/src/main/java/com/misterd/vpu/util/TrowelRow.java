@@ -14,11 +14,43 @@ import java.util.function.Predicate;
 public record TrowelRow(Player player, InteractionHand hand, ItemStack trowel, BlockHitResult hit) {
 
     public void visit(int length, Predicate<BlockHitResult> visitor) {
+        if (isBridging()) {
+            visitBridge(length, visitor);
+            return;
+        }
+
         BlockPos origin = getPlacePos(hit);
         Direction direction = getAimedEdge();
         for (int distance = 0; distance < length; distance++) {
             if (!visitAt(origin, origin.relative(direction, distance), visitor)) return;
         }
+    }
+
+    private boolean isBridging() {
+        return hit.isInside() && player.level().getBlockState(hit.getBlockPos()).canBeReplaced();
+    }
+
+    private void visitBridge(int length, Predicate<BlockHitResult> visitor) {
+        BlockPos origin = hit.getBlockPos();
+        if (!visitAt(origin, origin, visitor) || hit.getDirection().getAxis().isVertical()) return;
+
+        Direction right = hit.getDirection().getClockWise();
+        boolean rightOpen = true;
+        boolean leftOpen = true;
+        int visited = 1;
+        for (int distance = 1; visited < length && (rightOpen || leftOpen); distance++) {
+            rightOpen = rightOpen && visitBridgeAt(origin, origin.relative(right, distance), visitor);
+            if (rightOpen) visited++;
+            if (visited >= length) return;
+
+            leftOpen = leftOpen && visitBridgeAt(origin, origin.relative(right, -distance), visitor);
+            if (leftOpen) visited++;
+        }
+    }
+
+    private boolean visitBridgeAt(BlockPos origin, BlockPos pos, Predicate<BlockHitResult> visitor) {
+        BlockPos source = pos.relative(hit.getDirection().getOpposite());
+        return !player.level().getBlockState(source).canBeReplaced() && visitAt(origin, pos, visitor);
     }
 
     private Direction getAimedEdge() {
