@@ -32,4 +32,5 @@ All notable changes to this project will be documented here.
 - Ropes you can climb, slide down and roll back up. Can be turned off in the config
 - Iron and copper braziers. Can be turned off in the config
 - Slim health bars over mobs you or your pets just hurt. Can be turned off in the config
+- Use ender pearls on a lit brazier to go back to where you last died. Can be turned off in the config
 - Config toggles for chests and barrels, hoppers, emerald gear, paxels, obsidian boats, effigies, spawners (with Reaping) and enchanting

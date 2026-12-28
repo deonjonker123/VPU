@@ -14,5 +14,7 @@ public class VPUNetwork {
                 UndoTrowelPacket.STREAM_CODEC, UndoTrowelPacket::handle);
         Balm.networking().registerServerboundPacket(OpenCraftingStickPacket.TYPE, OpenCraftingStickPacket.class,
                 OpenCraftingStickPacket.STREAM_CODEC, OpenCraftingStickPacket::handle);
+        Balm.networking().registerServerboundPacket(TripHomePacket.TYPE, TripHomePacket.class,
+                TripHomePacket.STREAM_CODEC, TripHomePacket::handle);
     }
 }

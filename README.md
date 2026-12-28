@@ -60,6 +60,10 @@ Cool and useful vanilla plus stuff and things.
 
 **Anvil** - No more "Too Expensive!", and renaming always costs 1 level. Right-click a worn one with a Block of Iron to repair it by one stage: damaged to chipped, chipped to normal.
 
+## Dying
+
+**The way back** - Right-click a lit brazier with ender pearls to go back to where you last died. It costs 1 to 4 pearls depending on the distance, and more if you keep dying. Mobs ignore you for the first 10 seconds, or until you hit something. Your stuff stays where you died, so it works with gravestone mods. You can also allow a free trip home in the config.
+
 ## Small stuff
 
 - Jump over fences and walls
@@ -87,4 +91,4 @@ You can turn off chests and barrels, hoppers, emerald gear, paxels, obsidian boa
 
 Items and blocks you already have stay in your world. Effigies stop spawning, and upgraded spawners go back to vanilla speed until you turn them on again.
 
-You can also change the health bars, fence jumping, ladder speed, Reaping's drop chance, the spawner upgrades, and pretty much everything about the effigies.
+You can also change the way back after dying, the health bars, fence jumping, ladder speed, Reaping's drop chance, the spawner upgrades, and pretty much everything about the effigies.

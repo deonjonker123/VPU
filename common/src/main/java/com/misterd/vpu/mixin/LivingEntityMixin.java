@@ -3,6 +3,7 @@ package com.misterd.vpu.mixin;
 import com.misterd.vpu.event.FenceJump;
 import com.misterd.vpu.event.LadderSpeed;
 import com.misterd.vpu.event.Reaping;
+import com.misterd.vpu.util.DeathTrip;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -28,6 +29,11 @@ public abstract class LivingEntityMixin {
     @Inject(method = "dropFromLootTable", at = @At("TAIL"))
     private void vpu$dropSpawnEgg(DamageSource source, boolean hitByPlayer, CallbackInfo ci) {
         Reaping.onDropLoot((LivingEntity) (Object) this, source);
+    }
+
+    @Inject(method = "canBeSeenAsEnemy", at = @At("HEAD"), cancellable = true)
+    private void vpu$hideAfterDeathTrip(CallbackInfoReturnable<Boolean> cir) {
+        if (DeathTrip.isProtected((LivingEntity) (Object) this)) cir.setReturnValue(false);
     }
 
     @Inject(method = "handleRelativeFrictionAndCalculateMovement", at = @At("RETURN"), cancellable = true)
