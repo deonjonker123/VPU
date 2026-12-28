@@ -95,5 +95,6 @@ public class Vanillaplusutils {
         SpawnerEvents.register();
         AnvilEvents.register();
         LadderEvents.register();
+        HarvestEvents.register();
     }
 }

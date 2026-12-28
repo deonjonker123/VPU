@@ -28,7 +28,9 @@ Cool and useful vanilla plus stuff and things.
 
 ## Gear
 
-**Emerald tools and armor, including horse and nautilus** - Sits between iron and diamond.
+**Emerald tools and armor, including horse armor** - Sits between iron and diamond.
+
+**Horse and nautilus armor** - Craft them instead of hoping for a chest to have one. 
 
 **Paxels** - Pickaxe, axe and shovel in one, with 3x the durability.
 
@@ -63,12 +65,13 @@ Cool and useful vanilla plus stuff and things.
 - Block of Charcoal
 - Crafting table on a stick with a dedicated curious/trinkets slot
 - Right-click a ladder with a ladder to extend it. Look up to add to the top, look down to add to the bottom. Climb up and down ladders faster
+- Right-click crops with a hoe to harvest and replant a 3x3. Sneak to harvest just the one
 
 ## Works with
 
-**Cobblemon** - Slabs and walls for its blocks, plus a Berry Finder. Name it after a berry, right-click, and it tells you where the nearest one is.
+**Cobblemon** (1.7 or newer) - Slabs and walls for its blocks, plus a Berry Finder. Name it after a berry, right-click, and it tells you where the nearest one is.
 
-**Vanilla Backport** (1.2 or newer) - Vertical slabs for pale oak, poplar, sulfur, cinnabar, wool and concrete, plus pale oak and poplar walls, and emerald gear.
+**Vanilla Backport** (1.2 or newer) - Vertical slabs for pale oak, poplar, sulfur, cinnabar, wool and concrete, plus pale oak and poplar walls. Also adds an emerald spear, emerald nautilus armor, and recipes for copper horse armor and the other nautilus armors.
 
 ## Config
 
