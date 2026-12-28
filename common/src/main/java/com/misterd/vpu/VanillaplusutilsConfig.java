@@ -65,6 +65,10 @@ public class VanillaplusutilsConfig {
         @Synced
         @Comment("Rerolls and catalysts in the enchanting table, pulling enchantments off in the grindstone, and the anvil changes")
         public boolean enchanting = true;
+
+        @Synced
+        @Comment("Hanging carpets on walls")
+        public boolean wallCarpets = true;
     }
 
     public static class Effigies {

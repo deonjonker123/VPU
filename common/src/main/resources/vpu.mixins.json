@@ -6,6 +6,7 @@
   "mixins": [
     "BaseSpawnerMixin",
     "BoatMixin",
+    "CarpetBlockMixin",
     "CreativeModeTabsMixin",
     "EnchantmentMenuMixin",
     "EntityMixin",

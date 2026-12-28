@@ -3,6 +3,7 @@ package com.misterd.vpu.fabric.datagen;
 import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.block.VPUBackportBlocks;
 import com.misterd.vpu.block.VPUBlocks;
+import com.misterd.vpu.block.VPUCarpetBlocks;
 import com.misterd.vpu.block.VPUCobblemonBlocks;
 import com.misterd.vpu.block.VPUCopperBlocks;
 import com.misterd.vpu.block.VPUPostBlocks;
@@ -13,6 +14,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.WoolCarpetBlock;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -89,6 +91,10 @@ public class VPUBlockTagsProvider extends FabricTagProvider.BlockTagProvider {
             dampening.addOptional(Vanillaplusutils.id(slab));
             dampening.addOptional(Vanillaplusutils.id(VPUPostBlocks.getPostName(slab)));
         });
+
+        var hoe = getOrCreateTagBuilder(BlockTags.MINEABLE_WITH_HOE);
+        VPUCarpetBlocks.WALL_CARPETS.forEach((wallCarpet, carpet) ->
+                (carpet instanceof WoolCarpetBlock ? dampening : hoe).add(wallCarpet.asBlock()));
 
         getOrCreateTagBuilder(VPUBlockTags.EFFIGY_CARVABLE)
                 .add(Blocks.STRIPPED_OAK_LOG)

@@ -21,7 +21,9 @@ All notable changes to this project will be documented here.
 ## [1.0.2] - 2026-12-28
 ### Added
 - Emerald horse armor
-- Emerald nautilus shell and emerald spear (for Vanilla Backport)
+- Emerald nautilus armor and emerald spear (for Vanilla Backport)
 - Crafting recipes for iron, golden, diamond and copper (for Vanilla Backport) horse armor
+- Crafting recipes for copper, iron, golden, diamond and emerald nautilus armor (for Vanilla Backport)
 - Right-click crops with a hoe to harvest and replant a 3x3
+- Carpets can be hung on walls. Can be turned off in the config
 - Config toggles for chests and barrels, hoppers, emerald gear, paxels, obsidian boats, effigies, spawners (with Reaping) and enchanting

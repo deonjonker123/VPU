@@ -1,10 +1,12 @@
 package com.misterd.vpu.fabric.datagen;
 
 import com.misterd.vpu.block.VPUBlocks;
+import com.misterd.vpu.block.VPUCarpetBlocks;
 import com.misterd.vpu.block.VPUCopperBlocks;
 import com.misterd.vpu.block.VPUGlassBlocks;
 import com.misterd.vpu.block.VPUPostBlocks;
 import com.misterd.vpu.block.custom.PostBlock;
+import com.misterd.vpu.block.custom.WallCarpetBlock;
 import com.misterd.vpu.util.VPUBlockStateProperties;
 import com.misterd.vpu.util.VerticalSlabType;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
@@ -48,9 +50,11 @@ public class VPULootTableProvider extends FabricBlockLootTableProvider {
             add(copper.slab().asBlock(), createVerticalSlabItemTable(copper.slab().asBlock()));
             add(copper.waxedSlab().asBlock(), createVerticalSlabItemTable(copper.waxedSlab().asBlock()));
         });
-        VPUPostBlocks.POSTS.keySet().forEach(post -> add(post.asBlock(), createPostItemTable(post.asBlock())));
+        VPUPostBlocks.POSTS.keySet().forEach(post -> add(post.asBlock(), createPartsTable(post.asBlock(), post.asBlock(), POST_CORNERS)));
         VPUBlocks.WOOD_WALLS.keySet().forEach(wall -> dropSelf(wall.asBlock()));
         dropSelf(VPUGlassBlocks.TINTED_GLASS_PANE.asBlock());
+        VPUCarpetBlocks.WALL_CARPETS.forEach((wallCarpet, carpet) ->
+                add(wallCarpet.asBlock(), createPartsTable(wallCarpet.asBlock(), carpet, WallCarpetBlock.SIDES)));
     }
 
     private LootTable.Builder createVerticalSlabItemTable(Block slab) {
@@ -63,14 +67,14 @@ public class VPULootTableProvider extends FabricBlockLootTableProvider {
                                                 .hasProperty(VPUBlockStateProperties.VERTICAL_SLAB_TYPE, VerticalSlabType.DOUBLE)))))));
     }
 
-    private LootTable.Builder createPostItemTable(Block post) {
+    private LootTable.Builder createPartsTable(Block block, Block drop, List<BooleanProperty> parts) {
         LootTable.Builder table = LootTable.lootTable();
-        for (BooleanProperty corner : POST_CORNERS) {
+        for (BooleanProperty part : parts) {
             table.withPool(LootPool.lootPool()
                     .setRolls(ConstantValue.exactly(1))
-                    .add(applyExplosionDecay(post, LootItem.lootTableItem(post)))
-                    .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(post)
-                            .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(corner, true))));
+                    .add(applyExplosionDecay(drop, LootItem.lootTableItem(drop)))
+                    .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                            .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(part, true))));
         }
         return table;
     }

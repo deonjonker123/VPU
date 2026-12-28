@@ -178,5 +178,6 @@ public class VPUBlocks {
 
     public static void register() {
         VPUCobblemonBlocks.register();
+        VPUCarpetBlocks.register();
     }
 }

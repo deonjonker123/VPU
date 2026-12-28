@@ -2,10 +2,14 @@ package com.misterd.vpu.util;
 
 import com.misterd.vpu.block.VPUBackportBlocks;
 import com.misterd.vpu.block.VPUBlocks;
+import com.misterd.vpu.block.VPUCarpetBlocks;
 import com.misterd.vpu.block.VPUCobblemonBlocks;
 import com.misterd.vpu.block.VPUPostBlocks;
 import com.misterd.vpu.item.VPUItems;
 import net.blay09.mods.balm.api.Balm;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.FireBlock;
+import net.minecraft.world.level.block.WoolCarpetBlock;
 
 public class VPUFuels {
     public static void register() {
@@ -21,5 +25,10 @@ public class VPUFuels {
         VPUBackportBlocks.WOOL_SLABS.forEach(slab -> Balm.getHooks().setBurnTime(slab.asItem(), 100));
         VPUPostBlocks.WOOD_FUELS.forEach(post -> Balm.getHooks().setBurnTime(post.asItem(), 75));
         VPUPostBlocks.WOOL_FUELS.forEach(post -> Balm.getHooks().setBurnTime(post.asItem(), 50));
+
+        FireBlock fire = (FireBlock) Blocks.FIRE;
+        VPUCarpetBlocks.WALL_CARPETS.forEach((wallCarpet, carpet) -> {
+            if (carpet instanceof WoolCarpetBlock) fire.setFlammable(wallCarpet.asBlock(), 60, 20);
+        });
     }
 }

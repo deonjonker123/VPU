@@ -1,10 +1,7 @@
 package com.misterd.vpu.fabric.datagen;
 
 import com.misterd.vpu.Vanillaplusutils;
-import com.misterd.vpu.block.VPUBlocks;
-import com.misterd.vpu.block.VPUCopperBlocks;
-import com.misterd.vpu.block.VPUGlassBlocks;
-import com.misterd.vpu.block.VPUPostBlocks;
+import com.misterd.vpu.block.*;
 import com.misterd.vpu.block.custom.PostBlock;
 import com.misterd.vpu.item.VPUItems;
 import com.misterd.vpu.util.SconceMount;
@@ -221,6 +218,20 @@ public class VPUModelProvider extends FabricModelProvider {
         }
     }
 
+    private void createWallCarpet(BlockModelGenerators gen, Block wallCarpet, Block carpet) {
+        ResourceLocation model = ModelLocationUtils.getModelLocation(carpet);
+        gen.blockStateOutput.accept(MultiPartGenerator.multiPart(wallCarpet)
+                .with(Condition.condition().term(BlockStateProperties.DOWN, true), variant(model))
+                .with(Condition.condition().term(BlockStateProperties.SOUTH, true), hangingVariant(model, VariantProperties.Rotation.R0))
+                .with(Condition.condition().term(BlockStateProperties.WEST, true), hangingVariant(model, VariantProperties.Rotation.R90))
+                .with(Condition.condition().term(BlockStateProperties.NORTH, true), hangingVariant(model, VariantProperties.Rotation.R180))
+                .with(Condition.condition().term(BlockStateProperties.EAST, true), hangingVariant(model, VariantProperties.Rotation.R270)));
+    }
+
+    private static Variant hangingVariant(ResourceLocation model, VariantProperties.Rotation rotation) {
+        return variant(model, rotation).with(VariantProperties.X_ROT, VariantProperties.Rotation.R90);
+    }
+
     @Override
     public void generateBlockStateModels(BlockModelGenerators gen) {
         gen.createTrivialCube(VPUBlocks.CHARCOAL_BLOCK.asBlock());
@@ -248,6 +259,7 @@ public class VPUModelProvider extends FabricModelProvider {
         VPUPostBlocks.POSTS.forEach((post, fullBlock) -> createPost(gen, post.asBlock(), fullBlock));
         VPUBlocks.WOOD_WALLS.forEach((wall, planks) -> createWoodWall(gen, wall.asBlock(), planks));
         createGlassPane(gen, VPUGlassBlocks.TINTED_GLASS_PANE.asBlock(), Blocks.TINTED_GLASS, VPUGlassBlocks.TINTED_GLASS_PANE.asBlock());
+        VPUCarpetBlocks.WALL_CARPETS.forEach((wallCarpet, carpet) -> createWallCarpet(gen, wallCarpet.asBlock(), carpet));
     }
 
     @Override

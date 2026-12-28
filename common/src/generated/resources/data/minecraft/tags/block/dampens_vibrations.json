@@ -127,6 +127,22 @@
     {
       "id": "vpu:black_wool_post",
       "required": false
-    }
+    },
+    "vpu:white_wall_carpet",
+    "vpu:orange_wall_carpet",
+    "vpu:magenta_wall_carpet",
+    "vpu:light_blue_wall_carpet",
+    "vpu:yellow_wall_carpet",
+    "vpu:lime_wall_carpet",
+    "vpu:pink_wall_carpet",
+    "vpu:gray_wall_carpet",
+    "vpu:light_gray_wall_carpet",
+    "vpu:cyan_wall_carpet",
+    "vpu:purple_wall_carpet",
+    "vpu:blue_wall_carpet",
+    "vpu:brown_wall_carpet",
+    "vpu:green_wall_carpet",
+    "vpu:red_wall_carpet",
+    "vpu:black_wall_carpet"
   ]
 }
