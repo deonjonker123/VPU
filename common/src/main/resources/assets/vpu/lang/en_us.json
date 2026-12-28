@@ -578,5 +578,10 @@
   "config.vpu.deathTrip.tripHomeMinutes": "Trip Home Time",
   "config.vpu.deathTrip.tripHomeMinutes.tooltip": "How long players have to go home, in minutes",
   "config.vpu.features.treeFelling": "Tree Felling",
-  "config.vpu.features.treeFelling.tooltip": "Chopping down whole trees with an axe or paxel"
+  "config.vpu.features.treeFelling.tooltip": "Chopping down whole trees with an axe or paxel",
+  "entity.vpu.death_spirit": "Spirit",
+  "config.vpu.deathTrip.spirits": "Spirits",
+  "config.vpu.deathTrip.spirits.tooltip": "Leaves a spirit with your items where you die. Needs death trips to be on",
+  "config.vpu.deathTrip.xpLossPercent": "XP Loss (%%)",
+  "config.vpu.deathTrip.xpLossPercent.tooltip": "How much XP you lose when a spirit takes your items"
 }

@@ -3,6 +3,7 @@ package com.misterd.vpu.util;
 import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.VanillaplusutilsConfig;
 import com.misterd.vpu.block.custom.BrazierBlock;
+import com.misterd.vpu.entity.custom.DeathSpirit;
 import net.blay09.mods.balm.api.Balm;
 import net.blay09.mods.balm.api.event.LivingDamageEvent;
 import net.blay09.mods.balm.api.event.PlayerLogoutEvent;
@@ -62,7 +63,7 @@ public class DeathTrip {
     public static void register() {
         Balm.getEvents().onEvent(PlayerLogoutEvent.class, event -> forget(event.getPlayer().getUUID()));
         Balm.getEvents().onEvent(LivingDamageEvent.class, DeathTrip::onDamage);
-        Balm.getEvents().onTickEvent(TickType.Server, TickPhase.End, DeathTrip::onTick);
+        Balm.getEvents().onTickEvent(TickType.Server, TickPhase.Start, DeathTrip::onTick);
     }
 
     public static VanillaplusutilsConfig.DeathTripSettings config() {
@@ -225,7 +226,7 @@ public class DeathTrip {
     }
 
     @Nullable
-    private static Vec3 findSpot(ServerLevel level, BlockPos target) {
+    public static Vec3 findSpot(ServerLevel level, BlockPos target) {
         BlockPos center = target.atY(Mth.clamp(target.getY(), level.getMinBuildHeight(), level.getMaxBuildHeight() - 1));
         return BlockPos.findClosestMatch(center, SEARCH_RADIUS, SEARCH_RADIUS, pos -> getSafeSpot(level, pos, false) != null)
                 .map(pos -> getSafeSpot(level, pos, false))
@@ -238,7 +239,11 @@ public class DeathTrip {
     private static Vec3 getSafeSpot(ServerLevel level, BlockPos pos, boolean allowWater) {
         if (level.isOutsideBuildHeight(pos)) return null;
         if (!isFluidSafe(level.getFluidState(pos), allowWater) || !isFluidSafe(level.getFluidState(pos.above()), allowWater)) return null;
-        return DismountHelper.findSafeDismountLocation(EntityType.PLAYER, level, pos, true);
+
+        Vec3 spot = DismountHelper.findSafeDismountLocation(EntityType.PLAYER, level, pos, true);
+        if (spot == null) return null;
+        boolean occupied = !level.getEntitiesOfClass(DeathSpirit.class, EntityType.PLAYER.getDimensions().makeBoundingBox(spot)).isEmpty();
+        return occupied ? null : spot;
     }
 
     private static boolean isFluidSafe(FluidState fluid, boolean allowWater) {

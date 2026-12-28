@@ -48,7 +48,7 @@ public class TreeFelling {
     public record Tree(BlockPos origin, Block log, List<BlockPos> logs, boolean fungus) {}
 
     public static void register() {
-        Balm.getEvents().onTickEvent(TickType.Server, TickPhase.End, server -> JOBS.removeIf(Job::tick));
+        Balm.getEvents().onTickEvent(TickType.Server, TickPhase.Start, server -> JOBS.removeIf(Job::tick));
     }
 
     @Nullable

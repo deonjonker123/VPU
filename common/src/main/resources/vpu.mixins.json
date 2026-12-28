@@ -24,7 +24,8 @@
     "TagLoaderMixin",
     "VillagerMixin",
     "SlotAccessor",
-    "AnvilMenuMixin"
+    "AnvilMenuMixin",
+    "PlayerMixin"
   ],
   "client": [
     "EnchantmentScreenMixin",

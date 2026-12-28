@@ -32,6 +32,7 @@ All notable changes to this project will be documented here.
 - Ropes you can climb, slide down and roll back up. Can be turned off in the config
 - Iron and copper braziers. Can be turned off in the config
 - Slim health bars over mobs you or your pets just hurt. Can be turned off in the config
+- A spirit holds your items where you die, including Curios and Trinkets. Can be turned off in the config
 - Use ender pearls on a lit brazier to go back to where you last died. Can be turned off in the config
 - Chop down whole trees with an axe or paxel. Can be turned off in the config
 - Toggles for a bunch of features to turn them on or off

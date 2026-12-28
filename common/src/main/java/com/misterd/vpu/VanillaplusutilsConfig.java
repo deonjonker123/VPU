@@ -56,6 +56,12 @@ public class VanillaplusutilsConfig {
         @Comment("Lets players pay at a lit brazier to go back to where they last died")
         public boolean enabled = true;
 
+        @Comment("Leaves a spirit with your items where you die. Needs death trips to be on. When off, items drop like in vanilla")
+        public boolean spirits = true;
+
+        @Comment("How much XP you lose when a spirit takes your items, in percent (0 - 100)")
+        public int xpLossPercent = 50;
+
         @Synced
         @Comment("The item it costs")
         public String item = "minecraft:ender_pearl";
