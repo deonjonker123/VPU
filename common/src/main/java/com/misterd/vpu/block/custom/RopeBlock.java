@@ -89,9 +89,12 @@ public class RopeBlock extends Block implements SimpleWaterloggedBlock {
     }
 
     private int rollUp(Level level, BlockPos top, Player player) {
+        BlockPos bottom = findBottom(level, top);
+        int length = top.getY() - bottom.getY() + 1;
         int removed = 0;
-        for (BlockPos pos = findBottom(level, top); pos.getY() >= top.getY(); pos = pos.above()) {
-            if (!level.mayInteract(player, pos)) break;
+        for (int i = 0; i < length; i++) {
+            BlockPos pos = bottom.above(i);
+            if (!level.getBlockState(pos).is(this) || !level.mayInteract(player, pos)) break;
             level.removeBlock(pos, false);
             removed++;
         }
