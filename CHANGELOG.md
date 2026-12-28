@@ -17,3 +17,8 @@ All notable changes to this project will be documented here.
 - Mob variant and Reaping chances are now whole percentages with new config names, so custom values need to be set again
 ### Fixed
 - Config screens translatable entries
+
+## [1.0.2] - 2026-12-28
+### Added
+- Emerald horse armor
+- Emerald nautilus shell and emerald spear (for Vanilla Backport)
