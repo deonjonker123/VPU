@@ -1,11 +1,8 @@
 package com.misterd.vpu.fabric.datagen;
 
 import com.misterd.vpu.Vanillaplusutils;
-import com.misterd.vpu.block.VPUBlocks;
-import com.misterd.vpu.block.VPUCopperBlocks;
+import com.misterd.vpu.block.*;
 import com.misterd.vpu.block.VPUCopperBlocks.CopperSlab;
-import com.misterd.vpu.block.VPUDecorBlocks;
-import com.misterd.vpu.block.VPUGlassBlocks;
 import com.misterd.vpu.item.VPUItems;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
@@ -32,6 +29,7 @@ public class VPURecipeProvider extends FabricRecipeProvider {
     @Override
     public void buildRecipes(RecipeOutput output) {
         decorations(output);
+        utilities(output);
         shaped(RecipeCategory.MISC, VPUBlocks.CHARCOAL_BLOCK)
                 .pattern("CCC").pattern("CCC").pattern("CCC")
                 .define('C', Items.CHARCOAL)
@@ -303,6 +301,28 @@ public class VPURecipeProvider extends FabricRecipeProvider {
                 .pattern(" # ").pattern("###")
                 .define('#', planks)
                 .unlockedBy(getHasName(planks), has(planks)).save(output);
+    }
+
+    private static void utilities(RecipeOutput output) {
+        shaped(RecipeCategory.REDSTONE, VPUUtilityBlocks.REDSTONE_COG, 4)
+                .pattern("SRS").pattern("RBR").pattern("SRS")
+                .define('S', Items.SMOOTH_STONE)
+                .define('R', Items.REDSTONE)
+                .define('B', Items.REDSTONE_BLOCK)
+                .unlockedBy("has_redstone", has(Items.REDSTONE)).save(output);
+
+        shaped(RecipeCategory.REDSTONE, VPUUtilityBlocks.REDSTONE_CLOCK)
+                .pattern("SRS").pattern("RCR").pattern("SRS")
+                .define('S', Items.SMOOTH_STONE)
+                .define('R', Items.REDSTONE)
+                .define('C', Items.CLOCK)
+                .unlockedBy("has_redstone", has(Items.REDSTONE)).save(output);
+
+        shaped(RecipeCategory.DECORATIONS, VPUUtilityBlocks.XP_BANK)
+                .pattern("BBB").pattern("BGB").pattern("BBB")
+                .define('B', Items.IRON_BARS)
+                .define('G', Items.GLASS_BOTTLE)
+                .unlockedBy("has_iron_bars", has(Items.IRON_BARS)).save(output);
     }
 
     @Override

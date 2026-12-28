@@ -180,5 +180,6 @@ public class VPUBlocks {
         VPUCobblemonBlocks.register();
         VPUCarpetBlocks.register();
         VPUDecorBlocks.register();
+        VPUUtilityBlocks.register();
     }
 }

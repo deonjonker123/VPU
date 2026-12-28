@@ -267,8 +267,30 @@ public class VPUModelProvider extends FabricModelProvider {
         return variant(model, rotation).with(VariantProperties.X_ROT, VariantProperties.Rotation.R90);
     }
 
+    private void createUtilityBlocks(BlockModelGenerators gen) {
+        createPoweredCube(gen, VPUUtilityBlocks.REDSTONE_COG.asBlock(), "_on");
+        createPoweredCube(gen, VPUUtilityBlocks.REDSTONE_CLOCK.asBlock(), "_pulse");
+
+        Block bank = VPUUtilityBlocks.XP_BANK.asBlock();
+        ResourceLocation bankModel = ModelLocationUtils.getModelLocation(bank);
+        gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(bank, variant(bankModel)));
+        gen.delegateItemModel(bank, bankModel);
+    }
+
+    private void createPoweredCube(BlockModelGenerators gen, Block block, String poweredSuffix) {
+        TextureMapping poweredTextures = TextureMapping.cube(TextureMapping.getBlockTexture(block, poweredSuffix));
+        ResourceLocation unpowered = ModelTemplates.CUBE_ALL.create(block, TextureMapping.cube(block), gen.modelOutput);
+        ResourceLocation powered = ModelTemplates.CUBE_ALL.createWithSuffix(block, poweredSuffix, poweredTextures, gen.modelOutput);
+        gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(block)
+                .with(PropertyDispatch.property(BlockStateProperties.POWERED)
+                        .select(false, variant(unpowered))
+                        .select(true, variant(powered))));
+        gen.delegateItemModel(block, unpowered);
+    }
+
     @Override
     public void generateBlockStateModels(BlockModelGenerators gen) {
+        createUtilityBlocks(gen);
         gen.createTrivialCube(VPUBlocks.CHARCOAL_BLOCK.asBlock());
         gen.createFurnace(VPUBlocks.KILN.asBlock(), TexturedModel.ORIENTABLE);
         gen.delegateItemModel(VPUBlocks.KILN.asBlock(), ModelLocationUtils.getModelLocation(VPUBlocks.KILN.asBlock()));

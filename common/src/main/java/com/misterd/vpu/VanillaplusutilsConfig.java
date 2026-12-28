@@ -147,6 +147,18 @@ public class VanillaplusutilsConfig {
         @Synced
         @Comment("Chopping down whole trees with an axe or paxel")
         public boolean treeFelling = true;
+
+        @Synced
+        @Comment("Redstone cogs, which pass a signal on to every other side")
+        public boolean redstoneCog = true;
+
+        @Synced
+        @Comment("Redstone clocks, which pulse on a timer")
+        public boolean redstoneClock = true;
+
+        @Synced
+        @Comment("XP banks, which store your XP")
+        public boolean xpBank = true;
     }
 
     public static class Effigies {

@@ -583,5 +583,17 @@
   "config.vpu.deathTrip.spirits": "Spirits",
   "config.vpu.deathTrip.spirits.tooltip": "Leaves a spirit with your items where you die. Needs death trips to be on",
   "config.vpu.deathTrip.xpLossPercent": "XP Loss (%%)",
-  "config.vpu.deathTrip.xpLossPercent.tooltip": "How much XP you lose when a spirit takes your items"
+  "config.vpu.deathTrip.xpLossPercent.tooltip": "How much XP you lose when a spirit takes your items",
+
+  "block.vpu.redstone_cog": "Redstone Cog",
+  "block.vpu.redstone_clock": "Redstone Clock",
+  "block.vpu.xp_bank": "XP Bank",
+  "tooltip.vpu.xp_bank": "%s (%s)",
+  "message.vpu.redstone_clock.interval": "Seconds between pulses: %s",
+  "config.vpu.features.redstoneCog": "Redstone Cog",
+  "config.vpu.features.redstoneCog.tooltip": "Passes a redstone signal on to every other side",
+  "config.vpu.features.redstoneClock": "Redstone Clock",
+  "config.vpu.features.redstoneClock.tooltip": "Pulses on a timer",
+  "config.vpu.features.xpBank": "XP Bank",
+  "config.vpu.features.xpBank.tooltip": "Stores your XP"
 }

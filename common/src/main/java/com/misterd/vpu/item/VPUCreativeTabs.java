@@ -26,7 +26,9 @@ public class VPUCreativeTabs {
                         VPUBlocks.COPPER_SCONCES.values().forEach(output::accept);
                         VPUBlocks.WAXED_COPPER_SCONCES.values().forEach(output::accept);
                         VPUDecorBlocks.BRAZIERS.forEach(output::accept);
-                        output.accept(VPUDecorBlocks.ROPE);
+                        output.accept(VPUUtilityBlocks.REDSTONE_COG);
+                        output.accept(VPUUtilityBlocks.REDSTONE_CLOCK);
+                        output.accept(VPUUtilityBlocks.XP_BANK);
                         VPUBlocks.EFFIGIES.values().forEach(output::accept);
                         output.accept(VPUBlocks.CHARCOAL_BLOCK);
                         output.accept(VPUItems.STONE_PAXEL);
@@ -46,6 +48,7 @@ public class VPUCreativeTabs {
                         output.accept(VPUItems.EMERALD_HORSE_ARMOR);
                         output.accept(VPUItems.BUILDERS_TROWEL);
                         output.accept(VPUItems.CRAFTING_TABLE_ON_A_STICK);
+                        output.accept(VPUDecorBlocks.ROPE);
                         output.accept(VPUItems.OBSIDIAN_BOAT);
                         output.accept(VPUItems.OBSIDIAN_CHEST_BOAT);
                         output.accept(VPUItems.IRON_CHEST_UPGRADE);

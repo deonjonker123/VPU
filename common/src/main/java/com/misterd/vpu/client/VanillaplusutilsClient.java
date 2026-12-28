@@ -3,8 +3,10 @@ package com.misterd.vpu.client;
 import com.misterd.vpu.block.VPUBlocks;
 import com.misterd.vpu.block.VPUDecorBlocks;
 import com.misterd.vpu.block.VPUGlassBlocks;
+import com.misterd.vpu.block.VPUUtilityBlocks;
 import com.misterd.vpu.blockentity.VPUBlockEntities;
 import com.misterd.vpu.blockentity.client.TieredChestRenderer;
+import com.misterd.vpu.blockentity.client.XpBankRenderer;
 import com.misterd.vpu.compat.bridging.BridgingCompat;
 import com.misterd.vpu.entity.VPUEntities;
 import com.misterd.vpu.entity.client.DeathSpiritRenderer;
@@ -36,11 +38,15 @@ public class VanillaplusutilsClient {
             registrar.register(VPUEntities.OBSIDIAN_CHEST_BOAT, context -> new ObsidianBoatRenderer<>(context, true));
             registrar.register(VPUEntities.DEATH_SPIRIT, DeathSpiritRenderer::new);
         });
-        registrars.blockEntityRenderers(registrar -> registrar.register("tiered_chest", VPUBlockEntities.TIERED_CHEST_BE, TieredChestRenderer::new));
+        registrars.blockEntityRenderers(registrar -> {
+            registrar.register("tiered_chest", VPUBlockEntities.TIERED_CHEST_BE, TieredChestRenderer::new);
+            registrar.register("xp_bank", VPUBlockEntities.XP_BANK_BE, XpBankRenderer::new);
+        });
         registrars.blockRenderTypes(registrar -> {
             registrar.setRenderLayer(VPUBlocks.FILTERED_HOPPER, RenderType.cutoutMipped());
             registrar.setRenderLayer(VPUBlocks.FAST_HOPPER, RenderType.cutoutMipped());
             registrar.setRenderLayer(VPUGlassBlocks.TINTED_GLASS_PANE, RenderType.translucent());
+            registrar.setRenderLayer(VPUUtilityBlocks.XP_BANK, RenderType.cutout());
             VPUDecorBlocks.BRAZIERS.forEach(brazier -> registrar.setRenderLayer(brazier, RenderType.cutout()));
         });
     }

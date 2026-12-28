@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "vpu:block/redstone_clock"
+    },
+    "powered=true": {
+      "model": "vpu:block/redstone_clock_pulse"
+    }
+  }
+}

@@ -26,6 +26,9 @@ public class VPUBlockTagsProvider extends FabricTagProvider.BlockTagProvider {
             pickaxe.add(brazier.asBlock());
             campfires.add(brazier.asBlock());
         });
+        pickaxe.add(VPUUtilityBlocks.REDSTONE_COG.asBlock());
+        pickaxe.add(VPUUtilityBlocks.REDSTONE_CLOCK.asBlock());
+        pickaxe.add(VPUUtilityBlocks.XP_BANK.asBlock());
         getOrCreateTagBuilder(BlockTags.CLIMBABLE).add(VPUDecorBlocks.ROPE.asBlock());
     }
 

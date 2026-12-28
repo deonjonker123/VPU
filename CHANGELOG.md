@@ -31,6 +31,7 @@ All notable changes to this project will be documented here.
 - Undo for the Builder's Trowel
 - Ropes you can climb, slide down and roll back up. Can be turned off in the config
 - Iron and copper braziers. Can be turned off in the config
+- Redstone cog, redstone clock and XP bank. Each can be turned off in the config
 - Slim health bars over mobs you or your pets just hurt. Can be turned off in the config
 - A spirit holds your items where you die, including Curios and Trinkets. Can be turned off in the config
 - Use ender pearls on a lit brazier to go back to where you last died. Can be turned off in the config

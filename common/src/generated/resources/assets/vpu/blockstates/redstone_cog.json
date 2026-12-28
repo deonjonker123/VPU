@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "vpu:block/redstone_cog"
+    },
+    "powered=true": {
+      "model": "vpu:block/redstone_cog_on"
+    }
+  }
+}
