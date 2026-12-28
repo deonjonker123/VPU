@@ -8,6 +8,9 @@ import net.minecraft.util.Mth;
 @Config(Vanillaplusutils.MOD_ID)
 public class VanillaplusutilsConfig {
 
+    @Comment("Turns whole parts of the mod on or off. Needs a restart")
+    public Features features = new Features();
+
     @Synced
     @Comment("Lets players jump over fences, walls and fence gates")
     public boolean fenceAndWallJumping = true;
@@ -29,6 +32,40 @@ public class VanillaplusutilsConfig {
 
     @Comment("Spawners upgraded three times with Dragon's Breath")
     public SpawnerLevel3 spawnerLevel3 = new SpawnerLevel3();
+
+    public static class Features {
+        @Synced
+        @Comment("Iron, emerald, diamond and netherite chests and barrels, and the chest upgrades")
+        public boolean chestsAndBarrels = true;
+
+        @Synced
+        @Comment("Filtered and fast hoppers")
+        public boolean hoppers = true;
+
+        @Synced
+        @Comment("Emerald tools, armor, horse armor, nautilus armor and spear")
+        public boolean emeraldGear = true;
+
+        @Synced
+        @Comment("Paxels. The emerald paxel also needs emerald gear")
+        public boolean paxels = true;
+
+        @Synced
+        @Comment("Obsidian boat and obsidian chest boat")
+        public boolean obsidianBoats = true;
+
+        @Synced
+        @Comment("Carving effigies and the mobs they spawn")
+        public boolean effigies = true;
+
+        @Synced
+        @Comment("Picking up and upgrading spawners, and the Reaping enchantment")
+        public boolean spawners = true;
+
+        @Synced
+        @Comment("Rerolls and catalysts in the enchanting table, pulling enchantments off in the grindstone, and the anvil changes")
+        public boolean enchanting = true;
+    }
 
     public static class Effigies {
         @Comment("Width, height and depth of the spawn area around the pole's base, in blocks")

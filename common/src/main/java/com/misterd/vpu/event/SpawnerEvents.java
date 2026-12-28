@@ -2,6 +2,7 @@ package com.misterd.vpu.event;
 
 import com.misterd.vpu.advancement.VPUAdvancements;
 import com.misterd.vpu.util.SpawnerUpgrade;
+import com.misterd.vpu.util.VPUFeatures;
 import net.blay09.mods.balm.api.Balm;
 import net.blay09.mods.balm.api.event.UseBlockEvent;
 import net.minecraft.core.BlockPos;
@@ -28,6 +29,8 @@ public class SpawnerEvents {
     }
 
     private static void onUseBlock(UseBlockEvent event) {
+        if (!VPUFeatures.config().spawners) return;
+
         Level level = event.getLevel();
         Player player = event.getPlayer();
         BlockPos pos = event.getHitResult().getBlockPos();

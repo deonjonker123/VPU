@@ -19,6 +19,7 @@ import net.minecraft.world.inventory.EnchantmentMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -50,13 +51,20 @@ public abstract class EnchantmentScreenMixin extends AbstractContainerScreen<Enc
     }
 
     @Unique
+    @Nullable
     private Slot vpu$catalystSlot() {
         return ((CatalystMenu) menu).vpu$getCatalystSlot();
     }
 
     @Unique
+    private boolean vpu$isEnabled() {
+        return vpu$catalystSlot() != null;
+    }
+
+    @Unique
     private boolean vpu$isCatalystActive() {
-        return Catalysts.getActive(minecraft.level.registryAccess(), menu.getSlot(0).getItem(), vpu$catalystSlot().getItem()).isPresent();
+        return vpu$isEnabled()
+                && Catalysts.getActive(minecraft.level.registryAccess(), menu.getSlot(0).getItem(), vpu$catalystSlot().getItem()).isPresent();
     }
 
     @Inject(method = "init", at = @At("TAIL"))
@@ -66,6 +74,7 @@ public abstract class EnchantmentScreenMixin extends AbstractContainerScreen<Enc
         vpu$rerollButton = new IconButton(leftPos + 41, topPos + 34, IconButton.REROLL_U, label,
                 button -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, TableReroll.BUTTON_ID));
         vpu$rerollButton.setTooltip(Tooltip.create(Component.empty().append(label).append("\n").append(cost)));
+        vpu$rerollButton.visible = vpu$isEnabled();
         vpu$rerollButton.active = TableReroll.canReroll(menu, minecraft.player);
         addRenderableWidget(vpu$rerollButton);
     }
@@ -77,7 +86,8 @@ public abstract class EnchantmentScreenMixin extends AbstractContainerScreen<Enc
 
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
-        return vpu$rerollKey.press(vpu$rerollButton, keyCode, scanCode, modifiers) || super.keyPressed(keyCode, scanCode, modifiers);
+        return vpu$isEnabled() && vpu$rerollKey.press(vpu$rerollButton, keyCode, scanCode, modifiers)
+                || super.keyPressed(keyCode, scanCode, modifiers);
     }
 
     @Override
@@ -89,6 +99,8 @@ public abstract class EnchantmentScreenMixin extends AbstractContainerScreen<Enc
     @Inject(method = "renderBg", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/gui/screens/inventory/EnchantmentScreen;renderBook(Lnet/minecraft/client/gui/GuiGraphics;IIF)V"))
     private void vpu$drawSlots(GuiGraphics graphics, float partialTick, int mouseX, int mouseY, CallbackInfo ci) {
+        if (!vpu$isEnabled()) return;
+
         graphics.blit(ENCHANTING_TABLE_LOCATION, leftPos + 14, topPos + 46, 14, 65, 38, 18);
         for (int x = 5; x <= 41; x += 18) {
             graphics.blit(ENCHANTING_TABLE_LOCATION, leftPos + x, topPos + 53, 14, 46, 18, 18);
@@ -98,7 +110,7 @@ public abstract class EnchantmentScreenMixin extends AbstractContainerScreen<Enc
     @ModifyArg(method = "renderBg", index = 1, at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/gui/screens/inventory/EnchantmentScreen;renderBook(Lnet/minecraft/client/gui/GuiGraphics;IIF)V"))
     private int vpu$moveBook(int x) {
-        return x - 10;
+        return vpu$isEnabled() ? x - 10 : x;
     }
 
     @Redirect(method = "renderBg", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/EnchantmentMenu;getGoldCount()I"))
@@ -123,7 +135,7 @@ public abstract class EnchantmentScreenMixin extends AbstractContainerScreen<Enc
 
     @Inject(method = "render", at = @At("TAIL"))
     private void vpu$showCatalystList(GuiGraphics graphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
-        if (hoveredSlot != vpu$catalystSlot() || hoveredSlot.hasItem() || !menu.getCarried().isEmpty()) return;
+        if (!vpu$isEnabled() || hoveredSlot != vpu$catalystSlot() || hoveredSlot.hasItem() || !menu.getCarried().isEmpty()) return;
         graphics.renderComponentTooltip(font, Catalysts.getSlotTooltip(minecraft.level.registryAccess(), menu.getSlot(0).getItem()), mouseX, mouseY);
     }
 
@@ -131,7 +143,7 @@ public abstract class EnchantmentScreenMixin extends AbstractContainerScreen<Enc
     protected List<Component> getTooltipFromContainerItem(ItemStack stack) {
         List<Component> lines = super.getTooltipFromContainerItem(stack);
         ItemStack item = menu.getSlot(0).getItem();
-        if (hoveredSlot != vpu$catalystSlot() || item.isEmpty() || vpu$isCatalystActive()) return lines;
+        if (!vpu$isEnabled() || hoveredSlot != vpu$catalystSlot() || item.isEmpty() || vpu$isCatalystActive()) return lines;
 
         List<Component> result = new ArrayList<>(lines);
         result.add(Component.translatable(item.is(Items.BOOK) ? "tooltip.vpu.catalyst.book" : "tooltip.vpu.catalyst.wrong_item")

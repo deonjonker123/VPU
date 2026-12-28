@@ -4,6 +4,7 @@ import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.advancement.VPUAdvancements;
 import com.misterd.vpu.enchantment.VPUEnchantments;
 import com.misterd.vpu.tag.VPUEntityTags;
+import com.misterd.vpu.util.VPUFeatures;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
@@ -15,6 +16,8 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 public class Reaping {
 
     public static void onDropLoot(LivingEntity entity, DamageSource source) {
+        if (!VPUFeatures.config().spawners) return;
+
         ItemStack weapon = source.getWeaponItem();
         if (weapon == null || !(source.getEntity() instanceof Player player) || entity.getType().is(VPUEntityTags.REAPING_BLACKLIST)) return;
 

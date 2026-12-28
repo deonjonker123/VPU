@@ -1,5 +1,6 @@
 package com.misterd.vpu.enchantment;
 
+import com.misterd.vpu.util.VPUFeatures;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.tags.EnchantmentTags;
@@ -21,6 +22,7 @@ public record Extraction(int itemSlot, int choices, Holder<Enchantment> enchantm
 
     @Nullable
     public static Extraction find(ItemStack first, ItemStack second, int selection) {
+        if (!VPUFeatures.config().enchanting) return null;
         if (first.is(Items.BOOK)) return create(1, second, selection);
         return second.is(Items.BOOK) ? create(0, first, selection) : null;
     }

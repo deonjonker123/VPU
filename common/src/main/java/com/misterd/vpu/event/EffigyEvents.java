@@ -5,6 +5,7 @@ import com.misterd.vpu.block.VPUBlocks;
 import com.misterd.vpu.block.custom.EffigyBlock;
 import com.misterd.vpu.tag.VPUBlockTags;
 import com.misterd.vpu.util.EffigyType;
+import com.misterd.vpu.util.VPUFeatures;
 import net.blay09.mods.balm.api.Balm;
 import net.blay09.mods.balm.api.event.UseBlockEvent;
 import net.minecraft.core.BlockPos;
@@ -29,7 +30,7 @@ public class EffigyEvents {
         Direction face = event.getHitResult().getDirection();
         ItemStack stack = player.getItemInHand(event.getHand());
 
-        if (!level.getBlockState(pos).is(VPUBlockTags.EFFIGY_CARVABLE)) return;
+        if (!VPUFeatures.config().effigies || !level.getBlockState(pos).is(VPUBlockTags.EFFIGY_CARVABLE)) return;
         EffigyType type = getEffigyType(stack);
         if (type == null || !player.mayUseItemAt(pos, face, stack)) return;
 

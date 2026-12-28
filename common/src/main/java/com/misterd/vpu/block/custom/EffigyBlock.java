@@ -3,6 +3,7 @@ package com.misterd.vpu.block.custom;
 import com.misterd.vpu.blockentity.VPUBlockEntities;
 import com.misterd.vpu.blockentity.custom.EffigyBlockEntity;
 import com.misterd.vpu.util.EffigyType;
+import com.misterd.vpu.util.VPUFeatures;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -93,7 +94,8 @@ public class EffigyBlock extends BaseEntityBlock {
     @Override
     @Nullable
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide ? null : createTickerHelper(type, VPUBlockEntities.EFFIGY_BE.get(), EffigyBlockEntity::tick);
+        if (level.isClientSide || !VPUFeatures.config().effigies) return null;
+        return createTickerHelper(type, VPUBlockEntities.EFFIGY_BE.get(), EffigyBlockEntity::tick);
     }
 
     @Override

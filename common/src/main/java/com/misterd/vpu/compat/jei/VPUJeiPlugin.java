@@ -3,6 +3,7 @@ package com.misterd.vpu.compat.jei;
 import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.enchantment.Catalysts;
 import com.misterd.vpu.util.EffigyType;
+import com.misterd.vpu.util.VPUFeatures;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.helpers.IGuiHelper;
@@ -33,16 +34,16 @@ public class VPUJeiPlugin implements IModPlugin {
 
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
-        registration.addRecipes(CatalystCategory.TYPE, Catalysts.ALL);
-        registration.addRecipes(EffigyCategory.TYPE, List.of(EffigyType.values()));
-        registration.addRecipes(SpawnerCategory.TYPE, List.of(SpawnerRecipe.values()));
+        if (VPUFeatures.config().enchanting) registration.addRecipes(CatalystCategory.TYPE, Catalysts.ALL);
+        if (VPUFeatures.config().effigies) registration.addRecipes(EffigyCategory.TYPE, List.of(EffigyType.values()));
+        if (VPUFeatures.config().spawners) registration.addRecipes(SpawnerCategory.TYPE, List.of(SpawnerRecipe.values()));
     }
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
-        registration.addRecipeCatalyst(new ItemStack(Items.ENCHANTING_TABLE), CatalystCategory.TYPE);
-        registration.addRecipeCatalyst(new ItemStack(Items.MOSSY_COBBLESTONE), EffigyCategory.TYPE);
-        registration.addRecipeCatalyst(new ItemStack(Items.SPAWNER), SpawnerCategory.TYPE);
+        if (VPUFeatures.config().enchanting) registration.addRecipeCatalyst(new ItemStack(Items.ENCHANTING_TABLE), CatalystCategory.TYPE);
+        if (VPUFeatures.config().effigies) registration.addRecipeCatalyst(new ItemStack(Items.MOSSY_COBBLESTONE), EffigyCategory.TYPE);
+        if (VPUFeatures.config().spawners) registration.addRecipeCatalyst(new ItemStack(Items.SPAWNER), SpawnerCategory.TYPE);
     }
 
     @Override

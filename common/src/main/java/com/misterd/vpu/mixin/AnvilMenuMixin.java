@@ -1,5 +1,6 @@
 package com.misterd.vpu.mixin;
 
+import com.misterd.vpu.util.VPUFeatures;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.AnvilMenu;
 import net.minecraft.world.inventory.DataSlot;
@@ -26,12 +27,12 @@ public abstract class AnvilMenuMixin extends AbstractContainerMenu {
 
     @ModifyConstant(method = "createResult", constant = @Constant(intValue = 40, ordinal = 2))
     private int vpu$removeCostCap(int cap) {
-        return getSlot(0).getItem().getCount() > 1 ? cap : Integer.MAX_VALUE;
+        return !VPUFeatures.config().enchanting || getSlot(0).getItem().getCount() > 1 ? cap : Integer.MAX_VALUE;
     }
 
     @Inject(method = "createResult", at = @At("TAIL"))
     private void vpu$cheapRename(CallbackInfo ci) {
-        if (getSlot(1).hasItem() || !getSlot(2).hasItem()) return;
+        if (!VPUFeatures.config().enchanting || getSlot(1).hasItem() || !getSlot(2).hasItem()) return;
         cost.set(1);
     }
 }

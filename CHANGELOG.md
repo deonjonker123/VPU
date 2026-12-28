@@ -24,3 +24,4 @@ All notable changes to this project will be documented here.
 - Emerald nautilus shell and emerald spear (for Vanilla Backport)
 - Crafting recipes for iron, golden, diamond and copper (for Vanilla Backport) horse armor
 - Right-click crops with a hoe to harvest and replant a 3x3
+- Config toggles for chests and barrels, hoppers, emerald gear, paxels, obsidian boats, effigies, spawners (with Reaping) and enchanting

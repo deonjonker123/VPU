@@ -1,6 +1,7 @@
 package com.misterd.vpu.event;
 
 import com.misterd.vpu.advancement.VPUAdvancements;
+import com.misterd.vpu.util.VPUFeatures;
 import net.blay09.mods.balm.api.Balm;
 import net.blay09.mods.balm.api.event.UseBlockEvent;
 import net.minecraft.core.BlockPos;
@@ -28,7 +29,7 @@ public class AnvilEvents {
         BlockPos pos = event.getHitResult().getBlockPos();
         ItemStack stack = player.getItemInHand(event.getHand());
 
-        if (!stack.is(Items.IRON_BLOCK) || player.isShiftKeyDown()) return;
+        if (!VPUFeatures.config().enchanting || !stack.is(Items.IRON_BLOCK) || player.isShiftKeyDown()) return;
         BlockState state = level.getBlockState(pos);
         Block repaired = getRepaired(state);
         if (repaired == null) return;

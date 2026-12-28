@@ -6,6 +6,7 @@ import com.misterd.vpu.enchantment.CatalystMenu;
 import com.misterd.vpu.enchantment.CatalystSlot;
 import com.misterd.vpu.enchantment.Catalysts;
 import com.misterd.vpu.enchantment.TableReroll;
+import com.misterd.vpu.util.VPUFeatures;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistryAccess;
@@ -24,6 +25,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
+import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -69,6 +71,7 @@ public abstract class EnchantmentMenuMixin extends AbstractContainerMenu impleme
     private Container vpu$catalysts;
 
     @Unique
+    @Nullable
     private Slot vpu$catalystSlot;
 
     protected EnchantmentMenuMixin(MenuType<?> menuType, int containerId) {
@@ -80,26 +83,27 @@ public abstract class EnchantmentMenuMixin extends AbstractContainerMenu impleme
 
     @ModifyConstant(method = "<init>(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/inventory/ContainerLevelAccess;)V", constant = @Constant(intValue = 15))
     private static int vpu$moveItemSlot(int x) {
-        return 6;
+        return VPUFeatures.config().enchanting ? 6 : x;
     }
 
     @ModifyConstant(method = "<init>(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/inventory/ContainerLevelAccess;)V", constant = @Constant(intValue = 35))
     private static int vpu$moveLapisSlot(int x) {
-        return 24;
+        return VPUFeatures.config().enchanting ? 24 : x;
     }
 
     @ModifyConstant(method = "<init>(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/inventory/ContainerLevelAccess;)V", constant = @Constant(intValue = 47))
     private static int vpu$lowerSlots(int y) {
-        return 54;
+        return VPUFeatures.config().enchanting ? 54 : y;
     }
 
     @Inject(method = "<init>(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/inventory/ContainerLevelAccess;)V", at = @At("TAIL"))
     private void vpu$addCatalystSlot(int containerId, Inventory playerInventory, ContainerLevelAccess access, CallbackInfo ci) {
         vpu$catalysts = new CatalystContainer(() -> slotsChanged(enchantSlots));
-        vpu$catalystSlot = addSlot(new CatalystSlot(vpu$catalysts, 42, 54));
+        if (VPUFeatures.config().enchanting) vpu$catalystSlot = addSlot(new CatalystSlot(vpu$catalysts, 42, 54));
     }
 
     @Override
+    @Nullable
     public Slot vpu$getCatalystSlot() {
         return vpu$catalystSlot;
     }
@@ -180,6 +184,8 @@ public abstract class EnchantmentMenuMixin extends AbstractContainerMenu impleme
 
     @Inject(method = "quickMoveStack", at = @At("HEAD"), cancellable = true)
     private void vpu$quickMoveCatalyst(Player player, int index, CallbackInfoReturnable<ItemStack> cir) {
+        if (vpu$catalystSlot == null) return;
+
         Slot slot = slots.get(index);
         int catalystIndex = vpu$catalystSlot.index;
         boolean isCatalystSlot = index == catalystIndex;

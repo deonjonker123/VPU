@@ -6,6 +6,7 @@
   "mixins": [
     "BaseSpawnerMixin",
     "BoatMixin",
+    "CreativeModeTabsMixin",
     "EnchantmentMenuMixin",
     "EntityMixin",
     "GrindstoneMenuMixin",
@@ -13,7 +14,10 @@
     "LivingEntityMixin",
     "MerchantMenuMixin",
     "PotionItemMixin",
+    "RecipeManagerMixin",
+    "ServerAdvancementManagerMixin",
     "SpawnerBlockMixin",
+    "TagLoaderMixin",
     "VillagerMixin",
     "SlotAccessor",
     "AnvilMenuMixin"

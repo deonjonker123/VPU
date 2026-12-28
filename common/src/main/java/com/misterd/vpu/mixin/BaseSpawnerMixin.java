@@ -2,6 +2,7 @@ package com.misterd.vpu.mixin;
 
 import com.misterd.vpu.VanillaplusutilsConfig.SpawnerLevel;
 import com.misterd.vpu.util.SpawnerUpgrade;
+import com.misterd.vpu.util.VPUFeatures;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
@@ -58,9 +59,14 @@ public abstract class BaseSpawnerMixin {
     @Unique
     private int vpu$spawnedMobs;
 
+    @Unique
+    private boolean vpu$isUpgraded() {
+        return vpu$upgradeLevel > 0 && VPUFeatures.config().spawners;
+    }
+
     @Inject(method = "setEntityId", at = @At("TAIL"))
     private void vpu$keepChosenMob(CallbackInfo ci) {
-        spawnPotentials = SimpleWeightedRandomList.empty();
+        if (VPUFeatures.config().spawners) spawnPotentials = SimpleWeightedRandomList.empty();
     }
 
     @Inject(method = "load", at = @At("TAIL"))
@@ -68,6 +74,15 @@ public abstract class BaseSpawnerMixin {
         vpu$redstoneControl = SpawnerUpgrade.hasRedstoneControl(tag);
         vpu$upgradeLevel = SpawnerUpgrade.getLevel(tag);
         if (vpu$upgradeLevel == 0) return;
+
+        if (!vpu$isUpgraded()) {
+            minSpawnDelay = SpawnerUpgrade.VANILLA_MIN_DELAY;
+            maxSpawnDelay = SpawnerUpgrade.VANILLA_MAX_DELAY;
+            spawnCount = SpawnerUpgrade.VANILLA_MOBS_PER_SPAWN;
+            maxNearbyEntities = SpawnerUpgrade.VANILLA_MOB_LIMIT;
+            requiredPlayerRange = SpawnerUpgrade.VANILLA_PLAYER_RANGE;
+            return;
+        }
 
         SpawnerLevel stats = SpawnerUpgrade.getStats(vpu$upgradeLevel);
         minSpawnDelay = stats.getMinDelay() * SharedConstants.TICKS_PER_SECOND;
@@ -86,7 +101,7 @@ public abstract class BaseSpawnerMixin {
 
     @Inject(method = "isNearPlayer", at = @At("HEAD"), cancellable = true)
     private void vpu$stopWhenPowered(Level level, BlockPos pos, CallbackInfoReturnable<Boolean> cir) {
-        if (vpu$redstoneControl && level.hasNeighborSignal(pos)) cir.setReturnValue(false);
+        if (vpu$redstoneControl && VPUFeatures.config().spawners && level.hasNeighborSignal(pos)) cir.setReturnValue(false);
     }
 
     @Inject(method = "serverTick", at = @At("HEAD"))
@@ -103,19 +118,19 @@ public abstract class BaseSpawnerMixin {
     @Redirect(method = "serverTick", at = @At(value = "FIELD",
             target = "Lnet/minecraft/world/level/BaseSpawner;spawnCount:I"))
     private int vpu$retryFailedSpawns(BaseSpawner spawner) {
-        if (vpu$upgradeLevel == 0 || vpu$spawnedMobs == 0) return spawnCount;
+        if (vpu$spawnedMobs == 0 || !vpu$isUpgraded()) return spawnCount;
         return vpu$spawnedMobs >= spawnCount ? 0 : spawnCount * VPU$ATTEMPTS_PER_MOB;
     }
 
     @Redirect(method = "serverTick", at = @At(value = "FIELD",
             target = "Lnet/minecraft/world/level/BaseSpawner;maxNearbyEntities:I"))
     private int vpu$finishStartedSpawn(BaseSpawner spawner) {
-        return vpu$upgradeLevel > 0 && vpu$spawnedMobs > 0 ? Integer.MAX_VALUE : maxNearbyEntities;
+        return vpu$spawnedMobs > 0 && vpu$isUpgraded() ? Integer.MAX_VALUE : maxNearbyEntities;
     }
 
     @ModifyArg(method = "clientTick", index = 0, at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/level/Level;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V"))
     private ParticleOptions vpu$purpleParticles(ParticleOptions particle) {
-        return particle == ParticleTypes.FLAME && vpu$upgradeLevel > 0 ? ParticleTypes.WITCH : particle;
+        return particle == ParticleTypes.FLAME && vpu$isUpgraded() ? ParticleTypes.WITCH : particle;
     }
 }

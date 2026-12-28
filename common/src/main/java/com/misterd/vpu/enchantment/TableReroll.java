@@ -1,5 +1,6 @@
 package com.misterd.vpu.enchantment;
 
+import com.misterd.vpu.util.VPUFeatures;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.EnchantmentMenu;
 
@@ -10,6 +11,7 @@ public class TableReroll {
     public static final int XP_COST = 10;
 
     public static boolean canReroll(EnchantmentMenu menu, Player player) {
+        if (!VPUFeatures.config().enchanting) return false;
         if (menu.costs[0] <= 0 && menu.costs[1] <= 0 && menu.costs[2] <= 0) return false;
         return player.hasInfiniteMaterials() || menu.getGoldCount() >= LAPIS_COST && hasEnoughPoints(player);
     }

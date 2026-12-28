@@ -43,12 +43,10 @@ public class VPUAdvancementProvider extends FabricAdvancementProvider {
         task(output, root, VPUAdvancements.CHEST_UPGRADE, VPUItems.IRON_CHEST_UPGRADE.asItem());
         task(output, root, VPUAdvancements.REROLL_TRADES, Items.EMERALD);
         task(output, root, VPUAdvancements.ANVIL_REPAIR, Items.ANVIL);
+        task(output, root, VPUAdvancements.EFFIGY, VPUBlocks.ZOMBIE_EFFIGY);
 
         AdvancementHolder trowelRow = task(output, root, VPUAdvancements.TROWEL_ROW, VPUItems.BUILDERS_TROWEL.asItem());
         task(output, trowelRow, VPUAdvancements.TROWEL_LOCK, Items.IRON_BARS);
-
-        AdvancementHolder effigy = task(output, root, VPUAdvancements.EFFIGY, VPUBlocks.ZOMBIE_EFFIGY);
-        task(output, effigy, VPUAdvancements.REAPING, Items.ZOMBIE_SPAWN_EGG);
 
         AdvancementHolder reroll = task(output, root, VPUAdvancements.REROLL_ENCHANTMENTS, Items.ENCHANTING_TABLE);
         task(output, reroll, VPUAdvancements.CATALYST, Items.DIAMOND);
@@ -59,6 +57,7 @@ public class VPUAdvancementProvider extends FabricAdvancementProvider {
         AdvancementHolder upgrade = task(output, pickup, VPUAdvancements.SPAWNER_UPGRADE, Items.DRAGON_BREATH);
         save(output, upgrade, VPUAdvancements.SPAWNER_MAX, Items.SPAWNER, AdvancementType.CHALLENGE, awardedByCode());
         task(output, pickup, VPUAdvancements.SPAWNER_REDSTONE, Items.COMPARATOR);
+        task(output, pickup, VPUAdvancements.REAPING, Items.ZOMBIE_SPAWN_EGG);
     }
 
     private static AdvancementHolder task(Consumer<AdvancementHolder> output, AdvancementHolder parent, String name, ItemLike icon) {

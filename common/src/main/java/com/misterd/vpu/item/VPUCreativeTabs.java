@@ -7,16 +7,21 @@ import com.misterd.vpu.block.VPUCobblemonBlocks;
 import com.misterd.vpu.block.VPUCopperBlocks;
 import com.misterd.vpu.block.VPUGlassBlocks;
 import com.misterd.vpu.block.VPUPostBlocks;
+import com.misterd.vpu.util.VPUFeatures;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ItemLike;
+
+import java.util.function.Consumer;
 
 public class VPUCreativeTabs {
     public static final Holder<CreativeModeTab> VPU = Vanillaplusutils.creativeTabs.register("vpu_creativetab",
             builder -> builder.icon(() -> new ItemStack(VPUBlocks.CHARCOAL_BLOCK))
                     .title(Component.translatable("creativetab.vpu"))
-                    .displayItems((parameters, output) -> {
+                    .displayItems((parameters, tab) -> {
+                        Consumer<ItemLike> output = hideDisabled(tab);
                         VPUBlocks.CHESTS.values().forEach(output::accept);
                         VPUBlocks.BARRELS.values().forEach(output::accept);
                         output.accept(VPUBlocks.KILN);
@@ -78,6 +83,12 @@ public class VPUCreativeTabs {
                         VPUCobblemonBlocks.WALLS.forEach(output::accept);
                         output.accept(VPUGlassBlocks.TINTED_GLASS_PANE);
                     })).asHolder();
+
+    private static Consumer<ItemLike> hideDisabled(CreativeModeTab.Output output) {
+        return item -> {
+            if (VPUFeatures.isEnabled(item.asItem())) output.accept(item);
+        };
+    }
 
     public static void register() {}
 }

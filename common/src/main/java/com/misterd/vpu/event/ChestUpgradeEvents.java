@@ -2,6 +2,7 @@ package com.misterd.vpu.event;
 
 import com.misterd.vpu.advancement.VPUAdvancements;
 import com.misterd.vpu.item.custom.ChestUpgradeItem;
+import com.misterd.vpu.util.VPUFeatures;
 import net.blay09.mods.balm.api.Balm;
 import net.blay09.mods.balm.api.event.UseBlockEvent;
 import net.minecraft.core.BlockPos;
@@ -39,7 +40,7 @@ public class ChestUpgradeEvents {
         BlockPos pos = event.getHitResult().getBlockPos();
         ItemStack stack = player.getItemInHand(event.getHand());
 
-        if (!(stack.getItem() instanceof ChestUpgradeItem upgrade)) return;
+        if (!(stack.getItem() instanceof ChestUpgradeItem upgrade) || !VPUFeatures.isEnabled(upgrade)) return;
         Block upgradedBlock = upgrade.getUpgradedBlock(level.getBlockState(pos));
         if (upgradedBlock == null) return;
         if (!player.mayUseItemAt(pos, event.getHitResult().getDirection(), stack)) return;

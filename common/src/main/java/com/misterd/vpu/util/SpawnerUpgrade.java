@@ -14,12 +14,14 @@ import java.util.List;
 public class SpawnerUpgrade {
     public static final int MAX_LEVEL = 3;
 
+    public static final int VANILLA_MIN_DELAY = 200;
+    public static final int VANILLA_MAX_DELAY = 800;
+    public static final int VANILLA_PLAYER_RANGE = 16;
+    public static final int VANILLA_MOB_LIMIT = 6;
+    public static final int VANILLA_MOBS_PER_SPAWN = 4;
+
     private static final String LEVEL_TAG = "vpu:upgrade_level";
     private static final String REDSTONE_CONTROL_TAG = "vpu:redstone_control";
-
-    private static final int VANILLA_MIN_DELAY = 200;
-    private static final int VANILLA_MAX_DELAY = 800;
-    private static final int VANILLA_PLAYER_RANGE = 16;
 
     public static int getLevel(CompoundTag tag) {
         return Mth.clamp(tag.getInt(LEVEL_TAG), 0, MAX_LEVEL);
@@ -60,6 +62,8 @@ public class SpawnerUpgrade {
 
     public static List<Component> tooltip(CompoundTag tag) {
         List<Component> tooltip = new ArrayList<>();
+        if (!VPUFeatures.config().spawners) return tooltip;
+
         int level = getLevel(tag);
         if (level > 0) {
             SpawnerLevel stats = getStats(level);

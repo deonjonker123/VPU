@@ -74,5 +74,8 @@ Cool and useful vanilla plus stuff and things.
 **Vanilla Backport** (1.2 or newer) - Vertical slabs for pale oak, poplar, sulfur, cinnabar, wool and concrete, plus pale oak and poplar walls. Also adds an emerald spear, emerald nautilus armor, and recipes for copper horse armor and the other nautilus armors.
 
 ## Config
+You can turn off chests and barrels, hoppers, emerald gear, paxels, obsidian boats, effigies, spawners (with Reaping) and the enchanting changes. Restart the game after changing one.
 
-Fence jumping, Reaping's drop chance, the spawner upgrades, and pretty much everything about the effigies.
+Items and blocks you already have stay in your world. Effigies stop spawning, and upgraded spawners go back to vanilla speed until you turn them on again.
+
+You can also change fence jumping, ladder speed, Reaping's drop chance, the spawner upgrades, and pretty much everything about the effigies.

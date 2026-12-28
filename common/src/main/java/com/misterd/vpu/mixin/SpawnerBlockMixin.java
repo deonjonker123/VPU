@@ -1,6 +1,7 @@
 package com.misterd.vpu.mixin;
 
 import com.misterd.vpu.util.SpawnerUpgrade;
+import com.misterd.vpu.util.VPUFeatures;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
@@ -82,6 +83,7 @@ public abstract class SpawnerBlockMixin extends BaseEntityBlock {
 
     @Unique
     private static boolean vpu$canPickUpSpawner(ServerLevel level, ItemStack tool) {
+        if (!VPUFeatures.config().spawners) return false;
         if (!tool.is(ItemTags.PICKAXES) || !tool.isCorrectToolForDrops(Blocks.OBSIDIAN.defaultBlockState())) return false;
         var silkTouch = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.SILK_TOUCH);
         return EnchantmentHelper.getItemEnchantmentLevel(silkTouch, tool) > 0;

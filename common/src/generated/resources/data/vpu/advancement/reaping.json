@@ -1,5 +1,5 @@
 {
-  "parent": "vpu:effigy",
+  "parent": "vpu:spawner_pickup",
   "criteria": {
     "done": {
       "trigger": "minecraft:impossible"

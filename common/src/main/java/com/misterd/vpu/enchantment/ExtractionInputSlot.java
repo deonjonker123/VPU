@@ -1,5 +1,6 @@
 package com.misterd.vpu.enchantment;
 
+import com.misterd.vpu.util.VPUFeatures;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -15,6 +16,6 @@ public class ExtractionInputSlot extends Slot {
 
     @Override
     public boolean mayPlace(ItemStack stack) {
-        return stack.is(Items.BOOK) || original.mayPlace(stack);
+        return stack.is(Items.BOOK) && VPUFeatures.config().enchanting || original.mayPlace(stack);
     }
 }
