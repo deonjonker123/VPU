@@ -137,6 +137,10 @@ public class VanillaplusutilsConfig {
         @Synced
         @Comment("Iron and copper braziers")
         public boolean braziers = true;
+
+        @Synced
+        @Comment("Chopping down whole trees with an axe or paxel")
+        public boolean treeFelling = true;
     }
 
     public static class Effigies {

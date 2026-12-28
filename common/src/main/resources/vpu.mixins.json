@@ -18,6 +18,7 @@
     "PotionItemMixin",
     "RecipeManagerMixin",
     "ServerAdvancementManagerMixin",
+    "ServerPlayerGameModeMixin",
     "ServerPlayerMixin",
     "SpawnerBlockMixin",
     "TagLoaderMixin",

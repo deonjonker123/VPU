@@ -33,4 +33,5 @@ All notable changes to this project will be documented here.
 - Iron and copper braziers. Can be turned off in the config
 - Slim health bars over mobs you or your pets just hurt. Can be turned off in the config
 - Use ender pearls on a lit brazier to go back to where you last died. Can be turned off in the config
-- Config toggles for chests and barrels, hoppers, emerald gear, paxels, obsidian boats, effigies, spawners (with Reaping) and enchanting
+- Chop down whole trees with an axe or paxel. Can be turned off in the config
+- Toggles for a bunch of features to turn them on or off

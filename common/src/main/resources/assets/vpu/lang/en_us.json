@@ -576,5 +576,7 @@
   "config.vpu.deathTrip.tripHome": "Allow Trip Home",
   "config.vpu.deathTrip.tripHome.tooltip": "Lets players go back to the brazier afterwards, for free",
   "config.vpu.deathTrip.tripHomeMinutes": "Trip Home Time",
-  "config.vpu.deathTrip.tripHomeMinutes.tooltip": "How long players have to go home, in minutes"
+  "config.vpu.deathTrip.tripHomeMinutes.tooltip": "How long players have to go home, in minutes",
+  "config.vpu.features.treeFelling": "Tree Felling",
+  "config.vpu.features.treeFelling.tooltip": "Chopping down whole trees with an axe or paxel"
 }

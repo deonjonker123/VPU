@@ -77,6 +77,7 @@ Cool and useful vanilla plus stuff and things.
 - Right-click the side of a block with a carpet to hang it on the wall
 - Right-click a block with a pickaxe or paxel to place a torch from your inventory
 - Slim health bars over mobs you or your pets just hurt. Bosses don't get one, and they stay off if you have Neat
+- Chop a tree with an axe or paxel and the whole thing comes down, leaves included. Sneak to cut just one log
 
 ## Works with
 
@@ -87,7 +88,7 @@ Cool and useful vanilla plus stuff and things.
 **Bridging Mod** - Works with the Builder's Trowel. In row mode, each click extends your platform by a whole row, as wide as the row you're building off. The trowel's row length is the maximum.
 
 ## Config
-You can turn off chests and barrels, hoppers, emerald gear, paxels, obsidian boats, effigies, spawners (with Reaping), the enchanting changes, wall carpets, pickaxe torches, ropes and braziers. Restart the game after changing one.
+You can turn off chests and barrels, hoppers, emerald gear, paxels, obsidian boats, effigies, spawners (with Reaping), the enchanting changes, wall carpets, pickaxe torches, ropes, braziers and tree felling. Restart the game after changing one.
 
 Items and blocks you already have stay in your world. Effigies stop spawning, and upgraded spawners go back to vanilla speed until you turn them on again.
 
