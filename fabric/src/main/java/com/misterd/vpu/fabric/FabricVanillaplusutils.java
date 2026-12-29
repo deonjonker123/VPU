@@ -7,6 +7,7 @@ import com.misterd.vpu.block.VPUCopperBlocks.CopperSlab;
 import com.misterd.vpu.block.VPUDecorBlocks;
 import com.misterd.vpu.block.VPUPostBlocks;
 import com.misterd.vpu.block.VPUPostBlocks.CopperPost;
+import com.misterd.vpu.util.ShulkerBoxInteractions;
 import com.misterd.vpu.util.VPUFuels;
 import net.blay09.mods.balm.api.Balm;
 import net.blay09.mods.balm.api.EmptyLoadContext;
@@ -26,6 +27,7 @@ public class FabricVanillaplusutils implements ModInitializer {
     public void onInitialize() {
         Balm.initializeMod(Vanillaplusutils.MOD_ID, EmptyLoadContext.INSTANCE, Vanillaplusutils::initialize);
         VPUFuels.register();
+        ShulkerBoxInteractions.register();
         registerCopperBlocks(VPUBlocks.COPPER_SCONCES, VPUBlocks.WAXED_COPPER_SCONCES);
         registerCopperBlocks(VPUDecorBlocks.COPPER_BRAZIERS, VPUDecorBlocks.WAXED_COPPER_BRAZIERS);
         registerCopperSlabs(VPUCopperBlocks.COPPER_VERTICAL_SLABS);

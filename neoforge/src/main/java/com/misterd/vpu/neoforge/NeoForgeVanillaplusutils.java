@@ -3,6 +3,7 @@ package com.misterd.vpu.neoforge;
 import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.block.VPUBlocks;
 import com.misterd.vpu.blockentity.VPUBlockEntities;
+import com.misterd.vpu.util.ShulkerBoxInteractions;
 import com.misterd.vpu.util.VPUFuels;
 import net.blay09.mods.balm.api.Balm;
 import net.blay09.mods.balm.neoforge.NeoForgeLoadContext;
@@ -28,7 +29,10 @@ public class NeoForgeVanillaplusutils {
     public NeoForgeVanillaplusutils(IEventBus modEventBus) {
         final var context = new NeoForgeLoadContext(modEventBus);
         Balm.initializeMod(Vanillaplusutils.MOD_ID, context, Vanillaplusutils::initialize);
-        modEventBus.addListener(FMLCommonSetupEvent.class, event -> event.enqueueWork(VPUFuels::register));
+        modEventBus.addListener(FMLCommonSetupEvent.class, event -> {
+            event.enqueueWork(VPUFuels::register);
+            event.enqueueWork(ShulkerBoxInteractions::register);
+        });
         modEventBus.addListener(RegisterCapabilitiesEvent.class, NeoForgeVanillaplusutils::registerCapabilities);
         modEventBus.addListener(ModifyDefaultComponentsEvent.class, NeoForgeVanillaplusutils::modifyComponents);
         NeoForge.EVENT_BUS.addListener(BlockDropsEvent.class, NeoForgeVanillaplusutils::removeSpawnerExperience);
@@ -39,6 +43,7 @@ public class NeoForgeVanillaplusutils {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VPUBlockEntities.FILTERED_HOPPER_BE.get(), (hopper, side) -> new VanillaHopperItemHandler(hopper));
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VPUBlockEntities.FAST_HOPPER_BE.get(), (hopper, side) -> new VanillaHopperItemHandler(hopper));
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VPUBlockEntities.REINFORCED_BARREL_BE.get(), (barrel, side) -> new InvWrapper(barrel));
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VPUBlockEntities.REINFORCED_SHULKER_BOX_BE.get(), (box, side) -> new SidedInvWrapper(box, side));
         event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, blockEntity, side) -> new InvWrapper(ChestBlock.getContainer((ChestBlock) state.getBlock(), state, level, pos, true)), VPUBlocks.REINFORCED_CHEST.asBlock());
     }
 

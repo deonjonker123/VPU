@@ -81,7 +81,7 @@ public class VanillaplusutilsConfig {
 
     public static class Features {
         @Synced
-        @Comment("Reinforced chests and barrels, and the upgrade")
+        @Comment("Reinforced chests, barrels and shulker boxes, and the upgrade")
         public boolean chestsAndBarrels = true;
 
         @Synced

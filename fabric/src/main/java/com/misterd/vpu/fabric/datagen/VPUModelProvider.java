@@ -260,11 +260,18 @@ public class VPUModelProvider extends FabricModelProvider {
     private void createUtilityBlocks(BlockModelGenerators gen) {
         createPoweredCube(gen, VPUUtilityBlocks.REDSTONE_COG.asBlock(), "_on");
         createPoweredCube(gen, VPUUtilityBlocks.REDSTONE_CLOCK.asBlock(), "_pulse");
+        VPUShulkerBlocks.REINFORCED_SHULKER_BOXES.forEach((box, vanillaBox) -> createShulkerBox(gen, box.asBlock(), vanillaBox));
 
         Block bank = VPUUtilityBlocks.XP_BANK.asBlock();
         ResourceLocation bankModel = ModelLocationUtils.getModelLocation(bank);
         gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(bank, variant(bankModel)));
         gen.delegateItemModel(bank, bankModel);
+    }
+
+    private void createShulkerBox(BlockModelGenerators gen, Block box, Block particle) {
+        ResourceLocation model = ModelTemplates.PARTICLE_ONLY.create(box, TextureMapping.particle(particle), gen.modelOutput);
+        gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(box, variant(model)));
+        gen.delegateItemModel(box, ResourceLocation.withDefaultNamespace("item/template_shulker_box"));
     }
 
     private void createPoweredCube(BlockModelGenerators gen, Block block, String poweredSuffix) {

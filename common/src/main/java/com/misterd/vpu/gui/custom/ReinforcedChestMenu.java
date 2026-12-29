@@ -7,6 +7,7 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ChestMenu;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
@@ -14,15 +15,15 @@ public class ReinforcedChestMenu extends ChestMenu {
 
     private static final int SLOT_SIZE = 18;
     private static final int STORAGE_X = 8;
-    private static final int STORAGE_Y = 8;
+    private static final int STORAGE_Y = 19;
     private static final int COLUMNS = 9;
     private static final int DOUBLE_COLUMNS = 13;
 
     private static final int INVENTORY_COLUMNS = 9;
     private static final int INVENTORY_SLOTS = 36;
     private static final int INVENTORY_X = 8;
-    private static final int INVENTORY_Y = 131;
-    private static final int HOTBAR_Y = 190;
+    private static final int INVENTORY_Y = 142;
+    private static final int HOTBAR_Y = 201;
     private static final int DOUBLE_INVENTORY_X = 44;
     private static final int DOUBLE_INVENTORY_Y = 167;
     private static final int DOUBLE_HOTBAR_Y = 226;
@@ -32,7 +33,11 @@ public class ReinforcedChestMenu extends ChestMenu {
     }
 
     public ReinforcedChestMenu(int containerId, Inventory inventory, Container container) {
-        super(VPUMenuTypes.REINFORCED_CHEST_MENU.value(), containerId, inventory, container, container.getContainerSize() / INVENTORY_COLUMNS);
+        this(VPUMenuTypes.REINFORCED_CHEST_MENU.value(), containerId, inventory, container);
+    }
+
+    protected ReinforcedChestMenu(MenuType<?> type, int containerId, Inventory inventory, Container container) {
+        super(type, containerId, inventory, container, container.getContainerSize() / INVENTORY_COLUMNS);
     }
 
     public boolean isDouble() {
@@ -41,6 +46,10 @@ public class ReinforcedChestMenu extends ChestMenu {
 
     private int getStorageSlots() {
         return slots.size() - INVENTORY_SLOTS;
+    }
+
+    protected Slot createStorageSlot(Container container, int index, int x, int y) {
+        return new Slot(container, index, x, y);
     }
 
     @Override
@@ -55,7 +64,7 @@ public class ReinforcedChestMenu extends ChestMenu {
         int columns = isDouble() ? DOUBLE_COLUMNS : COLUMNS;
         int x = STORAGE_X + index % columns * SLOT_SIZE;
         int y = STORAGE_Y + index / columns * SLOT_SIZE;
-        return super.addSlot(new Slot(getContainer(), index, x, y));
+        return super.addSlot(createStorageSlot(getContainer(), index, x, y));
     }
 
     private Slot addInventorySlot(Container inventory, int index) {

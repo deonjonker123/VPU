@@ -143,5 +143,6 @@ public class VPUBlocks {
         VPUCarpetBlocks.register();
         VPUDecorBlocks.register();
         VPUUtilityBlocks.register();
+        VPUShulkerBlocks.register();
     }
 }

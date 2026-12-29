@@ -13,14 +13,17 @@ public class ReinforcedChestScreen extends AbstractContainerScreen<ReinforcedChe
     private static final ResourceLocation DOUBLE_BACKGROUND = Vanillaplusutils.id("textures/gui/double_reinforced_gui.png");
 
     private static final int WIDTH = 176;
-    private static final int HEIGHT = 214;
+    private static final int HEIGHT = 225;
     private static final int DOUBLE_WIDTH = 248;
     private static final int DOUBLE_HEIGHT = 250;
+    private static final int INVENTORY_LABEL_Y = 130;
+    private static final int LABEL_COLOR = 0x404040;
 
     public ReinforcedChestScreen(ReinforcedChestMenu menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title);
         imageWidth = menu.isDouble() ? DOUBLE_WIDTH : WIDTH;
         imageHeight = menu.isDouble() ? DOUBLE_HEIGHT : HEIGHT;
+        inventoryLabelY = INVENTORY_LABEL_Y;
     }
 
     @Override
@@ -36,5 +39,8 @@ public class ReinforcedChestScreen extends AbstractContainerScreen<ReinforcedChe
     }
 
     @Override
-    protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {}
+    protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
+        graphics.drawString(font, title, titleLabelX, titleLabelY, LABEL_COLOR, false);
+        if (!menu.isDouble()) graphics.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, LABEL_COLOR, false);
+    }
 }

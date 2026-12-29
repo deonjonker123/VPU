@@ -2,6 +2,7 @@ package com.misterd.vpu.blockentity;
 
 import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.block.VPUBlocks;
+import com.misterd.vpu.block.VPUShulkerBlocks;
 import com.misterd.vpu.block.VPUUtilityBlocks;
 import com.misterd.vpu.blockentity.custom.*;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -23,6 +24,9 @@ public class VPUBlockEntities {
 
     public static final Supplier<BlockEntityType<ReinforcedBarrelBlockEntity>> REINFORCED_BARREL_BE =
             Vanillaplusutils.blockEntityTypes.register("reinforced_barrel_be", ReinforcedBarrelBlockEntity::new, VPUBlocks.REINFORCED_BARREL).asSupplier();
+
+    public static final Supplier<BlockEntityType<ReinforcedShulkerBoxBlockEntity>> REINFORCED_SHULKER_BOX_BE =
+            Vanillaplusutils.blockEntityTypes.register("reinforced_shulker_box_be", ReinforcedShulkerBoxBlockEntity::new, VPUShulkerBlocks.REINFORCED_SHULKER_BOXES.keySet()).asSupplier();
 
     public static final Supplier<BlockEntityType<XpBankBlockEntity>> XP_BANK_BE =
             Vanillaplusutils.blockEntityTypes.register("xp_bank_be", XpBankBlockEntity::new, VPUUtilityBlocks.XP_BANK).asSupplier();

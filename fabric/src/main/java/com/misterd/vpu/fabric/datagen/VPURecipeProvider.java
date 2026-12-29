@@ -285,6 +285,8 @@ public class VPURecipeProvider extends FabricRecipeProvider {
     }
 
     private static void utilities(RecipeOutput output) {
+        VPUShulkerBlocks.REINFORCED_SHULKER_BOXES.forEach((box, vanillaBox) -> storage(box, vanillaBox, Items.IRON_INGOT, output));
+
         shaped(RecipeCategory.REDSTONE, VPUUtilityBlocks.REDSTONE_COG, 4)
                 .pattern("SRS").pattern("RBR").pattern("SRS")
                 .define('S', Items.SMOOTH_STONE)

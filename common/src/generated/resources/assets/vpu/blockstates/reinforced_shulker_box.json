@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "vpu:block/reinforced_shulker_box"
+    }
+  }
+}

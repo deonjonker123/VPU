@@ -22,7 +22,8 @@ public class VPUFeatures {
         VanillaplusutilsConfig.Features features = config();
         Block block = Block.byItem(item);
 
-        if (item instanceof ChestUpgradeItem || block instanceof ReinforcedChestBlock || block instanceof ReinforcedBarrelBlock) return features.chestsAndBarrels;
+        if (item instanceof ChestUpgradeItem || block instanceof ReinforcedChestBlock || block instanceof ReinforcedBarrelBlock
+                || block instanceof ReinforcedShulkerBoxBlock) return features.chestsAndBarrels;
         if (block instanceof FilteredHopperBlock) return features.hoppers;
         if (block instanceof RopeBlock) return features.ropes;
         if (block instanceof BrazierBlock) return features.braziers;

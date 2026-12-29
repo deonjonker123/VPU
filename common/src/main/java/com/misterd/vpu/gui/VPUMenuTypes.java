@@ -3,6 +3,7 @@ package com.misterd.vpu.gui;
 import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.gui.custom.FilteredHopperMenu;
 import com.misterd.vpu.gui.custom.ReinforcedChestMenu;
+import com.misterd.vpu.gui.custom.ReinforcedShulkerBoxMenu;
 import net.blay09.mods.balm.api.menu.BalmMenuFactory;
 import net.minecraft.core.Holder;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -36,6 +37,19 @@ public class VPUMenuTypes {
                 @Override
                 public StreamCodec<RegistryFriendlyByteBuf, Integer> getStreamCodec() {
                     return ByteBufCodecs.VAR_INT.cast();
+                }
+            }).asHolder();
+
+    public static final Holder<MenuType<ReinforcedChestMenu>> REINFORCED_SHULKER_BOX_MENU =
+            Vanillaplusutils.menuTypes.register("reinforced_shulker_box_menu", new BalmMenuFactory<ReinforcedChestMenu, Unit>() {
+                @Override
+                public ReinforcedChestMenu create(int containerId, Inventory inventory, Unit data) {
+                    return new ReinforcedShulkerBoxMenu(containerId, inventory);
+                }
+
+                @Override
+                public StreamCodec<RegistryFriendlyByteBuf, Unit> getStreamCodec() {
+                    return StreamCodec.unit(Unit.INSTANCE);
                 }
             }).asHolder();
 

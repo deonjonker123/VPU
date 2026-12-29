@@ -19,6 +19,7 @@ public class VPUCreativeTabs {
                         Consumer<ItemLike> output = hideDisabled(tab);
                         output.accept(VPUBlocks.REINFORCED_CHEST);
                         output.accept(VPUBlocks.REINFORCED_BARREL);
+                        VPUShulkerBlocks.REINFORCED_SHULKER_BOXES.keySet().forEach(output::accept);
                         output.accept(VPUBlocks.KILN);
                         output.accept(VPUBlocks.FILTERED_HOPPER);
                         output.accept(VPUBlocks.FAST_HOPPER);

@@ -5,6 +5,7 @@ import com.misterd.vpu.enchantment.Catalysts;
 import com.misterd.vpu.util.VPUFeatures;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
@@ -30,6 +31,7 @@ public class VPUJeiPlugin implements IModPlugin {
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
         if (VPUFeatures.config().enchanting) registration.addRecipes(CatalystCategory.TYPE, Catalysts.ALL);
+        if (VPUFeatures.config().chestsAndBarrels) registration.addRecipes(RecipeTypes.CRAFTING, ShulkerBoxDyeingRecipes.create());
     }
 
     @Override

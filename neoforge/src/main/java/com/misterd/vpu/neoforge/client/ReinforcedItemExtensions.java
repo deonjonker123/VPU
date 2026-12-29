@@ -1,6 +1,6 @@
 package com.misterd.vpu.neoforge.client;
 
-import com.misterd.vpu.blockentity.client.ReinforcedChestItemRenderer;
+import com.misterd.vpu.blockentity.client.ReinforcedItemRenderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
@@ -9,7 +9,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 
-public class ReinforcedChestItemExtensions implements IClientItemExtensions {
+public class ReinforcedItemExtensions implements IClientItemExtensions {
 
     private BlockEntityWithoutLevelRenderer renderer;
 
@@ -20,7 +20,7 @@ public class ReinforcedChestItemExtensions implements IClientItemExtensions {
             renderer = new BlockEntityWithoutLevelRenderer(minecraft.getBlockEntityRenderDispatcher(), minecraft.getEntityModels()) {
                 @Override
                 public void renderByItem(ItemStack stack, ItemDisplayContext context, PoseStack poseStack, MultiBufferSource buffer, int packedLight, int packedOverlay) {
-                    ReinforcedChestItemRenderer.render(stack, context, poseStack, buffer, packedLight, packedOverlay);
+                    ReinforcedItemRenderer.render(stack, context, poseStack, buffer, packedLight, packedOverlay);
                 }
             };
         }

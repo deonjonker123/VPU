@@ -46,6 +46,7 @@ public class VPULootTableProvider extends FabricBlockLootTableProvider {
         add(VPUBlocks.FAST_HOPPER.asBlock(), createNameableBlockEntityTable(VPUBlocks.FAST_HOPPER.asBlock()));
         add(VPUBlocks.REINFORCED_CHEST.asBlock(), createNameableBlockEntityTable(VPUBlocks.REINFORCED_CHEST.asBlock()));
         add(VPUBlocks.REINFORCED_BARREL.asBlock(), createNameableBlockEntityTable(VPUBlocks.REINFORCED_BARREL.asBlock()));
+        VPUShulkerBlocks.REINFORCED_SHULKER_BOXES.keySet().forEach(box -> add(box.asBlock(), createShulkerBoxDrop(box.asBlock())));
         VPUBlocks.WOOD_VERTICAL_SLABS.keySet().forEach(slab -> add(slab.asBlock(), createVerticalSlabItemTable(slab.asBlock())));
         VPUBlocks.STONE_VERTICAL_SLABS.keySet().forEach(slab -> add(slab.asBlock(), createVerticalSlabItemTable(slab.asBlock())));
         VPUCopperBlocks.VERTICAL_SLABS.forEach(copper -> {

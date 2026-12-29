@@ -22,7 +22,9 @@ Cool and useful vanilla plus stuff and things.
 
 **Reinforced chests and barrels** - Twice the space of the vanilla ones, so 54 slots each. Put two chests together for a double chest with 104 slots, no scrolling needed.
 
-**Reinforced upgrade** - Right-click a placed chest or barrel to turn it into a reinforced one. Your stuff stays inside. Double chests need two.
+**Reinforced shulker boxes** - 54 slots, in every color. Craft one from any shulker box and 8 iron, and it keeps its contents, color and name. Dye them or wash them in a cauldron like normal ones.
+
+**Reinforced upgrade** - Right-click a placed chest, barrel or shulker box to turn it into a reinforced one. Your stuff stays inside. Double chests need two.
 
 **Kiln** - Smelts stone, sand, clay and that kind of thing at twice the speed of a furnace.
 
