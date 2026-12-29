@@ -40,10 +40,9 @@ public class VPUAdvancementProvider extends FabricAdvancementProvider {
                 .save(output, id(VPUAdvancements.ROOT));
 
         task(output, root, VPUAdvancements.NAME_TAG, Items.NAME_TAG);
-        task(output, root, VPUAdvancements.CHEST_UPGRADE, VPUItems.IRON_CHEST_UPGRADE.asItem());
+        task(output, root, VPUAdvancements.CHEST_UPGRADE, VPUItems.REINFORCED_UPGRADE.asItem());
         task(output, root, VPUAdvancements.REROLL_TRADES, Items.EMERALD);
         task(output, root, VPUAdvancements.ANVIL_REPAIR, Items.ANVIL);
-        task(output, root, VPUAdvancements.EFFIGY, VPUBlocks.ZOMBIE_EFFIGY);
 
         AdvancementHolder trowelRow = task(output, root, VPUAdvancements.TROWEL_ROW, VPUItems.BUILDERS_TROWEL.asItem());
         task(output, trowelRow, VPUAdvancements.TROWEL_LOCK, Items.IRON_BARS);
@@ -52,12 +51,8 @@ public class VPUAdvancementProvider extends FabricAdvancementProvider {
         task(output, reroll, VPUAdvancements.CATALYST, Items.DIAMOND);
         task(output, reroll, VPUAdvancements.EXTRACT_ENCHANTMENT, Items.GRINDSTONE);
 
-        AdvancementHolder pickup = save(output, root, VPUAdvancements.SPAWNER_PICKUP, Items.DIAMOND_PICKAXE, AdvancementType.GOAL,
+        save(output, root, VPUAdvancements.SPAWNER_PICKUP, Items.DIAMOND_PICKAXE, AdvancementType.GOAL,
                 InventoryChangeTrigger.TriggerInstance.hasItems(Items.SPAWNER));
-        AdvancementHolder upgrade = task(output, pickup, VPUAdvancements.SPAWNER_UPGRADE, Items.DRAGON_BREATH);
-        save(output, upgrade, VPUAdvancements.SPAWNER_MAX, Items.SPAWNER, AdvancementType.CHALLENGE, awardedByCode());
-        task(output, pickup, VPUAdvancements.SPAWNER_REDSTONE, Items.COMPARATOR);
-        task(output, pickup, VPUAdvancements.REAPING, Items.ZOMBIE_SPAWN_EGG);
     }
 
     private static AdvancementHolder task(Consumer<AdvancementHolder> output, AdvancementHolder parent, String name, ItemLike icon) {

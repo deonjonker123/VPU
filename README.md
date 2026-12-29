@@ -20,9 +20,9 @@ Cool and useful vanilla plus stuff and things.
 
 ## Storage and machines
 
-**Bigger chests and barrels** - Iron, emerald, diamond and netherite. Every tier adds another vanilla chest worth of slots, the chests can be doubled.
+**Reinforced chests and barrels** - Twice the space of the vanilla ones, so 54 slots each. Put two chests together for a double chest with 104 slots, no scrolling needed.
 
-**Chest upgrades** - Right-click a placed chest or barrel to bump it up a tier. Your stuff stays inside. Double chests need two.
+**Reinforced upgrade** - Right-click a placed chest or barrel to turn it into a reinforced one. Your stuff stays inside. Double chests need two.
 
 **Kiln** - Smelts stone, sand, clay and that kind of thing at twice the speed of a furnace.
 
@@ -40,7 +40,7 @@ Cool and useful vanilla plus stuff and things.
 
 **Emerald tools and armor, including horse armor** - Sits between iron and diamond.
 
-**Horse and nautilus armor** - Craft them instead of hoping for a chest to have one. 
+**Horse and nautilus armor** - Craft them instead of hoping for a chest to have one.
 
 **Paxels** - Pickaxe, axe and shovel in one, with 3x the durability.
 
@@ -48,11 +48,7 @@ Cool and useful vanilla plus stuff and things.
 
 ## Mobs
 
-**Effigies** - Right-click a stripped log with rotten flesh, a bone, gunpowder or a spider eye to carve one. Stack up to four on mossy cobblestone, keep it dark, and mobs start spawning.
-
-**Spawners** - Pick them up with Silk Touch and upgrade them up to 3 times with Dragon's Breath. Right-click one with a comparator and you can switch it off with redstone.
-
-**Reaping** - A new enchantment that gives mobs a chance to drop their spawn egg.
+**Spawners** - Pick them up with a Silk Touch pickaxe, diamond or better, and put them where you want them. The mob inside stays the same.
 
 **Villagers** - They follow you while you're holding an emerald, and you can put them on a lead. Reroll a new villager's trades until you buy something, and lock the ones you want to keep.
 
@@ -67,6 +63,7 @@ Cool and useful vanilla plus stuff and things.
 **Anvil** - No more "Too Expensive!", and renaming always costs 1 level. Right-click a worn one with a Block of Iron to repair it by one stage: damaged to chipped, chipped to normal.
 
 ## Dying
+
 **Your spirit** - When you die, a spirit with your skin stays behind and holds your items, including Curios and Trinkets, plus half your XP. Get close and a soul tether leads you to it, even through walls. Right-click it to get everything back. Only you can see it, and it waits as long as it takes. You can change the XP loss or turn spirits off in the config.
 
 **The way back** - Right-click a lit brazier with ender pearls to go back to where you last died. It costs 1 to 4 pearls depending on the distance, and more if you keep dying. Mobs ignore you for the first 10 seconds, or until you hit something. You can also allow a free trip home in the config.
@@ -97,8 +94,8 @@ Cool and useful vanilla plus stuff and things.
 
 ## Config
 
-You can turn off chests and barrels, hoppers, emerald gear, paxels, obsidian boats, effigies, spawners (with Reaping), the enchanting changes, wall carpets, pickaxe torches, ropes, braziers, tree felling, redstone cogs, redstone clocks, XP banks and washed out spiders. Restart the game after changing one.
+You can turn off chests and barrels, hoppers, emerald gear, paxels, obsidian boats, picking up spawners, the enchanting changes, wall carpets, pickaxe torches, ropes, braziers, tree felling, redstone cogs, redstone clocks, XP banks and washed out spiders. Restart the game after changing one.
 
-Items and blocks you already have stay in your world. Effigies stop spawning, and upgraded spawners go back to vanilla speed until you turn them on again.
+Items and blocks you already have stay in your world.
 
-You can also change the way back after dying, the health bars, fence jumping, ladder speed, Reaping's drop chance, the spawner upgrades, and pretty much everything about the effigies.
+You can also change the way back after dying, the health bars, fence jumping and ladder speed.

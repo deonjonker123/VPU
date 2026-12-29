@@ -4,10 +4,9 @@
   "package": "com.misterd.vpu.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "BaseSpawnerMixin",
+    "AnvilMenuMixin",
     "BoatMixin",
     "CarpetBlockMixin",
-    "CreativeModeTabsMixin",
     "EnchantmentMenuMixin",
     "EntityMixin",
     "GrindstoneMenuMixin",
@@ -22,21 +21,18 @@
     "ServerPlayerMixin",
     "SpawnerBlockMixin",
     "SpiderMixin",
-    "TagLoaderMixin",
-    "VillagerMixin",
-    "SlotAccessor",
-    "AnvilMenuMixin"
+    "VillagerMixin"
   ],
   "client": [
+    "AnvilScreenMixin",
     "EnchantmentScreenMixin",
     "GrindstoneScreenMixin",
     "GuiMixin",
     "HealthBarMixin",
+    "LevelRendererMixin",
     "MerchantScreenMixin",
     "MinecraftMixin",
-    "MouseHandlerMixin",
-    "AnvilScreenMixin",
-    "LevelRendererMixin"
+    "MouseHandlerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

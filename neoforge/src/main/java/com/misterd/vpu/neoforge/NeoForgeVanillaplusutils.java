@@ -8,7 +8,6 @@ import net.blay09.mods.balm.api.Balm;
 import net.blay09.mods.balm.neoforge.NeoForgeLoadContext;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
 import net.neoforged.bus.api.IEventBus;
@@ -39,8 +38,8 @@ public class NeoForgeVanillaplusutils {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VPUBlockEntities.KILN_BE.get(), (kiln, side) -> new SidedInvWrapper(kiln, side));
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VPUBlockEntities.FILTERED_HOPPER_BE.get(), (hopper, side) -> new VanillaHopperItemHandler(hopper));
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VPUBlockEntities.FAST_HOPPER_BE.get(), (hopper, side) -> new VanillaHopperItemHandler(hopper));
-        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VPUBlockEntities.TIERED_BARREL_BE.get(), (barrel, side) -> new InvWrapper(barrel));
-        event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, blockEntity, side) -> new InvWrapper(ChestBlock.getContainer((ChestBlock) state.getBlock(), state, level, pos, true)), VPUBlocks.CHESTS.values().stream().map(chest -> chest.asBlock()).toArray(Block[]::new));
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VPUBlockEntities.REINFORCED_BARREL_BE.get(), (barrel, side) -> new InvWrapper(barrel));
+        event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, blockEntity, side) -> new InvWrapper(ChestBlock.getContainer((ChestBlock) state.getBlock(), state, level, pos, true)), VPUBlocks.REINFORCED_CHEST.asBlock());
     }
 
     private static void modifyComponents(ModifyDefaultComponentsEvent event) {

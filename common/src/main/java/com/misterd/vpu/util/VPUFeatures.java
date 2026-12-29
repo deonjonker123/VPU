@@ -22,9 +22,8 @@ public class VPUFeatures {
         VanillaplusutilsConfig.Features features = config();
         Block block = Block.byItem(item);
 
-        if (item instanceof ChestUpgradeItem || block instanceof TieredChestBlock || block instanceof TieredBarrelBlock) return features.chestsAndBarrels;
+        if (item instanceof ChestUpgradeItem || block instanceof ReinforcedChestBlock || block instanceof ReinforcedBarrelBlock) return features.chestsAndBarrels;
         if (block instanceof FilteredHopperBlock) return features.hoppers;
-        if (block instanceof EffigyBlock) return features.effigies;
         if (block instanceof RopeBlock) return features.ropes;
         if (block instanceof BrazierBlock) return features.braziers;
         if (block instanceof RedstoneCogBlock) return features.redstoneCog;
@@ -39,9 +38,7 @@ public class VPUFeatures {
         VanillaplusutilsConfig.Features features = config();
         return switch (name) {
             case VPUAdvancements.CHEST_UPGRADE -> features.chestsAndBarrels;
-            case VPUAdvancements.EFFIGY -> features.effigies;
-            case VPUAdvancements.REAPING, VPUAdvancements.SPAWNER_PICKUP, VPUAdvancements.SPAWNER_UPGRADE,
-                 VPUAdvancements.SPAWNER_MAX, VPUAdvancements.SPAWNER_REDSTONE -> features.spawners;
+            case VPUAdvancements.SPAWNER_PICKUP -> features.spawners;
             case VPUAdvancements.REROLL_ENCHANTMENTS, VPUAdvancements.CATALYST,
                  VPUAdvancements.EXTRACT_ENCHANTMENT, VPUAdvancements.ANVIL_REPAIR -> features.enchanting;
             default -> true;

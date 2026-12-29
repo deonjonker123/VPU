@@ -2,7 +2,6 @@ package com.misterd.vpu.mixin;
 
 import com.misterd.vpu.event.FenceJump;
 import com.misterd.vpu.event.LadderSpeed;
-import com.misterd.vpu.event.Reaping;
 import com.misterd.vpu.util.DeathTrip;
 import com.misterd.vpu.util.Spirits;
 import net.minecraft.server.level.ServerLevel;
@@ -32,11 +31,6 @@ public abstract class LivingEntityMixin {
     @Inject(method = "dropAllDeathLoot", at = @At("HEAD"))
     private void vpu$leaveSpirit(ServerLevel level, DamageSource source, CallbackInfo ci) {
         if ((Object) this instanceof ServerPlayer player) Spirits.onDeath(player);
-    }
-
-    @Inject(method = "dropFromLootTable", at = @At("TAIL"))
-    private void vpu$dropSpawnEgg(DamageSource source, boolean hitByPlayer, CallbackInfo ci) {
-        Reaping.onDropLoot((LivingEntity) (Object) this, source);
     }
 
     @Inject(method = "canBeSeenAsEnemy", at = @At("HEAD"), cancellable = true)

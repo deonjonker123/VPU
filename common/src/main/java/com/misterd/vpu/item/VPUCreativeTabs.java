@@ -17,8 +17,8 @@ public class VPUCreativeTabs {
                     .title(Component.translatable("creativetab.vpu"))
                     .displayItems((parameters, tab) -> {
                         Consumer<ItemLike> output = hideDisabled(tab);
-                        VPUBlocks.CHESTS.values().forEach(output::accept);
-                        VPUBlocks.BARRELS.values().forEach(output::accept);
+                        output.accept(VPUBlocks.REINFORCED_CHEST);
+                        output.accept(VPUBlocks.REINFORCED_BARREL);
                         output.accept(VPUBlocks.KILN);
                         output.accept(VPUBlocks.FILTERED_HOPPER);
                         output.accept(VPUBlocks.FAST_HOPPER);
@@ -29,7 +29,6 @@ public class VPUCreativeTabs {
                         output.accept(VPUUtilityBlocks.REDSTONE_COG);
                         output.accept(VPUUtilityBlocks.REDSTONE_CLOCK);
                         output.accept(VPUUtilityBlocks.XP_BANK);
-                        VPUBlocks.EFFIGIES.values().forEach(output::accept);
                         output.accept(VPUBlocks.CHARCOAL_BLOCK);
                         output.accept(VPUItems.STONE_PAXEL);
                         output.accept(VPUItems.IRON_PAXEL);
@@ -46,15 +45,12 @@ public class VPUCreativeTabs {
                         output.accept(VPUItems.EMERALD_LEGGINGS);
                         output.accept(VPUItems.EMERALD_BOOTS);
                         output.accept(VPUItems.EMERALD_HORSE_ARMOR);
+                        output.accept(VPUItems.REINFORCED_UPGRADE);
                         output.accept(VPUItems.BUILDERS_TROWEL);
                         output.accept(VPUItems.CRAFTING_TABLE_ON_A_STICK);
                         output.accept(VPUDecorBlocks.ROPE);
                         output.accept(VPUItems.OBSIDIAN_BOAT);
                         output.accept(VPUItems.OBSIDIAN_CHEST_BOAT);
-                        output.accept(VPUItems.IRON_CHEST_UPGRADE);
-                        output.accept(VPUItems.EMERALD_CHEST_UPGRADE);
-                        output.accept(VPUItems.DIAMOND_CHEST_UPGRADE);
-                        output.accept(VPUItems.NETHERITE_CHEST_UPGRADE);
                         output.accept(VPUItems.COAL_BITS);
                         output.accept(VPUItems.CHARCOAL_BITS);
                         VPUCobblemonItems.ITEMS.forEach(output::accept);

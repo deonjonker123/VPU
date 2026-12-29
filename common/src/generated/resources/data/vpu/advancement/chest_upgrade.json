@@ -11,7 +11,7 @@
     },
     "icon": {
       "count": 1,
-      "id": "vpu:iron_chest_upgrade"
+      "id": "vpu:reinforced_upgrade"
     },
     "title": {
       "translate": "advancements.vpu.chest_upgrade.title"

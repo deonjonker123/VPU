@@ -28,9 +28,6 @@
     "fabric-datagen": [
       "com.misterd.vpu.fabric.DataGenerators"
     ],
-    "jade": [
-      "com.misterd.vpu.compat.jade.VPUJadePlugin"
-    ],
     "jei_mod_plugin": [
       "com.misterd.vpu.compat.jei.VPUJeiPlugin"
     ]

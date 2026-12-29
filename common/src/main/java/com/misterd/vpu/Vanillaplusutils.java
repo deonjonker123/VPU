@@ -94,9 +94,7 @@ public class Vanillaplusutils {
         });
 
         ChestUpgradeEvents.register();
-        EffigyEvents.register();
         NameTagEvents.register();
-        SpawnerEvents.register();
         AnvilEvents.register();
         LadderEvents.register();
         HarvestEvents.register();

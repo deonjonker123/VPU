@@ -9,10 +9,8 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
-import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
 
@@ -80,26 +78,9 @@ public class VPURecipeProvider extends FabricRecipeProvider {
                 .define('H', VPUBlocks.FILTERED_HOPPER)
                 .unlockedBy("has_filtered_hopper", has(VPUBlocks.FILTERED_HOPPER)).save(output);
 
-        storage(VPUBlocks.IRON_CHEST, Items.CHEST, Items.IRON_INGOT, output);
-        storage(VPUBlocks.EMERALD_CHEST, VPUBlocks.IRON_CHEST, Items.EMERALD, output);
-        storage(VPUBlocks.DIAMOND_CHEST, VPUBlocks.EMERALD_CHEST, Items.DIAMOND, output);
-        netheriteSmithing(output, VPUBlocks.DIAMOND_CHEST.asItem(), RecipeCategory.DECORATIONS, VPUBlocks.NETHERITE_CHEST.asItem());
-
-        storage(VPUBlocks.IRON_BARREL, Items.BARREL, Items.IRON_INGOT, output);
-        storage(VPUBlocks.EMERALD_BARREL, VPUBlocks.IRON_BARREL, Items.EMERALD, output);
-        storage(VPUBlocks.DIAMOND_BARREL, VPUBlocks.EMERALD_BARREL, Items.DIAMOND, output);
-        netheriteSmithing(output, VPUBlocks.DIAMOND_BARREL.asItem(), RecipeCategory.DECORATIONS, VPUBlocks.NETHERITE_BARREL.asItem());
-
-        chestUpgrade(VPUItems.IRON_CHEST_UPGRADE, Items.IRON_INGOT, output);
-        chestUpgrade(VPUItems.EMERALD_CHEST_UPGRADE, Items.EMERALD, output);
-        chestUpgrade(VPUItems.DIAMOND_CHEST_UPGRADE, Items.DIAMOND, output);
-        SmithingTransformRecipeBuilder.smithing(
-                        Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE),
-                        Ingredient.of(ItemTags.PLANKS),
-                        Ingredient.of(Items.NETHERITE_INGOT),
-                        RecipeCategory.MISC, VPUItems.NETHERITE_CHEST_UPGRADE.asItem())
-                .unlocks("has_netherite_ingot", has(Items.NETHERITE_INGOT))
-                .save(output, Vanillaplusutils.id("netherite_chest_upgrade_smithing"));
+        storage(VPUBlocks.REINFORCED_CHEST, Items.CHEST, Items.IRON_INGOT, output);
+        storage(VPUBlocks.REINFORCED_BARREL, Items.BARREL, Items.IRON_INGOT, output);
+        chestUpgrade(VPUItems.REINFORCED_UPGRADE, Items.IRON_INGOT, output);
 
         sconce(VPUBlocks.SCONCE, Items.IRON_INGOT, output);
         sconce(VPUBlocks.COPPER_SCONCES.get(WeatherState.UNAFFECTED), Items.COPPER_INGOT, output);

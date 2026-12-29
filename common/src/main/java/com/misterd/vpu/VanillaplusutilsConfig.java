@@ -1,10 +1,8 @@
 package com.misterd.vpu;
 
-import com.misterd.vpu.client.HealthBars;
 import net.blay09.mods.balm.api.config.reflection.Comment;
 import net.blay09.mods.balm.api.config.reflection.Config;
 import net.blay09.mods.balm.api.config.reflection.Synced;
-import net.minecraft.util.Mth;
 
 @Config(Vanillaplusutils.MOD_ID)
 public class VanillaplusutilsConfig {
@@ -20,25 +18,11 @@ public class VanillaplusutilsConfig {
     @Comment("How much faster players climb up and down ladders, in percent. 0 is vanilla speed")
     public int ladderSpeedPercent = 100;
 
-    @Comment("Chance per level of Reaping to drop the killed mob's spawn egg, in percent (0 - 100)")
-    public int reapingPercentPerLevel = 1;
-
-    public Effigies effigies = new Effigies();
-
     @Comment("Health bars over mobs that were just hurt. Always off when Neat is installed")
     public HealthBars healthBars = new HealthBars();
 
     @Comment("Going back to where you last died, by using ender pearls on a lit brazier")
     public DeathTripSettings deathTrip = new DeathTripSettings();
-
-    @Comment("Spawners upgraded once with Dragon's Breath")
-    public SpawnerLevel1 spawnerLevel1 = new SpawnerLevel1();
-
-    @Comment("Spawners upgraded twice with Dragon's Breath")
-    public SpawnerLevel2 spawnerLevel2 = new SpawnerLevel2();
-
-    @Comment("Spawners upgraded three times with Dragon's Breath")
-    public SpawnerLevel3 spawnerLevel3 = new SpawnerLevel3();
 
     public static class HealthBars {
         @Comment("Shows a health bar over mobs that were just hurt")
@@ -97,7 +81,7 @@ public class VanillaplusutilsConfig {
 
     public static class Features {
         @Synced
-        @Comment("Iron, emerald, diamond and netherite chests and barrels, and the chest upgrades")
+        @Comment("Reinforced chests and barrels, and the upgrade")
         public boolean chestsAndBarrels = true;
 
         @Synced
@@ -117,11 +101,7 @@ public class VanillaplusutilsConfig {
         public boolean obsidianBoats = true;
 
         @Synced
-        @Comment("Carving effigies and the mobs they spawn")
-        public boolean effigies = true;
-
-        @Synced
-        @Comment("Picking up and upgrading spawners, and the Reaping enchantment")
+        @Comment("Picking up spawners with Silk Touch")
         public boolean spawners = true;
 
         @Synced
@@ -163,111 +143,5 @@ public class VanillaplusutilsConfig {
         @Synced
         @Comment("Stops spiders from climbing while they're in water or hanging over it")
         public boolean washedOutSpiders = true;
-    }
-
-    public static class Effigies {
-        @Comment("Width, height and depth of the spawn area around the pole's base, in blocks")
-        public int spawnAreaSize = 9;
-
-        @Comment("Radius in which existing mobs count towards the cap, in blocks")
-        public int mobCapRadius = 32;
-
-        @Comment("How many of its mobs an effigy allows within the cap radius")
-        public int mobCap = 12;
-
-        @Synced
-        @Comment("How many effigies work on one pole")
-        public int maxEffigiesPerPole = 4;
-
-        @Comment("Minimum distance between two poles, in blocks. Poles closer than this stop working")
-        public int minPoleDistance = 3;
-
-        @Comment("How close a player has to be for the pole to work, in blocks")
-        public int playerRange = 32;
-
-        @Comment("Ticks between spawn attempts")
-        public int ticksBetweenSpawns = 60;
-
-        @Synced
-        @Comment("Chance for a zombie effigy to spawn a husk in deserts and badlands, in percent (0 - 100)")
-        public int huskPercent = 30;
-
-        @Synced
-        @Comment("Chance for a skeleton effigy to spawn a stray in snowy biomes, in percent (0 - 100)")
-        public int strayPercent = 30;
-
-        @Synced
-        @Comment("Chance for a skeleton effigy to spawn a bogged in swamps, in percent (0 - 100)")
-        public int boggedPercent = 30;
-    }
-
-    public abstract static class SpawnerLevel {
-        private static final int MAX_DELAY_SECONDS = 1600;
-
-        @Synced
-        @Comment("Shortest time between spawns, in seconds")
-        public int minDelay;
-
-        @Synced
-        @Comment("Longest time between spawns, in seconds")
-        public int maxDelay;
-
-        @Synced
-        @Comment("How close a player has to be for the spawner to work, in blocks")
-        public int playerRange;
-
-        @Synced
-        @Comment("The spawner stops when this many of its mobs are nearby")
-        public int mobLimit;
-
-        @Synced
-        @Comment("How many mobs it tries to spawn at a time. Vanilla is 4")
-        public int mobsPerSpawn;
-
-        protected SpawnerLevel(int minDelay, int maxDelay, int playerRange, int mobLimit, int mobsPerSpawn) {
-            this.minDelay = minDelay;
-            this.maxDelay = maxDelay;
-            this.playerRange = playerRange;
-            this.mobLimit = mobLimit;
-            this.mobsPerSpawn = mobsPerSpawn;
-        }
-
-        public int getMinDelay() {
-            return Mth.clamp(minDelay, 1, MAX_DELAY_SECONDS);
-        }
-
-        public int getMaxDelay() {
-            return Mth.clamp(maxDelay, getMinDelay(), MAX_DELAY_SECONDS);
-        }
-
-        public int getPlayerRange() {
-            return Math.max(playerRange, 1);
-        }
-
-        public int getMobLimit() {
-            return Math.max(mobLimit, 1);
-        }
-
-        public int getMobsPerSpawn() {
-            return Math.max(mobsPerSpawn, 1);
-        }
-    }
-
-    public static class SpawnerLevel1 extends SpawnerLevel {
-        public SpawnerLevel1() {
-            super(8, 30, 20, 8, 4);
-        }
-    }
-
-    public static class SpawnerLevel2 extends SpawnerLevel {
-        public SpawnerLevel2() {
-            super(5, 20, 24, 12, 6);
-        }
-    }
-
-    public static class SpawnerLevel3 extends SpawnerLevel {
-        public SpawnerLevel3() {
-            super(4, 10, 32, 16, 8);
-        }
     }
 }

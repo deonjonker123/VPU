@@ -18,15 +18,11 @@ public class VPUBlockEntities {
     public static final Supplier<BlockEntityType<FastHopperBlockEntity>> FAST_HOPPER_BE =
             Vanillaplusutils.blockEntityTypes.register("fast_hopper_be", FastHopperBlockEntity::new, VPUBlocks.FAST_HOPPER).asSupplier();
 
-    public static final Supplier<BlockEntityType<TieredChestBlockEntity>> TIERED_CHEST_BE =
-            Vanillaplusutils.blockEntityTypes.register("tiered_chest_be", TieredChestBlockEntity::new, VPUBlocks.CHESTS.values()).asSupplier();
+    public static final Supplier<BlockEntityType<ReinforcedChestBlockEntity>> REINFORCED_CHEST_BE =
+            Vanillaplusutils.blockEntityTypes.register("reinforced_chest_be", ReinforcedChestBlockEntity::new, VPUBlocks.REINFORCED_CHEST).asSupplier();
 
-    public static final Supplier<BlockEntityType<TieredBarrelBlockEntity>> TIERED_BARREL_BE =
-            Vanillaplusutils.blockEntityTypes.register("tiered_barrel_be", TieredBarrelBlockEntity::new, VPUBlocks.BARRELS.values()).asSupplier();
-
-    public static final Supplier<BlockEntityType<EffigyBlockEntity>> EFFIGY_BE =
-            Vanillaplusutils.blockEntityTypes.register("effigy_be", EffigyBlockEntity::new,
-                    VPUBlocks.ZOMBIE_EFFIGY, VPUBlocks.SKELETON_EFFIGY, VPUBlocks.CREEPER_EFFIGY, VPUBlocks.SPIDER_EFFIGY).asSupplier();
+    public static final Supplier<BlockEntityType<ReinforcedBarrelBlockEntity>> REINFORCED_BARREL_BE =
+            Vanillaplusutils.blockEntityTypes.register("reinforced_barrel_be", ReinforcedBarrelBlockEntity::new, VPUBlocks.REINFORCED_BARREL).asSupplier();
 
     public static final Supplier<BlockEntityType<XpBankBlockEntity>> XP_BANK_BE =
             Vanillaplusutils.blockEntityTypes.register("xp_bank_be", XpBankBlockEntity::new, VPUUtilityBlocks.XP_BANK).asSupplier();

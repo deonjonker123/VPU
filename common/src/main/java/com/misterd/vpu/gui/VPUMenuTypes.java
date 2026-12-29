@@ -2,7 +2,7 @@ package com.misterd.vpu.gui;
 
 import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.gui.custom.FilteredHopperMenu;
-import com.misterd.vpu.gui.custom.TieredChestMenu;
+import com.misterd.vpu.gui.custom.ReinforcedChestMenu;
 import net.blay09.mods.balm.api.menu.BalmMenuFactory;
 import net.minecraft.core.Holder;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -26,11 +26,11 @@ public class VPUMenuTypes {
                 }
             }).asHolder();
 
-    public static final Holder<MenuType<TieredChestMenu>> TIERED_CHEST_MENU =
-            Vanillaplusutils.menuTypes.register("tiered_chest_menu", new BalmMenuFactory<TieredChestMenu, Integer>() {
+    public static final Holder<MenuType<ReinforcedChestMenu>> REINFORCED_CHEST_MENU =
+            Vanillaplusutils.menuTypes.register("reinforced_chest_menu", new BalmMenuFactory<ReinforcedChestMenu, Integer>() {
                 @Override
-                public TieredChestMenu create(int containerId, Inventory inventory, Integer rows) {
-                    return new TieredChestMenu(containerId, inventory, rows);
+                public ReinforcedChestMenu create(int containerId, Inventory inventory, Integer slotCount) {
+                    return new ReinforcedChestMenu(containerId, inventory, slotCount);
                 }
 
                 @Override

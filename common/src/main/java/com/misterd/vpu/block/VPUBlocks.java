@@ -2,10 +2,7 @@ package com.misterd.vpu.block;
 
 import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.block.custom.*;
-import com.misterd.vpu.util.ChestTier;
-import com.misterd.vpu.util.EffigyType;
 import net.blay09.mods.balm.world.level.block.DeferredBlock;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
@@ -24,9 +21,6 @@ public class VPUBlocks {
     public static final Map<DeferredBlock, Block> WOOD_VERTICAL_SLABS = new LinkedHashMap<>();
     public static final Map<DeferredBlock, Block> STONE_VERTICAL_SLABS = new LinkedHashMap<>();
     public static final Map<DeferredBlock, Block> WOOD_WALLS = new LinkedHashMap<>();
-    public static final Map<EffigyType, DeferredBlock> EFFIGIES = new LinkedHashMap<>();
-    public static final Map<ChestTier, DeferredBlock> CHESTS = new LinkedHashMap<>();
-    public static final Map<ChestTier, DeferredBlock> BARRELS = new LinkedHashMap<>();
 
     public static final DeferredBlock CHARCOAL_BLOCK = registerBlock("charcoal_block",
             p -> new Block(p.strength(3F, 6F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
@@ -47,20 +41,11 @@ public class VPUBlocks {
     public static final DeferredBlock FAST_HOPPER = registerBlock("fast_hopper",
             p -> new FastHopperBlock(p.strength(3F, 4.8F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion()));
 
-    public static final DeferredBlock IRON_CHEST = registerChest(ChestTier.IRON, 6F, SoundType.METAL, p -> p);
-    public static final DeferredBlock EMERALD_CHEST = registerChest(ChestTier.EMERALD, 6F, SoundType.METAL, p -> p);
-    public static final DeferredBlock DIAMOND_CHEST = registerChest(ChestTier.DIAMOND, 6F, SoundType.METAL, p -> p);
-    public static final DeferredBlock NETHERITE_CHEST = registerChest(ChestTier.NETHERITE, 1200F, SoundType.NETHERITE_BLOCK, p -> p.fireResistant());
+    public static final DeferredBlock REINFORCED_CHEST = registerBlock("reinforced_chest",
+            p -> new ReinforcedChestBlock(p.strength(2.5F, 6F).sound(SoundType.METAL)));
 
-    public static final DeferredBlock IRON_BARREL = registerBarrel(ChestTier.IRON, 6F, SoundType.METAL, p -> p);
-    public static final DeferredBlock EMERALD_BARREL = registerBarrel(ChestTier.EMERALD, 6F, SoundType.METAL, p -> p);
-    public static final DeferredBlock DIAMOND_BARREL = registerBarrel(ChestTier.DIAMOND, 6F, SoundType.METAL, p -> p);
-    public static final DeferredBlock NETHERITE_BARREL = registerBarrel(ChestTier.NETHERITE, 1200F, SoundType.NETHERITE_BLOCK, p -> p.fireResistant());
-
-    public static final DeferredBlock ZOMBIE_EFFIGY = registerEffigy("zombie_effigy", EffigyType.ZOMBIE);
-    public static final DeferredBlock SKELETON_EFFIGY = registerEffigy("skeleton_effigy", EffigyType.SKELETON);
-    public static final DeferredBlock CREEPER_EFFIGY = registerEffigy("creeper_effigy", EffigyType.CREEPER);
-    public static final DeferredBlock SPIDER_EFFIGY = registerEffigy("spider_effigy", EffigyType.SPIDER);
+    public static final DeferredBlock REINFORCED_BARREL = registerBlock("reinforced_barrel",
+            p -> new ReinforcedBarrelBlock(p.strength(2.5F, 6F).sound(SoundType.METAL)));
 
     public static final DeferredBlock ACACIA_VERTICAL_SLAB = registerVerticalSlab("acacia_vertical_slab", Blocks.ACACIA_PLANKS, WOOD_VERTICAL_SLABS);
     public static final DeferredBlock BAMBOO_VERTICAL_SLAB = registerVerticalSlab("bamboo_vertical_slab", Blocks.BAMBOO_PLANKS, WOOD_VERTICAL_SLABS);
@@ -139,29 +124,6 @@ public class VPUBlocks {
                     p -> factory.apply(state, p.strength(2F, 6F).sound(SoundType.COPPER).noOcclusion().pushReaction(PushReaction.DESTROY))));
         }
         return sconces;
-    }
-
-    private static DeferredBlock registerChest(ChestTier tier, float resistance, SoundType sound, Function<Item.Properties, Item.Properties> itemProperties) {
-        DeferredBlock chest = Vanillaplusutils.blocks.register(tier.getName() + "_chest",
-                        p -> new TieredChestBlock(tier, p.strength(2.5F, resistance).sound(sound)), p -> p)
-                .withDefaultItem(itemProperties).asDeferredBlock();
-        CHESTS.put(tier, chest);
-        return chest;
-    }
-
-    private static DeferredBlock registerBarrel(ChestTier tier, float resistance, SoundType sound, Function<Item.Properties, Item.Properties> itemProperties) {
-        DeferredBlock barrel = Vanillaplusutils.blocks.register(tier.getName() + "_barrel",
-                        p -> new TieredBarrelBlock(tier, p.strength(2.5F, resistance).sound(sound)), p -> p)
-                .withDefaultItem(itemProperties).asDeferredBlock();
-        BARRELS.put(tier, barrel);
-        return barrel;
-    }
-
-    private static DeferredBlock registerEffigy(String name, EffigyType type) {
-        DeferredBlock effigy = registerBlock(name, p -> new EffigyBlock(type, p.strength(2F).sound(SoundType.WOOD).noOcclusion()
-                .isValidSpawn((state, level, pos, mob) -> false)));
-        EFFIGIES.put(type, effigy);
-        return effigy;
     }
 
     private static DeferredBlock registerVerticalSlab(String name, Block fullBlock, Map<DeferredBlock, Block> slabs) {
