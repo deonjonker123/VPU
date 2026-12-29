@@ -85,6 +85,7 @@ Cool and useful vanilla plus stuff and things.
 - Slim health bars over mobs you or your pets just hurt. Bosses don't get one, and they stay off if you have Neat
 - Chop a tree with an axe or paxel and the whole thing comes down, leaves included. Sneak to cut just one log
 - Spiders can't climb while they're in water or hanging up to 4 blocks above it, so they can't dodge your mob farm
+- Skip the planks: craft chests, hoppers, sticks, ladders, trapdoors, slabs, vertical slabs, walls and posts straight from logs. You get the same amount as you would with planks
 
 ## Works with
 
