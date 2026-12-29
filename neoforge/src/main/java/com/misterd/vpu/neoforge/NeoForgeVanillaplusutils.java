@@ -64,6 +64,10 @@ public class NeoForgeVanillaplusutils {
         event.modify(Items.POTION, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 16));
         event.modify(Items.SPLASH_POTION, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 16));
         event.modify(Items.LINGERING_POTION, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 16));
+        event.modify(Items.WATER_BUCKET, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 16));
+        event.modify(Items.LAVA_BUCKET, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 16));
+        event.modify(Items.MILK_BUCKET, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 16));
+        event.modify(Items.POWDER_SNOW_BUCKET, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 16));
     }
 
     private static void removeSpawnerExperience(BlockDropsEvent event) {

@@ -74,7 +74,7 @@ Cool and useful vanilla plus stuff and things.
 
 - Jump over fences and walls
 - Right-click a name tag to name it, no anvil needed
-- Potions stack to 16
+- Potions, empty shulker boxes, and water, lava, milk and powder snow buckets stack to 16
 - Coal and charcoal bits that smelt one item each
 - Block of Charcoal
 - Crafting table on a stick with a dedicated curious/trinkets slot
