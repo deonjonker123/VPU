@@ -3,11 +3,16 @@ package com.misterd.vpu.neoforge;
 import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.block.VPUBlocks;
 import com.misterd.vpu.blockentity.VPUBlockEntities;
+import com.misterd.vpu.util.ElytraSlot;
 import com.misterd.vpu.util.ShulkerBoxInteractions;
 import com.misterd.vpu.util.VPUFuels;
 import net.blay09.mods.balm.api.Balm;
 import net.blay09.mods.balm.neoforge.NeoForgeLoadContext;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.repository.Pack;
+import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
@@ -17,6 +22,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.items.VanillaHopperItemHandler;
@@ -35,7 +41,14 @@ public class NeoForgeVanillaplusutils {
         });
         modEventBus.addListener(RegisterCapabilitiesEvent.class, NeoForgeVanillaplusutils::registerCapabilities);
         modEventBus.addListener(ModifyDefaultComponentsEvent.class, NeoForgeVanillaplusutils::modifyComponents);
+        modEventBus.addListener(AddPackFindersEvent.class, NeoForgeVanillaplusutils::registerElytraSlot);
         NeoForge.EVENT_BUS.addListener(BlockDropsEvent.class, NeoForgeVanillaplusutils::removeSpawnerExperience);
+    }
+
+    private static void registerElytraSlot(AddPackFindersEvent event) {
+        if (event.getPackType() != PackType.SERVER_DATA || !ElytraSlot.isActive()) return;
+        event.addPackFinders(Vanillaplusutils.id("resourcepacks/" + ElytraSlot.PACK), PackType.SERVER_DATA,
+                Component.translatable("pack.vpu.elytra_slot"), PackSource.BUILT_IN, true, Pack.Position.TOP);
     }
 
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {

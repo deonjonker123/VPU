@@ -101,6 +101,10 @@ public class VanillaplusutilsConfig {
         public boolean obsidianBoats = true;
 
         @Synced
+        @Comment("An elytra slot, so you can fly with a chestplate on. Needs Trinkets or Curios. Always off when another elytra slot mod is installed")
+        public boolean elytraSlot = true;
+
+        @Synced
         @Comment("Picking up spawners with Silk Touch")
         public boolean spawners = true;
 

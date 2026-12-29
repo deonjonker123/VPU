@@ -420,6 +420,9 @@
 
   "curios.identifier.crafting_stick": "Crafting Stick",
   "trinkets.slot.vpu.crafting_stick": "Crafting Stick",
+  "curios.identifier.elytra": "Elytra",
+  "trinkets.slot.chest.elytra": "Elytra",
+  "pack.vpu.elytra_slot": "Vanilla+ Utils Elytra Slot",
 
   "advancements.vpu.root.title": "Vanilla Plus Utils",
   "advancements.vpu.root.description": "Cool and useful vanilla plus stuff and things",
@@ -464,6 +467,8 @@
   "config.vpu.features.paxels.tooltip": "The emerald paxel also needs emerald gear",
   "config.vpu.features.obsidianBoats": "Obsidian Boats",
   "config.vpu.features.obsidianBoats.tooltip": "Obsidian boat and obsidian chest boat",
+  "config.vpu.features.elytraSlot": "Elytra Slot",
+  "config.vpu.features.elytraSlot.tooltip": "Lets you fly with a chestplate on. Needs Trinkets or Curios. Always off when another elytra slot mod is installed",
   "config.vpu.features.spawners": "Spawners",
   "config.vpu.features.spawners.tooltip": "Picking up spawners with Silk Touch",
   "config.vpu.features.enchanting": "Enchanting",

@@ -78,6 +78,7 @@ Cool and useful vanilla plus stuff and things.
 - Coal and charcoal bits that smelt one item each
 - Block of Charcoal
 - Crafting table on a stick with a dedicated curious/trinkets slot
+- Elytra slot, so you can fly with a chestplate on. Needs Trinkets (Fabric) or Curios (NeoForge), and stays off if you have another elytra slot mod
 - Right-click a ladder with a ladder to extend it. Look up to add to the top, look down to add to the bottom. Climb up and down ladders faster
 - Right-click crops with a hoe to harvest and replant a 3x3. Sneak to harvest just the one
 - Right-click the side of a block with a carpet to hang it on the wall
@@ -97,7 +98,7 @@ Cool and useful vanilla plus stuff and things.
 
 ## Config
 
-You can turn off chests and barrels, hoppers, emerald gear, paxels, obsidian boats, picking up spawners, the enchanting changes, wall carpets, pickaxe torches, ropes, braziers, tree felling, redstone cogs, redstone clocks, XP banks and washed out spiders. Restart the game after changing one.
+You can turn off chests and barrels, hoppers, emerald gear, paxels, obsidian boats, the elytra slot, picking up spawners, the enchanting changes, wall carpets, pickaxe torches, ropes, braziers, tree felling, redstone cogs, redstone clocks, XP banks and washed out spiders. Restart the game after changing one.
 
 Items and blocks you already have stay in your world.
 

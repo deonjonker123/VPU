@@ -7,6 +7,7 @@ import com.misterd.vpu.block.VPUCopperBlocks.CopperSlab;
 import com.misterd.vpu.block.VPUDecorBlocks;
 import com.misterd.vpu.block.VPUPostBlocks;
 import com.misterd.vpu.block.VPUPostBlocks.CopperPost;
+import com.misterd.vpu.util.ElytraSlot;
 import com.misterd.vpu.util.ShulkerBoxInteractions;
 import com.misterd.vpu.util.VPUFuels;
 import net.blay09.mods.balm.api.Balm;
@@ -15,7 +16,12 @@ import net.blay09.mods.balm.world.level.block.DeferredBlock;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.fabricmc.fabric.api.registry.OxidizableBlocksRegistry;
+import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
+import net.fabricmc.fabric.api.resource.ResourcePackActivationType;
+import net.fabricmc.loader.api.FabricLoader;
+import net.fabricmc.loader.api.ModContainer;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
 
@@ -34,7 +40,15 @@ public class FabricVanillaplusutils implements ModInitializer {
         registerCopperSlabs(VPUCopperBlocks.CUT_COPPER_VERTICAL_SLABS);
         registerCopperPosts(VPUPostBlocks.COPPER_POSTS);
         registerCopperPosts(VPUPostBlocks.CUT_COPPER_POSTS);
+        registerElytraSlot();
         DefaultItemComponentEvents.MODIFY.register(FabricVanillaplusutils::modifyComponents);
+    }
+
+    private static void registerElytraSlot() {
+        if (!ElytraSlot.isActive()) return;
+        ModContainer mod = FabricLoader.getInstance().getModContainer(Vanillaplusutils.MOD_ID).orElseThrow();
+        ResourceManagerHelper.registerBuiltinResourcePack(Vanillaplusutils.id(ElytraSlot.PACK), mod,
+                Component.translatable("pack.vpu.elytra_slot"), ResourcePackActivationType.ALWAYS_ENABLED);
     }
 
     private static void registerCopperBlocks(Map<WeatherState, DeferredBlock> blocks, Map<WeatherState, DeferredBlock> waxedBlocks) {

@@ -1,0 +1,6 @@
+{
+  "order": 85,
+  "size": 1,
+  "icon": "vpu:slot/elytra_slot",
+  "validators": ["curios:tag"]
+}
