@@ -15,7 +15,6 @@
   "item.vpu.builders_trowel": "Builder's Trowel",
   "item.vpu.crafting_table_on_a_stick": "Crafting Table on a Stick",
   "item.vpu.reinforced_upgrade": "Reinforced Upgrade",
-  "item.vpu.berryfinder": "Berry Finder",
 
   "item.vpu.stone_paxel": "Stone Paxel",
   "item.vpu.iron_paxel": "Iron Paxel",
@@ -39,6 +38,8 @@
 
   "item.vpu.obsidian_boat": "Obsidian Boat",
   "item.vpu.obsidian_chest_boat": "Obsidian Chest Boat",
+
+  "item.vpu.berry_compass": "Berry Compass",
 
   "entity.vpu.obsidian_boat": "Obsidian Boat",
   "entity.vpu.obsidian_chest_boat": "Obsidian Chest Boat",
@@ -370,8 +371,13 @@
   "tooltip.vpu.catalyst.wrong_item": "Doesn't work on this item",
 
   "tooltip.vpu.chest_upgrade": "%s → %s",
-  "tooltip.vpu.berryfinder": "Rename to a berry, then right-click to find it",
   "tooltip.vpu.xp_bank": "%s (%s)",
+
+  "tooltip.vpu.berry_compass.unnamed": "Rename it to a berry in an anvil",
+  "tooltip.vpu.berry_compass.unknown": "That isn't a berry",
+  "tooltip.vpu.berry_compass.found": "Pointing to: %s",
+  "tooltip.vpu.berry_compass.not_found": "No %s nearby",
+  "tooltip.vpu.berry_compass.disabled": "Turned off in the config",
 
   "message.vpu.builders_trowel.length": "Row length: %s",
   "message.vpu.builders_trowel.locked": "Slot %s locked",
@@ -380,11 +386,6 @@
   "message.vpu.builders_trowel.undo_empty": "Nothing to undo",
   "message.vpu.builders_trowel.undo_far": "Too far away to undo",
   "message.vpu.builders_trowel.undo_changed": "Those blocks have changed",
-
-  "message.vpu.berryfinder.unnamed": "Rename the Berry Finder to a berry first",
-  "message.vpu.berryfinder.unknown": "\"%s\" isn't a known berry",
-  "message.vpu.berryfinder.not_found": "No %s found in loaded chunks within %s blocks",
-  "message.vpu.berryfinder.found": "%s found at %s, %s, %s (%s blocks away)",
 
   "message.vpu.death_trip.none": "You have no death to go back to",
   "message.vpu.death_trip.cost": "Hold %s × %s to go back to where you died",
@@ -530,5 +531,8 @@
   "config.vpu.deathTrip.tripHome": "Allow Trip Home",
   "config.vpu.deathTrip.tripHome.tooltip": "Lets players go back to the brazier afterwards, for free",
   "config.vpu.deathTrip.tripHomeMinutes": "Trip Home Time",
-  "config.vpu.deathTrip.tripHomeMinutes.tooltip": "How long players have to go home, in minutes"
+  "config.vpu.deathTrip.tripHomeMinutes.tooltip": "How long players have to go home, in minutes",
+
+  "config.vpu.features.berryCompass": "Berry Compass",
+  "config.vpu.features.berryCompass.tooltip": "A compass that points to the Cobblemon berry you name it after. Needs Cobblemon"
 }

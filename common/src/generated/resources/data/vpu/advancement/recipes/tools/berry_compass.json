@@ -21,7 +21,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:berryfinder"
+        "recipe": "vpu:berry_compass"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -40,7 +40,7 @@
   ],
   "rewards": {
     "recipes": [
-      "vpu:berryfinder"
+      "vpu:berry_compass"
     ]
   }
 }

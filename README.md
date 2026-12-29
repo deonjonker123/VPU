@@ -90,7 +90,7 @@ Cool and useful vanilla plus stuff and things.
 
 ## Works with
 
-**Cobblemon** (1.7 or newer) - Slabs and walls for its blocks, plus a Berry Finder. Name it after a berry, right-click, and it tells you where the nearest one is.
+**Cobblemon** (1.7 or newer) - Slabs and walls for its blocks, plus a Berry Compass. Rename it to a berry and it points to the nearest one. It's off by default, so turn it on in the config first.
 
 **Vanilla Backport** (1.2 or newer) - Vertical slabs for pale oak, poplar, sulfur, cinnabar, wool and concrete, plus pale oak and poplar walls. Also adds an emerald spear, emerald nautilus armor, and recipes for copper horse armor and the other nautilus armors.
 
@@ -99,6 +99,8 @@ Cool and useful vanilla plus stuff and things.
 ## Config
 
 You can turn off chests and barrels, hoppers, emerald gear, paxels, obsidian boats, the elytra slot, picking up spawners, the enchanting changes, wall carpets, pickaxe torches, ropes, braziers, tree felling, redstone cogs, redstone clocks, XP banks and washed out spiders. Restart the game after changing one.
+
+The Berry Compass is the only one that starts off.
 
 Items and blocks you already have stay in your world.
 

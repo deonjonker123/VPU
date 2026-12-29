@@ -147,5 +147,9 @@ public class VanillaplusutilsConfig {
         @Synced
         @Comment("Stops spiders from climbing while they're in water or hanging over it")
         public boolean washedOutSpiders = true;
+
+        @Synced
+        @Comment("A compass that points to the Cobblemon berry you name it after. Needs Cobblemon")
+        public boolean berryCompass = false;
     }
 }

@@ -4,6 +4,7 @@ import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.VanillaplusutilsConfig;
 import com.misterd.vpu.advancement.VPUAdvancements;
 import com.misterd.vpu.block.custom.*;
+import com.misterd.vpu.item.custom.BerryCompassItem;
 import com.misterd.vpu.item.custom.ChestUpgradeItem;
 import com.misterd.vpu.item.custom.ObsidianBoatItem;
 import com.misterd.vpu.item.custom.PaxelItem;
@@ -31,6 +32,7 @@ public class VPUFeatures {
         if (block instanceof RedstoneClockBlock) return features.redstoneClock;
         if (block instanceof XpBankBlock) return features.xpBank;
         if (item instanceof ObsidianBoatItem) return features.obsidianBoats;
+        if (item instanceof BerryCompassItem) return features.berryCompass;
         if (item instanceof PaxelItem && !features.paxels) return false;
         return features.emeraldGear || !isEmeraldGear(item);
     }
