@@ -133,6 +133,10 @@ public class VanillaplusutilsConfig {
         public boolean treeFelling = true;
 
         @Synced
+        @Comment("Clearing wild grass or flowers in an area with a hoe")
+        public boolean mowing = true;
+
+        @Synced
         @Comment("Redstone cogs, which pass a signal on to every other side")
         public boolean redstoneCog = true;
 

@@ -488,6 +488,8 @@
   "config.vpu.features.braziers.tooltip": "Iron and copper braziers",
   "config.vpu.features.treeFelling": "Tree Felling",
   "config.vpu.features.treeFelling.tooltip": "Chopping down whole trees with an axe or paxel",
+  "config.vpu.features.mowing": "Mowing",
+  "config.vpu.features.mowing.tooltip": "Clearing wild grass or flowers in an area with a hoe",
   "config.vpu.features.redstoneCog": "Redstone Cog",
   "config.vpu.features.redstoneCog.tooltip": "Passes a redstone signal on to every other side",
   "config.vpu.features.redstoneClock": "Redstone Clock",

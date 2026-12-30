@@ -6,7 +6,9 @@ import com.misterd.vpu.tag.VPUBlockTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.WoolCarpetBlock;
 
 import java.util.List;
@@ -33,9 +35,27 @@ public class VPUBlockTagsProvider extends FabricTagProvider.BlockTagProvider {
         VPUShulkerBlocks.REINFORCED_SHULKER_BOXES.keySet().forEach(box -> shulkerBoxes.add(box.asBlock()));
     }
 
+    private void addMowingTags() {
+        var brush = getOrCreateTagBuilder(VPUBlockTags.MOWABLE_BRUSH);
+        brush.add(Blocks.SHORT_GRASS, Blocks.TALL_GRASS, Blocks.FERN, Blocks.LARGE_FERN, Blocks.DEAD_BUSH);
+        for (String plant : List.of("bush", "firefly_bush", "red_shrub", "short_dry_grass", "tall_dry_grass", "leaf_litter")) {
+            brush.addOptional(ResourceLocation.withDefaultNamespace(plant));
+        }
+
+        var flowers = getOrCreateTagBuilder(VPUBlockTags.MOWABLE_FLOWERS);
+        flowers.add(Blocks.DANDELION, Blocks.POPPY, Blocks.BLUE_ORCHID, Blocks.ALLIUM, Blocks.AZURE_BLUET);
+        flowers.add(Blocks.RED_TULIP, Blocks.ORANGE_TULIP, Blocks.WHITE_TULIP, Blocks.PINK_TULIP);
+        flowers.add(Blocks.OXEYE_DAISY, Blocks.CORNFLOWER, Blocks.LILY_OF_THE_VALLEY, Blocks.PINK_PETALS);
+        flowers.add(Blocks.SUNFLOWER, Blocks.LILAC, Blocks.ROSE_BUSH, Blocks.PEONY);
+        for (String flower : List.of("wildflowers", "open_eyeblossom", "closed_eyeblossom")) {
+            flowers.addOptional(ResourceLocation.withDefaultNamespace(flower));
+        }
+    }
+
     @Override
     protected void addTags(HolderLookup.Provider provider) {
         addDecorTags();
+        addMowingTags();
         var axe = getOrCreateTagBuilder(BlockTags.MINEABLE_WITH_AXE);
         VPUBlocks.WOOD_VERTICAL_SLABS.keySet().forEach(slab -> axe.add(slab.asBlock()));
         VPUPostBlocks.WOOD_POSTS.keySet().forEach(post -> axe.add(post.asBlock()));
