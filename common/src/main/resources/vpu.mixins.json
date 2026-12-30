@@ -17,6 +17,7 @@
     "ItemStackMixin",
     "LivingEntityMixin",
     "MerchantMenuMixin",
+    "NautilusSaddleSlotMixin",
     "PlayerMixin",
     "PotionItemMixin",
     "SolidBucketItemMixin",

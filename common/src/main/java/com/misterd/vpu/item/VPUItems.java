@@ -63,7 +63,7 @@ public class VPUItems {
     public static final DeferredItem EMERALD_BOOTS = registerEmeraldArmor("emerald_boots", ArmorItem.Type.BOOTS);
 
     public static final DeferredItem EMERALD_HORSE_ARMOR = registerItem("emerald_horse_armor",
-            p -> new AnimalArmorItem(VPUArmorMaterials.EMERALD, AnimalArmorItem.BodyType.EQUESTRIAN, false, p.stacksTo(1)));
+            p -> new AnimalArmorItem(VPUArmorMaterials.EMERALD, AnimalArmorItem.BodyType.EQUESTRIAN, false, p.stacksTo(16)));
 
     private static DeferredItem registerEmeraldArmor(String name, ArmorItem.Type type) {
         return registerItem(name, p -> new ArmorItem(VPUArmorMaterials.EMERALD, type,

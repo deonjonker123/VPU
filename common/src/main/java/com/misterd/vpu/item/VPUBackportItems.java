@@ -28,7 +28,7 @@ public class VPUBackportItems {
 
         registerItem(EMERALD_NAUTILUS_ARMOR,
                 findConstructor("NautilusArmorItem", Holder.class, Item.Properties.class),
-                p -> new Object[]{VPUArmorMaterials.EMERALD, p.stacksTo(1)});
+                p -> new Object[]{VPUArmorMaterials.EMERALD, p.stacksTo(16)});
         registerItem(EMERALD_SPEAR,
                 findConstructor("spear.SpearItem", Tier.class, float.class, float.class, float.class, float.class, float.class,
                         float.class, float.class, float.class, float.class, Item.Properties.class),

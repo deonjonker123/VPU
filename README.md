@@ -74,7 +74,7 @@ Cool and useful vanilla plus stuff and things.
 
 - Jump over fences and walls
 - Right-click a name tag to name it, no anvil needed
-- Potions, stews and soups (not suspicious stew), beds, minecarts, boats, saddles, empty shulker boxes, and water, lava, milk and powder snow buckets stack to 16
+- Potions, stews and soups (not suspicious stew), beds, minecarts, boats, saddles, horse and nautilus armor, empty shulker boxes, and water, lava, milk and powder snow buckets stack to 16
 - Ender pearls, snowballs, eggs, signs, banners and honey bottles stack to 64
 - Coal and charcoal bits that smelt one item each
 - Block of Charcoal

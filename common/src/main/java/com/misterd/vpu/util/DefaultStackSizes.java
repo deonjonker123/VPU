@@ -1,5 +1,6 @@
 package com.misterd.vpu.util;
 
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.*;
@@ -45,7 +46,11 @@ public class DefaultStackSizes {
     }
 
     private static boolean isSmallStack(Item item) {
-        return SMALL_STACKS.contains(item) || item instanceof MinecartItem || item instanceof BoatItem || item instanceof BedItem;
+        return SMALL_STACKS.contains(item) || item instanceof MinecartItem || item instanceof BoatItem || item instanceof BedItem || isMountArmor(item);
+    }
+
+    private static boolean isMountArmor(Item item) {
+        return item instanceof ArmorItem armor && armor.getType() == ArmorItem.Type.BODY && !item.components().has(DataComponents.MAX_DAMAGE);
     }
 
     private static boolean isFullStack(Item item) {
