@@ -1,5 +1,6 @@
 package com.misterd.vpu.util;
 
+import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.item.VPUTiers;
 import com.misterd.vpu.tag.VPUBlockTags;
 import net.minecraft.core.BlockPos;
@@ -54,7 +55,7 @@ public class Mowing {
         if (!mowed) return;
 
         gatherDrops(level, origin, radius);
-        hoe.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
+        if (Vanillaplusutils.config().mowingDurability) hoe.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
     }
 
     private static boolean mowPlant(ServerPlayer player, ServerLevel level, BlockPos pos, TagKey<Block> plants) {

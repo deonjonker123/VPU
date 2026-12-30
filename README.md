@@ -86,6 +86,7 @@ Cool and useful vanilla plus stuff and things.
 - Right-click a block with a pickaxe or paxel to place a torch from your inventory
 - Slim health bars over mobs you or your pets just hurt. Bosses don't get one, and they stay off if you have Neat
 - Chop a tree with an axe or paxel and the whole thing comes down, leaves included. Sneak to cut just one log
+- Break grass, ferns or bushes with a hoe to clear all the brush around it, from 5x5 up to 11x11 with netherite. Hit a flower and only flowers go. Crops are never touched. Sneak to break just the one
 - Spiders can't climb while they're in water or hanging up to 4 blocks above it, so they can't dodge your mob farm
 - Skip the planks: craft chests, hoppers, sticks, ladders, trapdoors, slabs, vertical slabs, walls and posts straight from logs. You get the same amount as you would with planks
 
@@ -99,10 +100,10 @@ Cool and useful vanilla plus stuff and things.
 
 ## Config
 
-You can turn off chests and barrels, hoppers, emerald gear, paxels, obsidian boats, the elytra slot, picking up spawners, the enchanting changes, wall carpets, pickaxe torches, ropes, braziers, tree felling, redstone cogs, redstone clocks, XP banks and washed out spiders. Restart the game after changing one.
+You can turn off chests and barrels, hoppers, emerald gear, paxels, obsidian boats, the elytra slot, picking up spawners, the enchanting changes, wall carpets, pickaxe torches, ropes, braziers, tree felling, mowing, redstone cogs, redstone clocks, XP banks and washed out spiders. Restart the game after changing one.
 
 The Berry Compass is the only one that starts off.
 
 Items and blocks you already have stay in your world.
 
-You can also change the way back after dying, the health bars, fence jumping and ladder speed.
+You can also change the way back after dying, the health bars, fence jumping, ladder speed and whether mowing uses durability.

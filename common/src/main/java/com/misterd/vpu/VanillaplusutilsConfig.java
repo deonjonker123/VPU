@@ -18,6 +18,9 @@ public class VanillaplusutilsConfig {
     @Comment("How much faster players climb up and down ladders, in percent. 0 is vanilla speed")
     public int ladderSpeedPercent = 100;
 
+    @Comment("Mowing an area with a hoe costs 1 durability per swing. When off, it's free")
+    public boolean mowingDurability = false;
+
     @Comment("Health bars over mobs that were just hurt. Always off when Neat is installed")
     public HealthBars healthBars = new HealthBars();
 
