@@ -373,6 +373,10 @@
   "tooltip.vpu.chest_upgrade": "%s → %s",
   "tooltip.vpu.xp_bank": "%s (%s)",
 
+  "tooltip.vpu.rope.line1": "Right-click to extend",
+  "tooltip.vpu.rope.line2": "Sneak + right click to place one at a time",
+  "tooltip.vpu.rope.line3": "Sneak + right click with both hands empty to roll up entire sections",
+
   "tooltip.vpu.berry_compass.unnamed": "Rename it to a berry in an anvil",
   "tooltip.vpu.berry_compass.unknown": "That isn't a berry",
   "tooltip.vpu.berry_compass.found": "Pointing to: %s",
