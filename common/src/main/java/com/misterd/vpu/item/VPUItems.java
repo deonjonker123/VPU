@@ -14,10 +14,10 @@ public class VPUItems {
     public static final DeferredItem CHARCOAL_BITS = registerItem("charcoal_bits", Item::new);
 
     public static final DeferredItem OBSIDIAN_BOAT = registerItem("obsidian_boat",
-            p -> new ObsidianBoatItem(() -> VPUEntities.OBSIDIAN_BOAT.value(), p.stacksTo(1).fireResistant()));
+            p -> new ObsidianBoatItem(() -> VPUEntities.OBSIDIAN_BOAT.value(), p.stacksTo(16).fireResistant()));
 
     public static final DeferredItem OBSIDIAN_CHEST_BOAT = registerItem("obsidian_chest_boat",
-            p -> new ObsidianBoatItem(() -> VPUEntities.OBSIDIAN_CHEST_BOAT.value(), p.stacksTo(1).fireResistant()));
+            p -> new ObsidianBoatItem(() -> VPUEntities.OBSIDIAN_CHEST_BOAT.value(), p.stacksTo(16).fireResistant()));
 
     public static final DeferredItem REINFORCED_UPGRADE = registerItem("reinforced_upgrade", ChestUpgradeItem::new);
 

@@ -4,6 +4,7 @@
   "package": "com.misterd.vpu.fabric.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
+    "PlayerEatMixin"
   ],
   "client": [
   ],

@@ -7,6 +7,7 @@ import com.misterd.vpu.block.VPUCopperBlocks.CopperSlab;
 import com.misterd.vpu.block.VPUDecorBlocks;
 import com.misterd.vpu.block.VPUPostBlocks;
 import com.misterd.vpu.block.VPUPostBlocks.CopperPost;
+import com.misterd.vpu.util.DefaultStackSizes;
 import com.misterd.vpu.util.ElytraSlot;
 import com.misterd.vpu.util.ShulkerBoxInteractions;
 import com.misterd.vpu.util.VPUFuels;
@@ -22,7 +23,6 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
 
 import java.util.List;
@@ -75,12 +75,7 @@ public class FabricVanillaplusutils implements ModInitializer {
     }
 
     private static void modifyComponents(DefaultItemComponentEvents.ModifyContext context) {
-        context.modify(Items.POTION, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 16));
-        context.modify(Items.SPLASH_POTION, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 16));
-        context.modify(Items.LINGERING_POTION, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 16));
-        context.modify(Items.WATER_BUCKET, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 16));
-        context.modify(Items.LAVA_BUCKET, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 16));
-        context.modify(Items.MILK_BUCKET, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 16));
-        context.modify(Items.POWDER_SNOW_BUCKET, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 16));
+        DefaultStackSizes.apply((item, size) ->
+                context.modify(item, builder -> builder.set(DataComponents.MAX_STACK_SIZE, size)));
     }
 }

@@ -3,6 +3,7 @@ package com.misterd.vpu.neoforge;
 import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.block.VPUBlocks;
 import com.misterd.vpu.blockentity.VPUBlockEntities;
+import com.misterd.vpu.util.DefaultStackSizes;
 import com.misterd.vpu.util.ElytraSlot;
 import com.misterd.vpu.util.ShulkerBoxInteractions;
 import com.misterd.vpu.util.VPUFuels;
@@ -61,13 +62,8 @@ public class NeoForgeVanillaplusutils {
     }
 
     private static void modifyComponents(ModifyDefaultComponentsEvent event) {
-        event.modify(Items.POTION, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 16));
-        event.modify(Items.SPLASH_POTION, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 16));
-        event.modify(Items.LINGERING_POTION, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 16));
-        event.modify(Items.WATER_BUCKET, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 16));
-        event.modify(Items.LAVA_BUCKET, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 16));
-        event.modify(Items.MILK_BUCKET, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 16));
-        event.modify(Items.POWDER_SNOW_BUCKET, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 16));
+        DefaultStackSizes.apply((item, size) ->
+                event.modify(item, builder -> builder.set(DataComponents.MAX_STACK_SIZE, size)));
     }
 
     private static void removeSpawnerExperience(BlockDropsEvent event) {
