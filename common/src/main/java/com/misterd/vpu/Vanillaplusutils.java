@@ -6,6 +6,7 @@ import com.misterd.vpu.block.VPUCopperBlocks;
 import com.misterd.vpu.block.VPUGlassBlocks;
 import com.misterd.vpu.block.VPUPostBlocks;
 import com.misterd.vpu.blockentity.VPUBlockEntities;
+import com.misterd.vpu.compat.separatedleaves.SeparatedLeavesCompat;
 import com.misterd.vpu.entity.VPUEntities;
 import com.misterd.vpu.event.*;
 import com.misterd.vpu.gui.VPUMenuTypes;
@@ -100,6 +101,7 @@ public class Vanillaplusutils {
         HarvestEvents.register();
         TrowelUndo.register();
         TreeFelling.register();
+        SeparatedLeavesCompat.register();
         DeathTrip.register();
         Spirits.register();
     }
