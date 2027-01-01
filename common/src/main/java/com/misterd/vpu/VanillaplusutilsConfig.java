@@ -27,6 +27,9 @@ public class VanillaplusutilsConfig {
     @Comment("Going back to where you last died, by using ender pearls on a lit brazier")
     public DeathTripSettings deathTrip = new DeathTripSettings();
 
+    @Comment("The spirit that holds your items where you die")
+    public SpiritSettings spirits = new SpiritSettings();
+
     public static class HealthBars {
         @Comment("Shows a health bar over mobs that were just hurt")
         public boolean enabled = true;
@@ -42,12 +45,6 @@ public class VanillaplusutilsConfig {
         @Synced
         @Comment("Lets players pay at a lit brazier to go back to where they last died")
         public boolean enabled = true;
-
-        @Comment("Leaves a spirit with your items where you die. Needs death trips to be on. When off, items drop like in vanilla")
-        public boolean spirits = true;
-
-        @Comment("How much XP you lose when a spirit takes your items, in percent (0 - 100)")
-        public int xpLossPercent = 50;
 
         @Synced
         @Comment("The item it costs")
@@ -80,6 +77,14 @@ public class VanillaplusutilsConfig {
 
         @Comment("How long players have to go home, in minutes")
         public int tripHomeMinutes = 5;
+    }
+
+    public static class SpiritSettings {
+        @Comment("Leaves a spirit with your items where you die. When off, items drop like in vanilla")
+        public boolean enabled = true;
+
+        @Comment("How much XP you lose when a spirit takes your items, in percent (0 - 100)")
+        public int xpLossPercent = 50;
     }
 
     public static class Features {

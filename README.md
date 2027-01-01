@@ -102,10 +102,6 @@ Cool and useful vanilla plus stuff and things.
 
 You can turn off chests and barrels, hoppers, emerald gear, paxels, obsidian boats, the elytra slot, picking up spawners, the enchanting changes, wall carpets, pickaxe torches, ropes, braziers, tree felling, mowing, redstone cogs, redstone clocks, XP banks and washed out spiders. Restart the game after changing one.
 
-Cobblemon has its own category, with a switch for each extra and one that turns them all off. The building blocks always stay on. Restart after changing the Repel Candle, the Berry Compass or the main switch. The Pokédex settings and the candle's range work right away.
-
-The Berry Compass is the only one that starts off.
-
 Items and blocks you already have stay in your world.
 
-You can also change the way back after dying, the health bars, fence jumping, ladder speed and whether mowing uses durability.
+Spirits and the way back after dying have their own categories, so you can use either one without the other. You can also change the health bars, fence jumping, ladder speed and whether mowing uses durability.

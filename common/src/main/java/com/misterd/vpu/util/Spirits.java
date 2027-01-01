@@ -1,5 +1,7 @@
 package com.misterd.vpu.util;
 
+import com.misterd.vpu.Vanillaplusutils;
+import com.misterd.vpu.VanillaplusutilsConfig;
 import com.misterd.vpu.compat.accessories.AccessoryCompat;
 import com.misterd.vpu.entity.VPUEntities;
 import com.misterd.vpu.entity.custom.DeathSpirit;
@@ -66,12 +68,16 @@ public class Spirits {
         Balm.getEvents().onEvent(PlayerLogoutEvent.class, event -> LAST_GROUND.remove(event.getPlayer().getUUID()));
     }
 
+    public static VanillaplusutilsConfig.SpiritSettings config() {
+        return Vanillaplusutils.config().spirits;
+    }
+
     public static String getInventoryKey(int index) {
         return "inventory:" + index;
     }
 
     public static void onDeath(ServerPlayer player) {
-        if (!DeathTrip.config().enabled || !DeathTrip.config().spirits) return;
+        if (!config().enabled) return;
 
         ServerLevel level = player.serverLevel();
         if (level.getGameRules().getBoolean(GameRules.RULE_KEEPINVENTORY)) return;
@@ -196,7 +202,7 @@ public class Spirits {
         }
         points += player.experienceProgress * player.getXpNeededForNextLevel();
 
-        int loss = Mth.clamp(DeathTrip.config().xpLossPercent, 0, 100);
+        int loss = Mth.clamp(config().xpLossPercent, 0, 100);
         return (int) (points * (100 - loss) / 100.0);
     }
 }
