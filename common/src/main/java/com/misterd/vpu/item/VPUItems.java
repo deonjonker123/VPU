@@ -75,7 +75,6 @@ public class VPUItems {
     }
 
     public static void register() {
-        VPUCobblemonItems.register();
         VPUBackportItems.register();
     }
 }

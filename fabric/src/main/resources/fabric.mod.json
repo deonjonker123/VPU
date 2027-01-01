@@ -34,7 +34,6 @@
   },
   "mixins": [
     "vpu.mixins.json",
-    "vpu.cobblemon.mixins.json",
     "vpu.fabric.mixins.json"
   ],
   "depends": {

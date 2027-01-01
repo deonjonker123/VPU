@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/template_two_candles",
-  "textures": {
-    "all": "vpu:block/repel_candle",
-    "particle": "vpu:block/repel_candle"
-  }
-}

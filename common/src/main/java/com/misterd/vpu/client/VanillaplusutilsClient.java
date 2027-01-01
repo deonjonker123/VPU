@@ -17,13 +17,9 @@ import com.misterd.vpu.gui.VPUMenuTypes;
 import com.misterd.vpu.gui.custom.FilteredHopperScreen;
 import com.misterd.vpu.gui.custom.NameTagScreen;
 import com.misterd.vpu.gui.custom.ReinforcedChestScreen;
-import com.misterd.vpu.item.VPUCobblemonItems;
-import com.misterd.vpu.item.VPUDataComponents;
 import net.blay09.mods.balm.client.BalmClientRegistrars;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.item.CompassItemPropertyFunction;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 public class VanillaplusutilsClient {
@@ -56,9 +52,6 @@ public class VanillaplusutilsClient {
             registrar.setRenderLayer(VPUUtilityBlocks.XP_BANK, RenderType.cutout());
             VPUDecorBlocks.BRAZIERS.forEach(brazier -> registrar.setRenderLayer(brazier, RenderType.cutout()));
         });
-        registrars.itemProperties(registrar -> VPUCobblemonItems.ITEMS.forEach(compass ->
-                registrar.register(compass, ResourceLocation.withDefaultNamespace("angle"), new CompassItemPropertyFunction(
-                        (level, stack, entity) -> stack.get(VPUDataComponents.BERRY_TARGET.value())))));
     }
 
     public static void openNameTagScreen(ItemStack stack) {

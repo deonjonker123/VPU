@@ -54,8 +54,6 @@ public class VPUCreativeTabs {
                         output.accept(VPUItems.OBSIDIAN_CHEST_BOAT);
                         output.accept(VPUItems.COAL_BITS);
                         output.accept(VPUItems.CHARCOAL_BITS);
-                        if (VPUCobblemonBlocks.REPEL_CANDLE != null) output.accept(VPUCobblemonBlocks.REPEL_CANDLE);
-                        VPUCobblemonItems.ITEMS.forEach(output::accept);
                         VPUBackportItems.ITEMS.forEach(output::accept);
                     })).asHolder();
 

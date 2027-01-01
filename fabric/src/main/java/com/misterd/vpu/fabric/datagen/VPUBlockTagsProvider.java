@@ -30,7 +30,6 @@ public class VPUBlockTagsProvider extends FabricTagProvider.BlockTagProvider {
         pickaxe.add(VPUUtilityBlocks.REDSTONE_CLOCK.asBlock());
         pickaxe.add(VPUUtilityBlocks.XP_BANK.asBlock());
         getOrCreateTagBuilder(BlockTags.CLIMBABLE).add(VPUDecorBlocks.ROPE.asBlock());
-        getOrCreateTagBuilder(BlockTags.CANDLES).addOptional(Vanillaplusutils.id(VPUCobblemonBlocks.REPEL_CANDLE_NAME));
 
         var shulkerBoxes = getOrCreateTagBuilder(BlockTags.SHULKER_BOXES);
         VPUShulkerBlocks.REINFORCED_SHULKER_BOXES.keySet().forEach(box -> shulkerBoxes.add(box.asBlock()));

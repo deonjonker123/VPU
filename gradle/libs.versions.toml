@@ -8,7 +8,6 @@ fabricLoader = "0.20.1"
 kuma = "21.0.8+1.21"
 jade = "15.10.5"
 jei = "19.21.0.247"
-cobblemon = "1.8.4"
 
 [libraries]
 minecraft = { module = "com.mojang:minecraft", version.ref = "minecraft" }

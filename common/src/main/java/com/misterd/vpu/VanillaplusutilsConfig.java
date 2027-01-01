@@ -27,9 +27,6 @@ public class VanillaplusutilsConfig {
     @Comment("Going back to where you last died, by using ender pearls on a lit brazier")
     public DeathTripSettings deathTrip = new DeathTripSettings();
 
-    @Comment("Extras for Cobblemon. Only does something when Cobblemon is installed")
-    public CobblemonSettings cobblemon = new CobblemonSettings();
-
     public static class HealthBars {
         @Comment("Shows a health bar over mobs that were just hurt")
         public boolean enabled = true;
@@ -83,30 +80,6 @@ public class VanillaplusutilsConfig {
 
         @Comment("How long players have to go home, in minutes")
         public int tripHomeMinutes = 5;
-    }
-
-    public static class CobblemonSettings {
-        @Synced
-        @Comment("Turns all the Cobblemon extras below on or off")
-        public boolean allFeatures = false;
-
-        @Comment("Shows regions and generations in the Pokedex, including on evolutions. Needs Cobblemon 1.8.2 or newer for the evolutions")
-        public boolean pokedexGenerations = true;
-
-        @Comment("Shows evolution trees once you've encountered a Pokemon, instead of once you've caught it. Needs Cobblemon 1.8.2 or newer")
-        public boolean earlyEvolutionTrees = true;
-
-        @Synced
-        @Comment("Candles that stop Pokemon from spawning nearby while they're lit. Shinies still spawn. Needs a restart")
-        public boolean repelCandle = true;
-
-        @Synced
-        @Comment("How far a repel candle reaches in each direction, in blocks. Height doesn't matter")
-        public int repelRadius = 64;
-
-        @Synced
-        @Comment("A compass that points to the berry you name it after. Needs a restart")
-        public boolean berryCompass = false;
     }
 
     public static class Features {

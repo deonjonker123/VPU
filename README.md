@@ -92,13 +92,7 @@ Cool and useful vanilla plus stuff and things.
 
 ## Works with
 
-**Cobblemon** 
-
-- **Building blocks** - Vertical slabs, posts and walls for its blocks (1.7 or newer).
-- **Pokédex generations** - Shows the region and generation on every entry you've encountered. Evolutions get a generation tag too, which turns orange if they're from a later generation than the Pokémon you're looking at (1.8.2 or newer).
-- **Early evolution trees** - See how a Pokémon evolves as soon as you've encountered it, instead of having to catch it first (1.8.2 or newer).
-- **Repel Candle** - Stops wild Pokémon from spawning within 64 blocks while it's lit, from bedrock to sky. Craft it from any candle and a fermented spider eye, then light it with flint and steel. Shinies still spawn, and so does anything from fishing or Poké Snacks. You can change the range in the config.
-- **Berry Compass** - Rename it to a berry and it points to the nearest one. It's off by default, so turn it on in the config first.
+**Cobblemon** (1.7 or newer) - Vertical slabs, posts and walls for its blocks.
 
 **Vanilla Backport** (1.2 or newer) - Vertical slabs for pale oak, poplar, sulfur, cinnabar, wool and concrete, plus pale oak and poplar walls. Also adds an emerald spear, emerald nautilus armor, and recipes for copper horse armor and the other nautilus armors.
 
