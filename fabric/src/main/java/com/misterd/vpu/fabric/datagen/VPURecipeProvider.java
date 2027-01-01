@@ -69,15 +69,6 @@ public class VPURecipeProvider extends FabricRecipeProvider {
                 .define('H', Items.HOPPER)
                 .unlockedBy("has_hopper", has(Items.HOPPER)).save(output);
 
-        shaped(RecipeCategory.MISC, VPUBlocks.FAST_HOPPER)
-                .pattern("CDC")
-                .pattern("CHC")
-                .pattern(" C ")
-                .define('C', Items.IRON_INGOT)
-                .define('D', Items.DIAMOND)
-                .define('H', VPUBlocks.FILTERED_HOPPER)
-                .unlockedBy("has_filtered_hopper", has(VPUBlocks.FILTERED_HOPPER)).save(output);
-
         sconce(VPUBlocks.SCONCE, Items.IRON_INGOT, output);
         sconce(VPUBlocks.COPPER_SCONCES.get(WeatherState.UNAFFECTED), Items.COPPER_INGOT, output);
         VPUBlocks.COPPER_SCONCES.forEach((state, sconce) -> waxed(VPUBlocks.WAXED_COPPER_SCONCES.get(state), sconce, output));
@@ -276,19 +267,6 @@ public class VPURecipeProvider extends FabricRecipeProvider {
                 .define('R', Items.REDSTONE)
                 .define('B', Items.REDSTONE_BLOCK)
                 .unlockedBy("has_redstone", has(Items.REDSTONE)).save(output);
-
-        shaped(RecipeCategory.REDSTONE, VPUUtilityBlocks.REDSTONE_CLOCK)
-                .pattern("SRS").pattern("RCR").pattern("SRS")
-                .define('S', Items.SMOOTH_STONE)
-                .define('R', Items.REDSTONE)
-                .define('C', Items.CLOCK)
-                .unlockedBy("has_redstone", has(Items.REDSTONE)).save(output);
-
-        shaped(RecipeCategory.DECORATIONS, VPUUtilityBlocks.XP_BANK)
-                .pattern("BBB").pattern("BGB").pattern("BBB")
-                .define('B', Items.IRON_BARS)
-                .define('G', Items.GLASS_BOTTLE)
-                .unlockedBy("has_iron_bars", has(Items.IRON_BARS)).save(output);
     }
 
     @Override

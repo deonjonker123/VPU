@@ -56,11 +56,8 @@
   "block.vpu.red_reinforced_shulker_box": "Red Reinforced Shulker Box",
   "block.vpu.black_reinforced_shulker_box": "Black Reinforced Shulker Box",
   "block.vpu.filtered_hopper": "Filtered Hopper",
-  "block.vpu.fast_hopper": "Fast Hopper",
   "block.vpu.kiln": "Kiln",
-  "block.vpu.xp_bank": "XP Bank",
   "block.vpu.redstone_cog": "Redstone Cog",
-  "block.vpu.redstone_clock": "Redstone Clock",
 
   "block.vpu.charcoal_block": "Block of Charcoal",
   "block.vpu.rope": "Rope",
@@ -353,15 +350,6 @@
   "tooltip.vpu.builders_trowel.lock": "Sneak + hotbar key to lock a slot",
   "tooltip.vpu.builders_trowel.undo": "Press %s to take back your last placement",
 
-  "tooltip.vpu.catalyst": "Catalyst",
-  "tooltip.vpu.catalyst.entry": "%s: %s",
-  "tooltip.vpu.catalyst.no_item": "Put an item in the table to see its catalysts",
-  "tooltip.vpu.catalyst.none": "No catalysts for this item",
-  "tooltip.vpu.catalyst.book": "Catalysts don't work on books",
-  "tooltip.vpu.catalyst.wrong_item": "Doesn't work on this item",
-
-  "tooltip.vpu.xp_bank": "%s (%s)",
-
   "tooltip.vpu.rope.line1": "Right-click to extend",
   "tooltip.vpu.rope.line2": "Sneak + right click to place one at a time",
   "tooltip.vpu.rope.line3": "Sneak + right click with both hands empty to roll up entire sections",
@@ -374,11 +362,8 @@
   "message.vpu.builders_trowel.undo_far": "Too far away to undo",
   "message.vpu.builders_trowel.undo_changed": "Those blocks have changed",
 
-  "message.vpu.redstone_clock.interval": "Seconds between pulses: %s",
-
   "screen.vpu.enchanting.reroll": "Reroll",
   "screen.vpu.enchanting.reroll.cost": "Costs %s Lapis Lazuli and %s experience points",
-  "screen.vpu.enchanting.catalyst_cost": "%s %s",
 
   "screen.vpu.grindstone.next": "Next",
   "screen.vpu.grindstone.next.tooltip": "Extract a different enchantment",
@@ -391,9 +376,6 @@
   "screen.vpu.name_tag.set": "Set",
   "screen.vpu.name_tag.cancel": "Cancel",
   "screen.vpu.name_tag.field": "Name",
-
-  "jei.vpu.catalysts": "Enchanting Catalysts",
-  "jei.vpu.catalysts.cost": "Costs %s / %s / %s",
 
   "curios.identifier.elytra": "Elytra",
   "trinkets.slot.chest.elytra": "Elytra",
@@ -409,8 +391,6 @@
   "advancements.vpu.trowel_lock.description": "Sneak + press a hotbar key with a Builder's Trowel to lock that slot",
   "advancements.vpu.reroll_enchantments.title": "Enchantment Issues",
   "advancements.vpu.reroll_enchantments.description": "Reroll the offers in an enchanting table",
-  "advancements.vpu.catalyst.title": "A Little Nudge",
-  "advancements.vpu.catalyst.description": "Use a catalyst to pick your enchantment",
   "advancements.vpu.extract_enchantment.title": "Finders Keepers",
   "advancements.vpu.extract_enchantment.description": "Put an enchanted item and a book in a grindstone to save the enchantment",
   "advancements.vpu.reroll_trades.title": "It's Not Personal, Villager",
@@ -432,8 +412,8 @@
   "vpu.configuration.features.tooltip": "Turns whole parts of the mod on or off. Needs a restart",
   "config.vpu.features.shulkerBoxes": "Reinforced Shulker Boxes",
   "config.vpu.features.shulkerBoxes.tooltip": "54 slot shulker boxes, in every color",
-  "config.vpu.features.hoppers": "Hoppers",
-  "config.vpu.features.hoppers.tooltip": "Filtered and fast hoppers",
+  "config.vpu.features.hoppers": "Filtered Hoppers",
+  "config.vpu.features.hoppers.tooltip": "Hoppers that only take the item you tell them to",
   "config.vpu.features.emeraldGear": "Emerald Gear",
   "config.vpu.features.emeraldGear.tooltip": "Emerald tools, armor, horse armor, nautilus armor and spear",
   "config.vpu.features.paxels": "Paxels",
@@ -445,7 +425,7 @@
   "config.vpu.features.spawners": "Spawners",
   "config.vpu.features.spawners.tooltip": "Picking up spawners with Silk Touch",
   "config.vpu.features.enchanting": "Enchanting",
-  "config.vpu.features.enchanting.tooltip": "Rerolls and catalysts in the enchanting table, pulling enchantments off in the grindstone, and the anvil changes",
+  "config.vpu.features.enchanting.tooltip": "Rerolls in the enchanting table, pulling enchantments off in the grindstone, and the anvil changes",
   "config.vpu.features.wallCarpets": "Wall Carpets",
   "config.vpu.features.wallCarpets.tooltip": "Hanging carpets on walls",
   "config.vpu.features.pickaxeTorches": "Pickaxe Torches",
@@ -462,20 +442,6 @@
   "config.vpu.mowingDurability.tooltip": "Mowing an area with a hoe costs 1 durability per swing. When off, it's free",
   "config.vpu.features.redstoneCog": "Redstone Cog",
   "config.vpu.features.redstoneCog.tooltip": "Passes a redstone signal on to every other side",
-  "config.vpu.features.redstoneClock": "Redstone Clock",
-  "config.vpu.features.redstoneClock.tooltip": "Pulses on a timer",
-  "config.vpu.features.xpBank": "XP Bank",
-  "config.vpu.features.xpBank.tooltip": "Stores your XP",
   "config.vpu.features.washedOutSpiders": "Washed Out Spiders",
-  "config.vpu.features.washedOutSpiders.tooltip": "Stops spiders from climbing while they're in water or hanging over it",
-
-  "config.vpu.healthBars": "Health Bars",
-  "vpu.configuration.healthBars": "Health Bars",
-  "vpu.configuration.healthBars.tooltip": "Health bars over mobs that were just hurt. Always off when Neat is installed",
-  "config.vpu.healthBars.enabled": "Show Health Bars",
-  "config.vpu.healthBars.enabled.tooltip": "Shows a health bar over mobs that were just hurt",
-  "config.vpu.healthBars.anyDamage": "Show Any Damage",
-  "config.vpu.healthBars.anyDamage.tooltip": "Shows bars for any damage, instead of only yours and your pets'",
-  "config.vpu.healthBars.seconds": "Bar Duration",
-  "config.vpu.healthBars.seconds.tooltip": "How long a bar stays after the last hit, in seconds"
+  "config.vpu.features.washedOutSpiders.tooltip": "Stops spiders from climbing while they're in water or hanging over it"
 }

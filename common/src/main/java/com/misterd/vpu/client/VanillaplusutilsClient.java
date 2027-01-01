@@ -3,10 +3,8 @@ package com.misterd.vpu.client;
 import com.misterd.vpu.block.VPUBlocks;
 import com.misterd.vpu.block.VPUDecorBlocks;
 import com.misterd.vpu.block.VPUGlassBlocks;
-import com.misterd.vpu.block.VPUUtilityBlocks;
 import com.misterd.vpu.blockentity.VPUBlockEntities;
 import com.misterd.vpu.blockentity.client.ReinforcedShulkerBoxRenderer;
-import com.misterd.vpu.blockentity.client.XpBankRenderer;
 import com.misterd.vpu.compat.bridging.BridgingCompat;
 import com.misterd.vpu.entity.VPUEntities;
 import com.misterd.vpu.entity.client.ObsidianBoatRenderer;
@@ -38,13 +36,10 @@ public class VanillaplusutilsClient {
         });
         registrars.blockEntityRenderers(registrar -> {
             registrar.register("reinforced_shulker_box", VPUBlockEntities.REINFORCED_SHULKER_BOX_BE, ReinforcedShulkerBoxRenderer::new);
-            registrar.register("xp_bank", VPUBlockEntities.XP_BANK_BE, XpBankRenderer::new);
         });
         registrars.blockRenderTypes(registrar -> {
             registrar.setRenderLayer(VPUBlocks.FILTERED_HOPPER, RenderType.cutoutMipped());
-            registrar.setRenderLayer(VPUBlocks.FAST_HOPPER, RenderType.cutoutMipped());
             registrar.setRenderLayer(VPUGlassBlocks.TINTED_GLASS_PANE, RenderType.translucent());
-            registrar.setRenderLayer(VPUUtilityBlocks.XP_BANK, RenderType.cutout());
             VPUDecorBlocks.BRAZIERS.forEach(brazier -> registrar.setRenderLayer(brazier, RenderType.cutout()));
         });
     }

@@ -21,27 +21,13 @@ public class VanillaplusutilsConfig {
     @Comment("Mowing an area with a hoe costs 1 durability per swing. When off, it's free")
     public boolean mowingDurability = false;
 
-    @Comment("Health bars over mobs that were just hurt. Always off when Neat is installed")
-    public HealthBars healthBars = new HealthBars();
-
-    public static class HealthBars {
-        @Comment("Shows a health bar over mobs that were just hurt")
-        public boolean enabled = true;
-
-        @Comment("Shows bars for any damage, instead of only yours and your pets'")
-        public boolean anyDamage = false;
-
-        @Comment("How long a bar stays after the last hit, in seconds")
-        public int seconds = 5;
-    }
-
     public static class Features {
         @Synced
         @Comment("Reinforced shulker boxes")
         public boolean shulkerBoxes = true;
 
         @Synced
-        @Comment("Filtered and fast hoppers")
+        @Comment("Filtered hoppers")
         public boolean hoppers = true;
 
         @Synced
@@ -65,7 +51,7 @@ public class VanillaplusutilsConfig {
         public boolean spawners = true;
 
         @Synced
-        @Comment("Rerolls and catalysts in the enchanting table, pulling enchantments off in the grindstone, and the anvil changes")
+        @Comment("Rerolls in the enchanting table, pulling enchantments off in the grindstone, and the anvil changes")
         public boolean enchanting = true;
 
         @Synced
@@ -95,14 +81,6 @@ public class VanillaplusutilsConfig {
         @Synced
         @Comment("Redstone cogs, which pass a signal on to every other side")
         public boolean redstoneCog = true;
-
-        @Synced
-        @Comment("Redstone clocks, which pulse on a timer")
-        public boolean redstoneClock = true;
-
-        @Synced
-        @Comment("XP banks, which store your XP")
-        public boolean xpBank = true;
 
         @Synced
         @Comment("Stops spiders from climbing while they're in water or hanging over it")

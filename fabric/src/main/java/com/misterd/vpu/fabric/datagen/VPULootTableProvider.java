@@ -3,7 +3,6 @@ package com.misterd.vpu.fabric.datagen;
 import com.misterd.vpu.block.*;
 import com.misterd.vpu.block.custom.PostBlock;
 import com.misterd.vpu.block.custom.WallCarpetBlock;
-import com.misterd.vpu.item.VPUDataComponents;
 import com.misterd.vpu.util.VPUBlockStateProperties;
 import com.misterd.vpu.util.VerticalSlabType;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
@@ -15,7 +14,6 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
-import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
@@ -35,15 +33,12 @@ public class VPULootTableProvider extends FabricBlockLootTableProvider {
         dropSelf(VPUBlocks.CHARCOAL_BLOCK.asBlock());
         dropSelf(VPUBlocks.SCONCE.asBlock());
         dropSelf(VPUUtilityBlocks.REDSTONE_COG.asBlock());
-        dropSelf(VPUUtilityBlocks.REDSTONE_CLOCK.asBlock());
-        add(VPUUtilityBlocks.XP_BANK.asBlock(), createXpBankTable(VPUUtilityBlocks.XP_BANK.asBlock()));
         VPUBlocks.COPPER_SCONCES.values().forEach(sconce -> dropSelf(sconce.asBlock()));
         VPUBlocks.WAXED_COPPER_SCONCES.values().forEach(sconce -> dropSelf(sconce.asBlock()));
         dropSelf(VPUDecorBlocks.ROPE.asBlock());
         VPUDecorBlocks.BRAZIERS.forEach(brazier -> dropSelf(brazier.asBlock()));
         add(VPUBlocks.KILN.asBlock(), createNameableBlockEntityTable(VPUBlocks.KILN.asBlock()));
         add(VPUBlocks.FILTERED_HOPPER.asBlock(), createNameableBlockEntityTable(VPUBlocks.FILTERED_HOPPER.asBlock()));
-        add(VPUBlocks.FAST_HOPPER.asBlock(), createNameableBlockEntityTable(VPUBlocks.FAST_HOPPER.asBlock()));
         VPUShulkerBlocks.REINFORCED_SHULKER_BOXES.keySet().forEach(box -> add(box.asBlock(), createShulkerBoxDrop(box.asBlock())));
         VPUBlocks.WOOD_VERTICAL_SLABS.keySet().forEach(slab -> add(slab.asBlock(), createVerticalSlabItemTable(slab.asBlock())));
         VPUBlocks.STONE_VERTICAL_SLABS.keySet().forEach(slab -> add(slab.asBlock(), createVerticalSlabItemTable(slab.asBlock())));
@@ -56,14 +51,6 @@ public class VPULootTableProvider extends FabricBlockLootTableProvider {
         dropSelf(VPUGlassBlocks.TINTED_GLASS_PANE.asBlock());
         VPUCarpetBlocks.WALL_CARPETS.forEach((wallCarpet, carpet) ->
                 add(wallCarpet.asBlock(), createPartsTable(wallCarpet.asBlock(), carpet, WallCarpetBlock.SIDES)));
-    }
-
-    private LootTable.Builder createXpBankTable(Block bank) {
-        return LootTable.lootTable().withPool(applyExplosionCondition(bank, LootPool.lootPool()
-                .setRolls(ConstantValue.exactly(1))
-                .add(LootItem.lootTableItem(bank)
-                        .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
-                                .include(VPUDataComponents.STORED_XP.value())))));
     }
 
     private LootTable.Builder createVerticalSlabItemTable(Block slab) {

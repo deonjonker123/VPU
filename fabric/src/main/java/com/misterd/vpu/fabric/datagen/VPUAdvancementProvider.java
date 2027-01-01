@@ -42,7 +42,6 @@ public class VPUAdvancementProvider extends FabricAdvancementProvider {
         task(output, trowelRow, VPUAdvancements.TROWEL_LOCK, Items.IRON_BARS);
 
         AdvancementHolder reroll = task(output, root, VPUAdvancements.REROLL_ENCHANTMENTS, Items.ENCHANTING_TABLE);
-        task(output, reroll, VPUAdvancements.CATALYST, Items.DIAMOND);
         task(output, reroll, VPUAdvancements.EXTRACT_ENCHANTMENT, Items.GRINDSTONE);
 
         save(output, root, VPUAdvancements.SPAWNER_PICKUP, Items.DIAMOND_PICKAXE, AdvancementType.GOAL,

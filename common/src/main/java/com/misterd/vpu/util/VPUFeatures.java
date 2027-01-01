@@ -26,8 +26,6 @@ public class VPUFeatures {
         if (block instanceof RopeBlock) return features.ropes;
         if (block instanceof BrazierBlock) return features.braziers;
         if (block instanceof RedstoneCogBlock) return features.redstoneCog;
-        if (block instanceof RedstoneClockBlock) return features.redstoneClock;
-        if (block instanceof XpBankBlock) return features.xpBank;
         if (item instanceof ObsidianBoatItem) return features.obsidianBoats;
         if (item instanceof PaxelItem && !features.paxels) return false;
         return features.emeraldGear || !isEmeraldGear(item);
@@ -37,8 +35,8 @@ public class VPUFeatures {
         VanillaplusutilsConfig.Features features = config();
         return switch (name) {
             case VPUAdvancements.SPAWNER_PICKUP -> features.spawners;
-            case VPUAdvancements.REROLL_ENCHANTMENTS, VPUAdvancements.CATALYST,
-                 VPUAdvancements.EXTRACT_ENCHANTMENT, VPUAdvancements.ANVIL_REPAIR -> features.enchanting;
+            case VPUAdvancements.REROLL_ENCHANTMENTS, VPUAdvancements.EXTRACT_ENCHANTMENT,
+                 VPUAdvancements.ANVIL_REPAIR -> features.enchanting;
             default -> true;
         };
     }

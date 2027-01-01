@@ -26,13 +26,7 @@ Cool and useful vanilla plus stuff and things.
 
 **Filtered hopper** - Only takes the item you tell it to.
 
-**Fast hopper** - Same thing, but moves an item every tick.
-
 **Redstone cog** - Power any side and it sends a full signal out of all the others. Cogs that touch work as one, so you can stack them to run redstone straight up. Up to 64 can be connected.
-
-**Redstone clock** - Pulses every 0.2 to 60 seconds. Right-click to slow it down, sneak + right-click to speed it up. A redstone signal pauses it.
-
-**XP bank** - Right-click to put all your XP in, sneak + right-click to take a level out. It keeps the XP when you break it.
 
 ## Gear
 
@@ -54,8 +48,6 @@ Cool and useful vanilla plus stuff and things.
 
 **Rerolls** - Don't like your enchantments? Reroll them for 1 lapis and a bit of XP.
 
-**Catalysts** - Put one in the new slot to steer the roll. Diamonds give you Sharpness, for example. Hover over the slot to see what works on your item, or look it up in JEI.
-
 **Grindstone** - Pulls an enchantment off your gear and puts it on a book.
 
 **Anvil** - No more "Too Expensive!", and renaming always costs 1 level. Right-click a worn one with a Block of Iron to repair it by one stage: damaged to chipped, chipped to normal.
@@ -73,7 +65,6 @@ Cool and useful vanilla plus stuff and things.
 - Right-click crops with a hoe to harvest and replant a 3x3. Sneak to harvest just the one
 - Right-click the side of a block with a carpet to hang it on the wall
 - Right-click a block with a pickaxe or paxel to place a torch from your inventory
-- Slim health bars over mobs you or your pets just hurt. Bosses don't get one, and they stay off if you have Neat
 - Chop a tree with an axe or paxel and the whole thing comes down, leaves included. Sneak to cut just one log
 - Break grass, ferns or bushes with a hoe to clear all the brush around it, from 5x5 up to 11x11 with netherite. Hit a flower and only flowers go. Crops are never touched. Sneak to break just the one
 - Spiders can't climb while they're in water or hanging up to 4 blocks above it, so they can't dodge your mob farm
@@ -89,8 +80,8 @@ Cool and useful vanilla plus stuff and things.
 
 ## Config
 
-You can turn off reinforced shulker boxes, hoppers, emerald gear, paxels, obsidian boats, the elytra slot, picking up spawners, the enchanting changes, wall carpets, pickaxe torches, ropes, braziers, tree felling, mowing, redstone cogs, redstone clocks, XP banks and washed out spiders. Restart the game after changing one.
+You can turn off reinforced shulker boxes, filtered hoppers, emerald gear, paxels, obsidian boats, the elytra slot, picking up spawners, the enchanting changes, wall carpets, pickaxe torches, ropes, braziers, tree felling, mowing, redstone cogs and washed out spiders. Restart the game after changing one.
 
 Items and blocks you already have stay in your world.
 
-You can also change the health bars, fence jumping, ladder speed and whether mowing uses durability.
+You can also change fence jumping, ladder speed and whether mowing uses durability.

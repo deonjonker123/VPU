@@ -27,8 +27,6 @@ public class VPUBlockTagsProvider extends FabricTagProvider.BlockTagProvider {
             campfires.add(brazier.asBlock());
         });
         pickaxe.add(VPUUtilityBlocks.REDSTONE_COG.asBlock());
-        pickaxe.add(VPUUtilityBlocks.REDSTONE_CLOCK.asBlock());
-        pickaxe.add(VPUUtilityBlocks.XP_BANK.asBlock());
         getOrCreateTagBuilder(BlockTags.CLIMBABLE).add(VPUDecorBlocks.ROPE.asBlock());
 
         var shulkerBoxes = getOrCreateTagBuilder(BlockTags.SHULKER_BOXES);
@@ -74,7 +72,6 @@ public class VPUBlockTagsProvider extends FabricTagProvider.BlockTagProvider {
         VPUBlocks.WAXED_COPPER_SCONCES.values().forEach(sconce -> pickaxe.add(sconce.asBlock()));
         pickaxe.add(VPUBlocks.KILN.asBlock());
         pickaxe.add(VPUBlocks.FILTERED_HOPPER.asBlock());
-        pickaxe.add(VPUBlocks.FAST_HOPPER.asBlock());
 
         VPUBlocks.STONE_VERTICAL_SLABS.keySet().forEach(slab -> pickaxe.add(slab.asBlock()));
         VPUPostBlocks.STONE_POSTS.keySet().forEach(post -> pickaxe.add(post.asBlock()));

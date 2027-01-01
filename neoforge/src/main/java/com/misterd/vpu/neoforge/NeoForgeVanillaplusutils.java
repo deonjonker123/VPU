@@ -52,7 +52,6 @@ public class NeoForgeVanillaplusutils {
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VPUBlockEntities.KILN_BE.get(), (kiln, side) -> new SidedInvWrapper(kiln, side));
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VPUBlockEntities.FILTERED_HOPPER_BE.get(), (hopper, side) -> new VanillaHopperItemHandler(hopper));
-        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VPUBlockEntities.FAST_HOPPER_BE.get(), (hopper, side) -> new VanillaHopperItemHandler(hopper));
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VPUBlockEntities.REINFORCED_SHULKER_BOX_BE.get(), (box, side) -> new SidedInvWrapper(box, side));
     }
 

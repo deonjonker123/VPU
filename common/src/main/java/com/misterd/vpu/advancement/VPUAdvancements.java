@@ -14,7 +14,6 @@ public class VPUAdvancements {
     public static final String TROWEL_LOCK = "trowel_lock";
     public static final String SPAWNER_PICKUP = "spawner_pickup";
     public static final String REROLL_ENCHANTMENTS = "reroll_enchantments";
-    public static final String CATALYST = "catalyst";
     public static final String EXTRACT_ENCHANTMENT = "extract_enchantment";
     public static final String REROLL_TRADES = "reroll_trades";
     public static final String ANVIL_REPAIR = "anvil_repair";

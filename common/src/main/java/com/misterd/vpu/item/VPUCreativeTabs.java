@@ -20,14 +20,11 @@ public class VPUCreativeTabs {
                         VPUShulkerBlocks.REINFORCED_SHULKER_BOXES.keySet().forEach(output::accept);
                         output.accept(VPUBlocks.KILN);
                         output.accept(VPUBlocks.FILTERED_HOPPER);
-                        output.accept(VPUBlocks.FAST_HOPPER);
                         output.accept(VPUBlocks.SCONCE);
                         VPUBlocks.COPPER_SCONCES.values().forEach(output::accept);
                         VPUBlocks.WAXED_COPPER_SCONCES.values().forEach(output::accept);
                         VPUDecorBlocks.BRAZIERS.forEach(output::accept);
                         output.accept(VPUUtilityBlocks.REDSTONE_COG);
-                        output.accept(VPUUtilityBlocks.REDSTONE_CLOCK);
-                        output.accept(VPUUtilityBlocks.XP_BANK);
                         output.accept(VPUBlocks.CHARCOAL_BLOCK);
                         output.accept(VPUItems.STONE_PAXEL);
                         output.accept(VPUItems.IRON_PAXEL);

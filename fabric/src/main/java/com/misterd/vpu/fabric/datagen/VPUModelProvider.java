@@ -229,13 +229,7 @@ public class VPUModelProvider extends FabricModelProvider {
 
     private void createUtilityBlocks(BlockModelGenerators gen) {
         createPoweredCube(gen, VPUUtilityBlocks.REDSTONE_COG.asBlock(), "_on");
-        createPoweredCube(gen, VPUUtilityBlocks.REDSTONE_CLOCK.asBlock(), "_pulse");
         VPUShulkerBlocks.REINFORCED_SHULKER_BOXES.forEach((box, vanillaBox) -> createShulkerBox(gen, box.asBlock(), vanillaBox));
-
-        Block bank = VPUUtilityBlocks.XP_BANK.asBlock();
-        ResourceLocation bankModel = ModelLocationUtils.getModelLocation(bank);
-        gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(bank, variant(bankModel)));
-        gen.delegateItemModel(bank, bankModel);
     }
 
     private void createShulkerBox(BlockModelGenerators gen, Block box, Block particle) {
@@ -273,7 +267,6 @@ public class VPUModelProvider extends FabricModelProvider {
         createCopperBrazier(gen, WeatherState.OXIDIZED, Blocks.OXIDIZED_COPPER);
         createRope(gen, VPUDecorBlocks.ROPE.asBlock());
         createHopper(gen, VPUBlocks.FILTERED_HOPPER.asBlock());
-        createHopper(gen, VPUBlocks.FAST_HOPPER.asBlock());
         VPUBlocks.WOOD_VERTICAL_SLABS.forEach((slab, fullBlock) -> createVerticalSlab(gen, slab.asBlock(), fullBlock));
         VPUBlocks.STONE_VERTICAL_SLABS.forEach((slab, fullBlock) -> createVerticalSlab(gen, slab.asBlock(), fullBlock));
         VPUCopperBlocks.VERTICAL_SLABS.forEach(copper -> {
@@ -290,7 +283,6 @@ public class VPUModelProvider extends FabricModelProvider {
     public void generateItemModels(ItemModelGenerators gen) {
         gen.generateFlatItem(VPUDecorBlocks.ROPE.asItem(), ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(VPUBlocks.FILTERED_HOPPER.asItem(), ModelTemplates.FLAT_ITEM);
-        gen.generateFlatItem(VPUBlocks.FAST_HOPPER.asItem(), ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(VPUItems.COAL_BITS.asItem(), ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(VPUItems.CHARCOAL_BITS.asItem(), ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(VPUItems.OBSIDIAN_BOAT.asItem(), ModelTemplates.FLAT_ITEM);
