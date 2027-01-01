@@ -3,7 +3,6 @@ package com.misterd.vpu.fabric.client;
 import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.block.VPUShulkerBlocks;
 import com.misterd.vpu.blockentity.client.ReinforcedItemRenderer;
-import com.misterd.vpu.client.BackportSpearRenderer;
 import com.misterd.vpu.client.VanillaplusutilsClient;
 import net.blay09.mods.balm.api.EmptyLoadContext;
 import net.blay09.mods.balm.api.client.BalmClient;
@@ -16,6 +15,5 @@ public class FabricVanillaplusutilsClient implements ClientModInitializer {
         BalmClient.initializeMod(Vanillaplusutils.MOD_ID, EmptyLoadContext.INSTANCE, VanillaplusutilsClient::initialize);
         VPUShulkerBlocks.REINFORCED_SHULKER_BOXES.keySet().forEach(box ->
                 BuiltinItemRendererRegistry.INSTANCE.register(box.asItem(), ReinforcedItemRenderer::render));
-        BackportSpearRenderer.register();
     }
 }

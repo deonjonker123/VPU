@@ -65,11 +65,9 @@ public class VPUItems {
                 p.durability(type.getDurability(VPUArmorMaterials.EMERALD_DURABILITY))));
     }
 
-    static DeferredItem registerItem(String name, Function<Item.Properties, Item> function) {
+    private static DeferredItem registerItem(String name, Function<Item.Properties, Item> function) {
         return Vanillaplusutils.items.register(name, function).asDeferredItem();
     }
 
-    public static void register() {
-        VPUBackportItems.register();
-    }
+    public static void register() {}
 }

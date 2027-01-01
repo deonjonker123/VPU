@@ -47,7 +47,6 @@ public class VPUCreativeTabs {
                         output.accept(VPUItems.OBSIDIAN_CHEST_BOAT);
                         output.accept(VPUItems.COAL_BITS);
                         output.accept(VPUItems.CHARCOAL_BITS);
-                        VPUBackportItems.ITEMS.forEach(output::accept);
                     })).asHolder();
 
     public static final Holder<CreativeModeTab> VPU_BUILDING = Vanillaplusutils.creativeTabs.register("vpu_building_creativetab",
@@ -58,18 +57,13 @@ public class VPUCreativeTabs {
                         VPUBlocks.STONE_VERTICAL_SLABS.keySet().forEach(output::accept);
                         VPUCopperBlocks.VERTICAL_SLABS.forEach(copper -> output.accept(copper.slab()));
                         VPUCopperBlocks.VERTICAL_SLABS.forEach(copper -> output.accept(copper.waxedSlab()));
-                        VPUBackportBlocks.VERTICAL_SLABS.forEach(output::accept);
-                        VPUCobblemonBlocks.VERTICAL_SLABS.forEach(output::accept);
                         VPUPostBlocks.WOOD_POSTS.keySet().forEach(output::accept);
                         VPUPostBlocks.STONE_POSTS.keySet().forEach(output::accept);
                         VPUPostBlocks.COPPER_POSTS.forEach(copper -> output.accept(copper.post()));
                         VPUPostBlocks.CUT_COPPER_POSTS.forEach(copper -> output.accept(copper.post()));
                         VPUPostBlocks.COPPER_POSTS.forEach(copper -> output.accept(copper.waxedPost()));
                         VPUPostBlocks.CUT_COPPER_POSTS.forEach(copper -> output.accept(copper.waxedPost()));
-                        VPUPostBlocks.COMPAT_POSTS.forEach(output::accept);
                         VPUBlocks.WOOD_WALLS.keySet().forEach(output::accept);
-                        VPUBackportBlocks.WALLS.forEach(output::accept);
-                        VPUCobblemonBlocks.WALLS.forEach(output::accept);
                         output.accept(VPUGlassBlocks.TINTED_GLASS_PANE);
                     })).asHolder();
 

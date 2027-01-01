@@ -48,6 +48,7 @@ public class VPUBlocks {
     public static final DeferredBlock JUNGLE_VERTICAL_SLAB = registerVerticalSlab("jungle_vertical_slab", Blocks.JUNGLE_PLANKS, WOOD_VERTICAL_SLABS);
     public static final DeferredBlock MANGROVE_VERTICAL_SLAB = registerVerticalSlab("mangrove_vertical_slab", Blocks.MANGROVE_PLANKS, WOOD_VERTICAL_SLABS);
     public static final DeferredBlock OAK_VERTICAL_SLAB = registerVerticalSlab("oak_vertical_slab", Blocks.OAK_PLANKS, WOOD_VERTICAL_SLABS);
+    public static final DeferredBlock PALE_OAK_VERTICAL_SLAB = registerVerticalSlab("pale_oak_vertical_slab", Blocks.PALE_OAK_PLANKS, WOOD_VERTICAL_SLABS);
     public static final DeferredBlock SPRUCE_VERTICAL_SLAB = registerVerticalSlab("spruce_vertical_slab", Blocks.SPRUCE_PLANKS, WOOD_VERTICAL_SLABS);
     public static final DeferredBlock WARPED_VERTICAL_SLAB = registerVerticalSlab("warped_vertical_slab", Blocks.WARPED_PLANKS, WOOD_VERTICAL_SLABS);
 
@@ -100,6 +101,7 @@ public class VPUBlocks {
     public static final DeferredBlock JUNGLE_WALL = registerWoodWall("jungle_wall", Blocks.JUNGLE_PLANKS);
     public static final DeferredBlock MANGROVE_WALL = registerWoodWall("mangrove_wall", Blocks.MANGROVE_PLANKS);
     public static final DeferredBlock OAK_WALL = registerWoodWall("oak_wall", Blocks.OAK_PLANKS);
+    public static final DeferredBlock PALE_OAK_WALL = registerWoodWall("pale_oak_wall", Blocks.PALE_OAK_PLANKS);
     public static final DeferredBlock SPRUCE_WALL = registerWoodWall("spruce_wall", Blocks.SPRUCE_PLANKS);
     public static final DeferredBlock WARPED_WALL = registerWoodWall("warped_wall", Blocks.WARPED_PLANKS);
 
@@ -130,7 +132,6 @@ public class VPUBlocks {
     }
 
     public static void register() {
-        VPUCobblemonBlocks.register();
         VPUCarpetBlocks.register();
         VPUDecorBlocks.register();
         VPUUtilityBlocks.register();

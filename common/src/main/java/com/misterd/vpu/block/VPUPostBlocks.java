@@ -20,9 +20,7 @@ public class VPUPostBlocks {
     public static final Map<DeferredBlock, DeferredBlock> STONE_POSTS = new LinkedHashMap<>();
     public static final List<CopperPost> COPPER_POSTS = new ArrayList<>();
     public static final List<CopperPost> CUT_COPPER_POSTS = new ArrayList<>();
-    public static final List<DeferredBlock> COMPAT_POSTS = new ArrayList<>();
     public static final List<DeferredBlock> WOOD_FUELS = new ArrayList<>();
-    public static final List<DeferredBlock> WOOL_FUELS = new ArrayList<>();
 
     public static void register() {
         VPUBlocks.WOOD_VERTICAL_SLABS.forEach((slab, fullBlock) -> {
@@ -38,13 +36,6 @@ public class VPUPostBlocks {
         });
         registerCopperPosts(VPUCopperBlocks.COPPER_VERTICAL_SLABS, COPPER_POSTS);
         registerCopperPosts(VPUCopperBlocks.CUT_COPPER_VERTICAL_SLABS, CUT_COPPER_POSTS);
-
-        VPUBackportBlocks.VERTICAL_SLABS.forEach(slab -> registerCompatPost(slab, VPUBackportBlocks.WOOD_VERTICAL_SLABS));
-        VPUCobblemonBlocks.VERTICAL_SLABS.forEach(slab -> registerCompatPost(slab, VPUCobblemonBlocks.WOOD_VERTICAL_SLABS));
-    }
-
-    public static String getPostName(String slab) {
-        return slab.replace("_vertical_slab", "_post");
     }
 
     private static void registerCopperPosts(List<CopperSlab> slabs, List<CopperPost> posts) {
@@ -60,19 +51,12 @@ public class VPUPostBlocks {
         }
     }
 
-    private static void registerCompatPost(DeferredBlock slab, Map<String, String> woodSlabs) {
-        DeferredBlock post = registerPost(slab, PostBlock::new);
-        COMPAT_POSTS.add(post);
-        if (woodSlabs.containsKey(getName(slab))) WOOD_FUELS.add(post);
-        if (VPUBackportBlocks.WOOL_SLABS.contains(slab)) WOOL_FUELS.add(post);
-    }
-
     private static DeferredBlock registerPost(DeferredBlock slab, Function<BlockBehaviour.Properties, Block> factory) {
-        return VPUBlocks.registerBlock(getPostName(getName(slab)), p -> factory.apply(BlockBehaviour.Properties.ofFullCopy(slab.asBlock())));
+        return VPUBlocks.registerBlock(getPostName(slab), p -> factory.apply(BlockBehaviour.Properties.ofFullCopy(slab.asBlock())));
     }
 
-    private static String getName(DeferredBlock block) {
-        return block.unwrapKey().orElseThrow().location().getPath();
+    private static String getPostName(DeferredBlock slab) {
+        return slab.unwrapKey().orElseThrow().location().getPath().replace("_vertical_slab", "_post");
     }
 
     public record CopperPost(DeferredBlock post, DeferredBlock waxedPost, CopperSlab slab) {}

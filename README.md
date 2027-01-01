@@ -30,7 +30,7 @@ Cool and useful vanilla plus stuff and things.
 
 ## Gear
 
-**Emerald tools and armor, including horse armor** - Sits between iron and diamond.
+**Emerald tools and armor, including a spear, horse armor and nautilus armor** - Sits between iron and diamond.
 
 **Horse and nautilus armor** - Craft them instead of hoping for a chest to have one.
 
@@ -71,10 +71,6 @@ Cool and useful vanilla plus stuff and things.
 - Skip the planks: craft chests, hoppers, sticks, ladders, trapdoors, slabs, vertical slabs, walls and posts straight from logs. You get the same amount as you would with planks
 
 ## Works with
-
-**Cobblemon** (1.7 or newer) - Vertical slabs, posts and walls for its blocks.
-
-**Vanilla Backport** (1.2 or newer) - Vertical slabs for pale oak, poplar, sulfur, cinnabar, wool and concrete, plus pale oak and poplar walls. Also adds an emerald spear, emerald nautilus armor, and recipes for copper horse armor and the other nautilus armors.
 
 **Bridging Mod** - Works with the Builder's Trowel. In row mode, each click extends your platform by a whole row, as wide as the row you're building off. The trowel's row length is the maximum.
 

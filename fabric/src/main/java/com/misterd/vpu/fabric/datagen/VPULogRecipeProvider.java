@@ -25,17 +25,18 @@ import java.util.concurrent.CompletableFuture;
 import static net.minecraft.data.recipes.ShapedRecipeBuilder.shaped;
 
 public class VPULogRecipeProvider extends FabricRecipeProvider {
-    private static final Map<Block, TagKey<Item>> LOGS = Map.of(
-            Blocks.OAK_PLANKS, ItemTags.OAK_LOGS,
-            Blocks.SPRUCE_PLANKS, ItemTags.SPRUCE_LOGS,
-            Blocks.BIRCH_PLANKS, ItemTags.BIRCH_LOGS,
-            Blocks.JUNGLE_PLANKS, ItemTags.JUNGLE_LOGS,
-            Blocks.ACACIA_PLANKS, ItemTags.ACACIA_LOGS,
-            Blocks.DARK_OAK_PLANKS, ItemTags.DARK_OAK_LOGS,
-            Blocks.MANGROVE_PLANKS, ItemTags.MANGROVE_LOGS,
-            Blocks.CHERRY_PLANKS, ItemTags.CHERRY_LOGS,
-            Blocks.CRIMSON_PLANKS, ItemTags.CRIMSON_STEMS,
-            Blocks.WARPED_PLANKS, ItemTags.WARPED_STEMS
+    private static final Map<Block, TagKey<Item>> LOGS = Map.ofEntries(
+            Map.entry(Blocks.OAK_PLANKS, ItemTags.OAK_LOGS),
+            Map.entry(Blocks.SPRUCE_PLANKS, ItemTags.SPRUCE_LOGS),
+            Map.entry(Blocks.BIRCH_PLANKS, ItemTags.BIRCH_LOGS),
+            Map.entry(Blocks.JUNGLE_PLANKS, ItemTags.JUNGLE_LOGS),
+            Map.entry(Blocks.ACACIA_PLANKS, ItemTags.ACACIA_LOGS),
+            Map.entry(Blocks.DARK_OAK_PLANKS, ItemTags.DARK_OAK_LOGS),
+            Map.entry(Blocks.PALE_OAK_PLANKS, ItemTags.PALE_OAK_LOGS),
+            Map.entry(Blocks.MANGROVE_PLANKS, ItemTags.MANGROVE_LOGS),
+            Map.entry(Blocks.CHERRY_PLANKS, ItemTags.CHERRY_LOGS),
+            Map.entry(Blocks.CRIMSON_PLANKS, ItemTags.CRIMSON_STEMS),
+            Map.entry(Blocks.WARPED_PLANKS, ItemTags.WARPED_STEMS)
     );
 
     public VPULogRecipeProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> provider) {

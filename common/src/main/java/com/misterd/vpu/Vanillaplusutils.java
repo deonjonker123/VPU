@@ -55,7 +55,6 @@ public class Vanillaplusutils {
             blocks = registrar;
             VPUBlocks.register();
             VPUCopperBlocks.register();
-            VPUBackportBlocks.register();
             VPUPostBlocks.register();
             VPUGlassBlocks.register();
         });

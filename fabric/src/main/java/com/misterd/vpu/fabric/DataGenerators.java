@@ -17,11 +17,5 @@ public class DataGenerators implements DataGeneratorEntrypoint {
         pack.addProvider(VPUPostRecipeProvider::new);
         pack.addProvider(VPULogRecipeProvider::new);
         pack.addProvider(VPUAdvancementProvider::new);
-        pack.addProvider(VPUCobblemonProvider::new);
-        pack.addProvider(VPUBackportProvider::new);
-        pack.addProvider(VPUPostCompatProvider::cobblemon);
-        pack.addProvider(VPUPostCompatProvider::backport);
-        pack.addProvider(VPULogCompatProvider::cobblemon);
-        pack.addProvider(VPULogCompatProvider::backport);
     }
 }
