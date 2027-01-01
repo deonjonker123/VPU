@@ -5,9 +5,10 @@ import com.misterd.vpu.item.custom.BuildersTrowelItem;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
@@ -20,13 +21,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class GuiMixin {
 
     @Unique
-    private static final ResourceLocation VPU$LOCK_SPRITE = Vanillaplusutils.id("trowel_lock");
+    private static final Identifier VPU$LOCK_SPRITE = Vanillaplusutils.id("trowel_lock");
 
     @Unique
     private static final int VPU$LOCK_SIZE = 8;
 
-    @Inject(method = "renderItemHotbar", at = @At("TAIL"))
-    private void vpu$drawTrowelLocks(GuiGraphics graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    @Inject(method = "extractItemHotbar", at = @At("TAIL"))
+    private void vpu$drawTrowelLocks(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null) return;
 
@@ -35,13 +36,10 @@ public abstract class GuiMixin {
 
         int left = graphics.guiWidth() / 2 - 88;
         int top = graphics.guiHeight() - 19;
-        graphics.pose().pushPose();
-        graphics.pose().translate(0.0F, 0.0F, 300.0F);
         for (int slot = 0; slot < Inventory.getSelectionSize(); slot++) {
             if (BuildersTrowelItem.isSlotLocked(trowel, slot)) {
-                graphics.blitSprite(VPU$LOCK_SPRITE, left + slot * 20, top, VPU$LOCK_SIZE, VPU$LOCK_SIZE);
+                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, VPU$LOCK_SPRITE, left + slot * 20, top, VPU$LOCK_SIZE, VPU$LOCK_SIZE);
             }
         }
-        graphics.pose().popPose();
     }
 }

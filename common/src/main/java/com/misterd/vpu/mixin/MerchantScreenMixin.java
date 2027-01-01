@@ -8,6 +8,7 @@ import com.misterd.vpu.villager.TradeRerollMenu;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.MerchantScreen;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.MerchantMenu;
@@ -25,7 +26,7 @@ import java.util.List;
 public abstract class MerchantScreenMixin extends AbstractContainerScreen<MerchantMenu> {
 
     @Shadow
-    int scrollOff;
+    private int scrollOff;
 
     @Unique
     private final List<IconButton> vpu$lockButtons = new ArrayList<>();
@@ -66,14 +67,14 @@ public abstract class MerchantScreenMixin extends AbstractContainerScreen<Mercha
     }
 
     @Override
-    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
-        return vpu$rerollKey.press(vpu$rerollButton, keyCode, scanCode, modifiers) || super.keyPressed(keyCode, scanCode, modifiers);
+    public boolean keyPressed(KeyEvent event) {
+        return vpu$rerollKey.press(vpu$rerollButton, event) || super.keyPressed(event);
     }
 
     @Override
-    public boolean keyReleased(int keyCode, int scanCode, int modifiers) {
-        vpu$rerollKey.release(keyCode, scanCode, modifiers);
-        return super.keyReleased(keyCode, scanCode, modifiers);
+    public boolean keyReleased(KeyEvent event) {
+        vpu$rerollKey.release(event);
+        return super.keyReleased(event);
     }
 
     @Unique
@@ -103,8 +104,8 @@ public abstract class MerchantScreenMixin extends AbstractContainerScreen<Mercha
     }
 
     @Override
-    protected boolean hasClickedOutside(double mouseX, double mouseY, int guiLeft, int guiTop, int mouseButton) {
-        return super.hasClickedOutside(mouseX, mouseY, guiLeft, guiTop, mouseButton)
+    protected boolean hasClickedOutside(double mouseX, double mouseY, int guiLeft, int guiTop) {
+        return super.hasClickedOutside(mouseX, mouseY, guiLeft, guiTop)
                 && vpu$lockButtons.stream().noneMatch(button -> button.isMouseOver(mouseX, mouseY));
     }
 }

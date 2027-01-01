@@ -2,6 +2,7 @@ package com.misterd.vpu.client;
 
 import net.blay09.mods.kuma.api.ManagedKeyMapping;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.input.KeyEvent;
 
 public class ButtonHotkey {
 
@@ -12,14 +13,14 @@ public class ButtonHotkey {
         this.keyMapping = keyMapping;
     }
 
-    public boolean press(Button button, int keyCode, int scanCode, int modifiers) {
-        if (!keyMapping.isActiveAndMatchesKey(keyCode, scanCode, modifiers)) return false;
-        if (!held && button.visible && button.active) button.onPress();
+    public boolean press(Button button, KeyEvent event) {
+        if (!keyMapping.isActiveAndMatchesKey(event)) return false;
+        if (!held && button.visible && button.active) button.onPress(event);
         held = true;
         return true;
     }
 
-    public void release(int keyCode, int scanCode, int modifiers) {
-        if (keyMapping.matchesKey(keyCode, scanCode, modifiers)) held = false;
+    public void release(KeyEvent event) {
+        if (keyMapping.matchesKey(event.key(), event.scancode(), event.modifiers())) held = false;
     }
 }

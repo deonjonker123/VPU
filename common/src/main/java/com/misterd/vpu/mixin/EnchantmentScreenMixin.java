@@ -9,6 +9,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.EnchantmentScreen;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.EnchantmentMenu;
@@ -55,19 +56,19 @@ public abstract class EnchantmentScreenMixin extends AbstractContainerScreen<Enc
     }
 
     @Override
-    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
-        return vpu$isEnabled() && vpu$rerollKey.press(vpu$rerollButton, keyCode, scanCode, modifiers)
-                || super.keyPressed(keyCode, scanCode, modifiers);
+    public boolean keyPressed(KeyEvent event) {
+        return vpu$isEnabled() && vpu$rerollKey.press(vpu$rerollButton, event)
+                || super.keyPressed(event);
     }
 
     @Override
-    public boolean keyReleased(int keyCode, int scanCode, int modifiers) {
-        vpu$rerollKey.release(keyCode, scanCode, modifiers);
-        return super.keyReleased(keyCode, scanCode, modifiers);
+    public boolean keyReleased(KeyEvent event) {
+        vpu$rerollKey.release(event);
+        return super.keyReleased(event);
     }
 
-    @ModifyArg(method = "renderBg", index = 1, at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/client/gui/screens/inventory/EnchantmentScreen;renderBook(Lnet/minecraft/client/gui/GuiGraphics;IIF)V"))
+    @ModifyArg(method = "extractBackground", index = 1, at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/client/gui/screens/inventory/EnchantmentScreen;extractBook(Lnet/minecraft/client/gui/GuiGraphicsExtractor;II)V"))
     private int vpu$moveBook(int x) {
         return vpu$isEnabled() ? x - 10 : x;
     }

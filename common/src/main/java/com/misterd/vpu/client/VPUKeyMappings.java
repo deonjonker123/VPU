@@ -4,7 +4,7 @@ import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.item.custom.BuildersTrowelItem;
 import com.misterd.vpu.network.UndoTrowelPacket;
 import com.mojang.blaze3d.platform.InputConstants;
-import net.blay09.mods.balm.api.Balm;
+import net.blay09.mods.balm.Balm;
 import net.blay09.mods.kuma.api.InputBinding;
 import net.blay09.mods.kuma.api.KeyConflictContext;
 import net.blay09.mods.kuma.api.Kuma;
@@ -39,7 +39,6 @@ public class VPUKeyMappings {
         UNDO_TROWEL = Kuma.createKeyMapping(Vanillaplusutils.id("undo_trowel"))
                 .withContext(KeyConflictContext.WORLD)
                 .withDefault(InputBinding.key(InputConstants.KEY_Z))
-                .disableKeyRepeat()
                 .handleWorldInput(event -> undoTrowel())
                 .build();
     }

@@ -2,7 +2,7 @@ package com.misterd.vpu.mixin;
 
 import com.misterd.vpu.enchantment.Extraction;
 import com.misterd.vpu.enchantment.ExtractionMenu;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -47,14 +47,14 @@ public abstract class GrindstoneScreenMixin extends AbstractContainerScreen<Grin
     }
 
     @Override
-    protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        super.renderLabels(graphics, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+        super.extractLabels(graphics, mouseX, mouseY);
         Extraction extraction = ((ExtractionMenu) menu).vpu$getExtraction();
         if (extraction == null) return;
 
         Component cost = Component.translatable("container.repair.cost", extraction.getCost());
         int x = imageWidth - 10 - font.width(cost);
         graphics.fill(x - 2, 58, imageWidth - 8, 70, 0x4F000000);
-        graphics.drawString(font, cost, x, 60, extraction.canAfford(minecraft.player) ? 0x80FF20 : 0xFF6060);
+        graphics.text(font, cost, x, 60, extraction.canAfford(minecraft.player) ? 0xFF80FF20 : 0xFFFF6060);
     }
 }

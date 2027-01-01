@@ -17,7 +17,7 @@ public abstract class AnvilScreenMixin extends AbstractContainerScreen<AnvilMenu
         super(menu, playerInventory, title);
     }
 
-    @ModifyConstant(method = "renderLabels", constant = @Constant(intValue = 40))
+    @ModifyConstant(method = "extractLabels", constant = @Constant(intValue = 40))
     private int vpu$hideTooExpensive(int cap) {
         return !VPUFeatures.config().enchanting || menu.getSlot(0).getItem().getCount() > 1 ? cap : Integer.MAX_VALUE;
     }

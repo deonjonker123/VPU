@@ -1,11 +1,11 @@
 package com.misterd.vpu.gui.custom;
 
 import com.misterd.vpu.Vanillaplusutils;
-import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class IconButton extends Button {
     public static final int SIZE = 18;
@@ -13,10 +13,11 @@ public class IconButton extends Button {
     public static final int LOCKED_U = 18;
     public static final int REROLL_U = 36;
 
-    private static final ResourceLocation WIDGETS = Vanillaplusutils.id("textures/gui/widgets.png");
+    private static final Identifier WIDGETS = Vanillaplusutils.id("textures/gui/widgets.png");
     private static final int ICON_V = 18;
-    private static final float HOVER_BRIGHTNESS = 1.25F;
-    private static final float DISABLED_BRIGHTNESS = 0.5F;
+    private static final int HOVERED_ICON_V = 36;
+    private static final int ENABLED_COLOR = 0xFFFFFFFF;
+    private static final int DISABLED_COLOR = 0xFF808080;
 
     private int iconU;
 
@@ -30,12 +31,8 @@ public class IconButton extends Button {
     }
 
     @Override
-    protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        float brightness = !active ? DISABLED_BRIGHTNESS : isHovered() ? HOVER_BRIGHTNESS : 1.0F;
-        RenderSystem.enableBlend();
-        graphics.setColor(brightness, brightness, brightness, 1.0F);
-        graphics.blit(WIDGETS, getX(), getY(), iconU, ICON_V, SIZE, SIZE);
-        graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
-        RenderSystem.disableBlend();
+    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        int iconV = active && isHovered() ? HOVERED_ICON_V : ICON_V;
+        graphics.blit(RenderPipelines.GUI_TEXTURED, WIDGETS, getX(), getY(), iconU, iconV, SIZE, SIZE, 256, 256, active ? ENABLED_COLOR : DISABLED_COLOR);
     }
 }

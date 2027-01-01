@@ -1,20 +1,19 @@
 package com.misterd.vpu.mixin;
 
-import com.misterd.vpu.util.ElytraSlot;
-import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.player.AbstractClientPlayer;
-import net.minecraft.client.renderer.MultiBufferSource;
+import com.misterd.vpu.client.ElytraRenderState;
 import net.minecraft.client.renderer.entity.layers.CapeLayer;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(CapeLayer.class)
 public abstract class CapeLayerMixin {
 
-    @ModifyVariable(method = "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/client/player/AbstractClientPlayer;FFFFFF)V", at = @At("STORE"), ordinal = 0)
-    private ItemStack vpu$hideCapeUnderElytra(ItemStack chest, PoseStack poseStack, MultiBufferSource buffer, int packedLight, AbstractClientPlayer wearer) {
-        return ElytraSlot.getVisible(wearer, chest);
+    @Redirect(method = "submit(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/client/renderer/entity/state/AvatarRenderState;FF)V", at = @At(value = "FIELD",
+            target = "Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;chestEquipment:Lnet/minecraft/world/item/ItemStack;", ordinal = 0))
+    private ItemStack vpu$hideCapeUnderElytra(AvatarRenderState state) {
+        return ((ElytraRenderState) state).vpu$getElytra();
     }
 }

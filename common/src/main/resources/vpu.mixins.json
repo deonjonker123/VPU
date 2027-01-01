@@ -29,14 +29,16 @@
   "client": [
     "AnvilScreenMixin",
     "CapeLayerMixin",
-    "ElytraLayerMixin",
     "EnchantmentScreenMixin",
     "GrindstoneScreenMixin",
     "GuiMixin",
+    "HumanoidMobRendererMixin",
+    "HumanoidRenderStateMixin",
     "LevelRendererMixin",
     "MerchantScreenMixin",
     "MinecraftMixin",
-    "MouseHandlerMixin"
+    "MouseHandlerMixin",
+    "WingsLayerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

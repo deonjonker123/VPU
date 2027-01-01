@@ -2,7 +2,7 @@ package com.misterd.vpu.mixin;
 
 import com.misterd.vpu.item.custom.BuildersTrowelItem;
 import com.misterd.vpu.network.TrowelLockPacket;
-import net.blay09.mods.balm.api.Balm;
+import net.blay09.mods.balm.Balm;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
 import net.minecraft.client.player.LocalPlayer;
