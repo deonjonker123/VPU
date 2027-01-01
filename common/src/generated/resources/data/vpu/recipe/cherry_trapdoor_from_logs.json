@@ -3,9 +3,7 @@
   "category": "redstone",
   "group": "wooden_trapdoor",
   "key": {
-    "#": {
-      "tag": "minecraft:cherry_logs"
-    }
+    "#": "#minecraft:cherry_logs"
   },
   "pattern": [
     "###",

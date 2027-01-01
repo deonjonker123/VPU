@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "#": {
-      "item": "vpu:nether_brick_vertical_slab"
-    }
+    "#": "vpu:nether_brick_vertical_slab"
   },
   "pattern": [
     "#",

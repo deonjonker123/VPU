@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "#": {
-      "item": "vpu:jungle_vertical_slab"
-    }
+    "#": "vpu:jungle_vertical_slab"
   },
   "pattern": [
     "#",

@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "#": {
-      "item": "vpu:acacia_vertical_slab"
-    }
+    "#": "vpu:acacia_vertical_slab"
   },
   "pattern": [
     "#",

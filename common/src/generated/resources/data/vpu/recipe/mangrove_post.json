@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "#": {
-      "item": "vpu:mangrove_vertical_slab"
-    }
+    "#": "vpu:mangrove_vertical_slab"
   },
   "pattern": [
     "#",

@@ -1,15 +1,7 @@
 {
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:all_mods_loaded",
-      "values": [
-        "vanillabackport"
-      ]
-    }
-  ],
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_block": {
+    "has_pale_oak_planks": {
       "conditions": {
         "items": [
           {
@@ -26,16 +18,10 @@
       "trigger": "minecraft:recipe_unlocked"
     }
   },
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "vanillabackport"
-    }
-  ],
   "requirements": [
     [
       "has_the_recipe",
-      "has_block"
+      "has_pale_oak_planks"
     ]
   ],
   "rewards": {

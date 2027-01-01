@@ -17,17 +17,8 @@
     "minecraft:lilac",
     "minecraft:rose_bush",
     "minecraft:peony",
-    {
-      "id": "minecraft:wildflowers",
-      "required": false
-    },
-    {
-      "id": "minecraft:open_eyeblossom",
-      "required": false
-    },
-    {
-      "id": "minecraft:closed_eyeblossom",
-      "required": false
-    }
+    "minecraft:wildflowers",
+    "minecraft:open_eyeblossom",
+    "minecraft:closed_eyeblossom"
   ]
 }

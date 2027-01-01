@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "A": {
-      "item": "minecraft:netherite_axe"
-    },
-    "P": {
-      "item": "minecraft:netherite_pickaxe"
-    },
-    "S": {
-      "item": "minecraft:netherite_shovel"
-    },
-    "T": {
-      "item": "minecraft:stick"
-    }
+    "A": "minecraft:netherite_axe",
+    "P": "minecraft:netherite_pickaxe",
+    "S": "minecraft:netherite_shovel",
+    "T": "minecraft:stick"
   },
   "pattern": [
     "ASP",
@@ -21,7 +13,6 @@
     " T "
   ],
   "result": {
-    "count": 1,
     "id": "vpu:netherite_paxel"
   }
 }

@@ -11,8 +11,7 @@
     {
       "apply": {
         "model": "minecraft:block/red_carpet",
-        "x": 90,
-        "y": 0
+        "x": 90
       },
       "when": {
         "south": "true"

@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "vpu:charcoal_block"
-    }
+    "vpu:charcoal_block"
   ],
   "result": {
     "count": 9,

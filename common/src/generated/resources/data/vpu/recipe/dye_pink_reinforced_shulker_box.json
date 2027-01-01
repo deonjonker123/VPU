@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_transmute",
+  "category": "misc",
+  "group": "reinforced_shulker_box_dye",
+  "input": [
+    "vpu:reinforced_shulker_box",
+    "vpu:white_reinforced_shulker_box",
+    "vpu:orange_reinforced_shulker_box",
+    "vpu:magenta_reinforced_shulker_box",
+    "vpu:light_blue_reinforced_shulker_box",
+    "vpu:yellow_reinforced_shulker_box",
+    "vpu:lime_reinforced_shulker_box",
+    "vpu:pink_reinforced_shulker_box",
+    "vpu:gray_reinforced_shulker_box",
+    "vpu:light_gray_reinforced_shulker_box",
+    "vpu:cyan_reinforced_shulker_box",
+    "vpu:purple_reinforced_shulker_box",
+    "vpu:blue_reinforced_shulker_box",
+    "vpu:brown_reinforced_shulker_box",
+    "vpu:green_reinforced_shulker_box",
+    "vpu:red_reinforced_shulker_box",
+    "vpu:black_reinforced_shulker_box"
+  ],
+  "material": "minecraft:pink_dye",
+  "result": {
+    "id": "vpu:pink_reinforced_shulker_box"
+  }
+}

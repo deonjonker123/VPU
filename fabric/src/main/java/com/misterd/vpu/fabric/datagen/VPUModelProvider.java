@@ -4,28 +4,43 @@ import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.block.*;
 import com.misterd.vpu.block.custom.PostBlock;
 import com.misterd.vpu.block.custom.RopeBlock;
+import com.misterd.vpu.item.VPUArmorMaterials;
 import com.misterd.vpu.item.VPUItems;
 import com.misterd.vpu.util.SconceMount;
 import com.misterd.vpu.util.VPUBlockStateProperties;
 import com.misterd.vpu.util.VerticalSlabType;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
+import com.mojang.math.Transformation;
+import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.minecraft.client.data.models.BlockModelGenerators;
+import net.minecraft.client.data.models.ItemModelGenerators;
+import net.minecraft.client.data.models.MultiVariant;
+import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
+import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.client.data.models.blockstates.PropertyDispatch;
+import net.minecraft.client.data.models.model.*;
+import net.minecraft.client.renderer.block.dispatch.VariantMutator;
+import net.minecraft.client.renderer.blockentity.ShulkerBoxRenderer;
+import net.minecraft.client.renderer.item.ItemModel;
+import net.minecraft.client.renderer.special.ShulkerBoxSpecialRenderer;
+import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.Direction;
-import net.minecraft.data.models.BlockModelGenerators;
-import net.minecraft.data.models.ItemModelGenerators;
-import net.minecraft.data.models.blockstates.*;
-import net.minecraft.data.models.model.*;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.ArmorItem;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ShulkerBoxBlock;
 import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import org.joml.Matrix4f;
 
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+
+import static net.minecraft.client.data.models.BlockModelGenerators.*;
 
 public class VPUModelProvider extends FabricModelProvider {
     private static final ModelTemplate VERTICAL_SLAB_TEMPLATE = new ModelTemplate(
@@ -43,6 +58,8 @@ public class VPUModelProvider extends FabricModelProvider {
     private static final TextureSlot SCONCE_IRON = TextureSlot.create("iron");
     private static final TextureSlot SCONCE_RIVET = TextureSlot.create("rivet");
 
+    private static final float REINFORCEMENT_SCALE = 1.0075F;
+
     private static final Map<Block, TextureMapping> VERTICAL_SLAB_TEXTURES = Map.of(
             Blocks.SANDSTONE, textures("sandstone", "sandstone_top", "sandstone_bottom"),
             Blocks.RED_SANDSTONE, textures("red_sandstone", "red_sandstone_top", "red_sandstone_bottom"),
@@ -55,104 +72,99 @@ public class VPUModelProvider extends FabricModelProvider {
             Blocks.BLACKSTONE, textures("blackstone", "blackstone_top", "blackstone_top")
     );
 
-    public VPUModelProvider(FabricDataOutput output) {
+    public VPUModelProvider(FabricPackOutput output) {
         super(output);
     }
 
     private static TextureMapping textures(String side, String top, String bottom) {
         return new TextureMapping()
-                .put(TextureSlot.SIDE, ResourceLocation.withDefaultNamespace("block/" + side))
-                .put(TextureSlot.TOP, ResourceLocation.withDefaultNamespace("block/" + top))
-                .put(TextureSlot.BOTTOM, ResourceLocation.withDefaultNamespace("block/" + bottom));
+                .put(TextureSlot.SIDE, blockTexture(side))
+                .put(TextureSlot.TOP, blockTexture(top))
+                .put(TextureSlot.BOTTOM, blockTexture(bottom));
     }
 
-    private static Variant variant(ResourceLocation model) {
-        return Variant.variant().with(VariantProperties.MODEL, model);
+    private static Material blockTexture(String name) {
+        return new Material(Identifier.withDefaultNamespace("block/" + name));
     }
 
-    private static Variant variant(ResourceLocation model, VariantProperties.Rotation rotation) {
-        return variant(model).with(VariantProperties.Y_ROT, rotation);
-    }
-
-    private static Variant horizontalVariant(ResourceLocation model, Direction facing) {
-        return switch (facing) {
-            case EAST -> variant(model, VariantProperties.Rotation.R90);
-            case SOUTH -> variant(model, VariantProperties.Rotation.R180);
-            case WEST -> variant(model, VariantProperties.Rotation.R270);
-            default -> variant(model);
-        };
+    private static MultiVariant horizontalVariant(Identifier model, Direction facing) {
+        return plainVariant(model).with(switch (facing) {
+            case EAST -> Y_ROT_90;
+            case SOUTH -> Y_ROT_180;
+            case WEST -> Y_ROT_270;
+            default -> NOP;
+        });
     }
 
     private void createVerticalSlab(BlockModelGenerators gen, Block slabBlock, Block fullBlock) {
         TextureMapping mapping = VERTICAL_SLAB_TEXTURES.getOrDefault(fullBlock, TextureMapping.cube(fullBlock));
-        ResourceLocation modelId = VERTICAL_SLAB_TEMPLATE.create(slabBlock, mapping, gen.modelOutput);
-        gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(slabBlock)
-                .with(PropertyDispatch.property(VPUBlockStateProperties.VERTICAL_SLAB_TYPE)
-                        .select(VerticalSlabType.NORTH, variant(modelId))
-                        .select(VerticalSlabType.SOUTH, variant(modelId, VariantProperties.Rotation.R180))
-                        .select(VerticalSlabType.EAST, variant(modelId, VariantProperties.Rotation.R90))
-                        .select(VerticalSlabType.WEST, variant(modelId, VariantProperties.Rotation.R270))
-                        .select(VerticalSlabType.DOUBLE, variant(ModelLocationUtils.getModelLocation(fullBlock)))));
-        gen.delegateItemModel(slabBlock, modelId);
+        Identifier modelId = VERTICAL_SLAB_TEMPLATE.create(slabBlock, mapping, gen.modelOutput);
+        gen.blockStateOutput.accept(MultiVariantGenerator.dispatch(slabBlock)
+                .with(PropertyDispatch.initial(VPUBlockStateProperties.VERTICAL_SLAB_TYPE)
+                        .select(VerticalSlabType.NORTH, plainVariant(modelId))
+                        .select(VerticalSlabType.SOUTH, plainVariant(modelId).with(Y_ROT_180))
+                        .select(VerticalSlabType.EAST, plainVariant(modelId).with(Y_ROT_90))
+                        .select(VerticalSlabType.WEST, plainVariant(modelId).with(Y_ROT_270))
+                        .select(VerticalSlabType.DOUBLE, plainVariant(ModelLocationUtils.getModelLocation(fullBlock)))));
+        gen.registerSimpleItemModel(slabBlock, modelId);
     }
 
     private void createPost(BlockModelGenerators gen, Block post, Block fullBlock) {
         TextureMapping mapping = VERTICAL_SLAB_TEXTURES.getOrDefault(fullBlock, TextureMapping.cube(fullBlock));
-        ResourceLocation modelId = POST_TEMPLATE.create(post, mapping, gen.modelOutput);
+        Identifier modelId = POST_TEMPLATE.create(post, mapping, gen.modelOutput);
         gen.blockStateOutput.accept(MultiPartGenerator.multiPart(post)
-                .with(Condition.condition().term(PostBlock.NORTH_WEST, true), variant(modelId))
-                .with(Condition.condition().term(PostBlock.NORTH_EAST, true), postVariant(modelId, VariantProperties.Rotation.R90))
-                .with(Condition.condition().term(PostBlock.SOUTH_EAST, true), postVariant(modelId, VariantProperties.Rotation.R180))
-                .with(Condition.condition().term(PostBlock.SOUTH_WEST, true), postVariant(modelId, VariantProperties.Rotation.R270)));
-        gen.delegateItemModel(post, modelId);
+                .with(condition().term(PostBlock.NORTH_WEST, true), plainVariant(modelId))
+                .with(condition().term(PostBlock.NORTH_EAST, true), postVariant(modelId, Y_ROT_90))
+                .with(condition().term(PostBlock.SOUTH_EAST, true), postVariant(modelId, Y_ROT_180))
+                .with(condition().term(PostBlock.SOUTH_WEST, true), postVariant(modelId, Y_ROT_270)));
+        gen.registerSimpleItemModel(post, modelId);
     }
 
-    private static Variant postVariant(ResourceLocation model, VariantProperties.Rotation rotation) {
-        return variant(model, rotation).with(VariantProperties.UV_LOCK, true);
+    private static MultiVariant postVariant(Identifier model, VariantMutator rotation) {
+        return plainVariant(model).with(rotation).with(UV_LOCK);
     }
 
-    private void createGlassPane(BlockModelGenerators gen, Block pane, Block glass, Block edge) {
-        TextureMapping mapping = new TextureMapping()
-                .put(TextureSlot.PANE, TextureMapping.getBlockTexture(glass))
-                .put(TextureSlot.EDGE, TextureMapping.getBlockTexture(edge, "_top"));
-        ResourceLocation post = ModelTemplates.STAINED_GLASS_PANE_POST.create(pane, mapping, gen.modelOutput);
-        ResourceLocation side = ModelTemplates.STAINED_GLASS_PANE_SIDE.create(pane, mapping, gen.modelOutput);
-        ResourceLocation sideAlt = ModelTemplates.STAINED_GLASS_PANE_SIDE_ALT.create(pane, mapping, gen.modelOutput);
-        ResourceLocation noSide = ModelTemplates.STAINED_GLASS_PANE_NOSIDE.create(pane, mapping, gen.modelOutput);
-        ResourceLocation noSideAlt = ModelTemplates.STAINED_GLASS_PANE_NOSIDE_ALT.create(pane, mapping, gen.modelOutput);
+    private void createGlassPane(BlockModelGenerators gen, Block pane, Block glass) {
+        TextureMapping mapping = TextureMapping.pane(glass, pane).forceAllTranslucent();
+        Identifier post = ModelTemplates.STAINED_GLASS_PANE_POST.create(pane, mapping, gen.modelOutput);
+        Identifier side = ModelTemplates.STAINED_GLASS_PANE_SIDE.create(pane, mapping, gen.modelOutput);
+        Identifier sideAlt = ModelTemplates.STAINED_GLASS_PANE_SIDE_ALT.create(pane, mapping, gen.modelOutput);
+        Identifier noSide = ModelTemplates.STAINED_GLASS_PANE_NOSIDE.create(pane, mapping, gen.modelOutput);
+        Identifier noSideAlt = ModelTemplates.STAINED_GLASS_PANE_NOSIDE_ALT.create(pane, mapping, gen.modelOutput);
         gen.blockStateOutput.accept(MultiPartGenerator.multiPart(pane)
-                .with(variant(post))
-                .with(Condition.condition().term(BlockStateProperties.NORTH, true), variant(side))
-                .with(Condition.condition().term(BlockStateProperties.EAST, true), variant(side, VariantProperties.Rotation.R90))
-                .with(Condition.condition().term(BlockStateProperties.SOUTH, true), variant(sideAlt))
-                .with(Condition.condition().term(BlockStateProperties.WEST, true), variant(sideAlt, VariantProperties.Rotation.R90))
-                .with(Condition.condition().term(BlockStateProperties.NORTH, false), variant(noSide))
-                .with(Condition.condition().term(BlockStateProperties.EAST, false), variant(noSideAlt))
-                .with(Condition.condition().term(BlockStateProperties.SOUTH, false), variant(noSideAlt, VariantProperties.Rotation.R90))
-                .with(Condition.condition().term(BlockStateProperties.WEST, false), variant(noSide, VariantProperties.Rotation.R270)));
-        ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(pane.asItem()), TextureMapping.layer0(glass), gen.modelOutput);
+                .with(plainVariant(post))
+                .with(condition().term(BlockStateProperties.NORTH, true), plainVariant(side))
+                .with(condition().term(BlockStateProperties.EAST, true), plainVariant(side).with(Y_ROT_90))
+                .with(condition().term(BlockStateProperties.SOUTH, true), plainVariant(sideAlt))
+                .with(condition().term(BlockStateProperties.WEST, true), plainVariant(sideAlt).with(Y_ROT_90))
+                .with(condition().term(BlockStateProperties.NORTH, false), plainVariant(noSide))
+                .with(condition().term(BlockStateProperties.EAST, false), plainVariant(noSideAlt))
+                .with(condition().term(BlockStateProperties.SOUTH, false), plainVariant(noSideAlt).with(Y_ROT_90))
+                .with(condition().term(BlockStateProperties.WEST, false), plainVariant(noSide).with(Y_ROT_270)));
+        Identifier item = ModelTemplates.FLAT_ITEM.create(pane.asItem(), TextureMapping.layer0(glass), gen.modelOutput);
+        gen.registerSimpleItemModel(pane, item);
     }
 
     private void createWoodWall(BlockModelGenerators gen, Block wall, Block planks) {
         TextureMapping mapping = new TextureMapping().put(TextureSlot.WALL, TextureMapping.getBlockTexture(planks));
-        ResourceLocation post = ModelTemplates.WALL_POST.create(wall, mapping, gen.modelOutput);
-        ResourceLocation lowSide = ModelTemplates.WALL_LOW_SIDE.create(wall, mapping, gen.modelOutput);
-        ResourceLocation tallSide = ModelTemplates.WALL_TALL_SIDE.create(wall, mapping, gen.modelOutput);
-        ResourceLocation inventory = ModelTemplates.WALL_INVENTORY.create(wall, mapping, gen.modelOutput);
-        gen.blockStateOutput.accept(BlockModelGenerators.createWall(wall, post, lowSide, tallSide));
-        gen.delegateItemModel(wall, inventory);
+        Identifier post = ModelTemplates.WALL_POST.create(wall, mapping, gen.modelOutput);
+        Identifier lowSide = ModelTemplates.WALL_LOW_SIDE.create(wall, mapping, gen.modelOutput);
+        Identifier tallSide = ModelTemplates.WALL_TALL_SIDE.create(wall, mapping, gen.modelOutput);
+        Identifier inventory = ModelTemplates.WALL_INVENTORY.create(wall, mapping, gen.modelOutput);
+        gen.blockStateOutput.accept(createWall(wall, plainVariant(post), plainVariant(lowSide), plainVariant(tallSide)));
+        gen.registerSimpleItemModel(wall, inventory);
     }
 
     private void createHopper(BlockModelGenerators gen, Block hopper) {
-        ResourceLocation down = ModelLocationUtils.getModelLocation(hopper);
-        ResourceLocation side = ModelLocationUtils.getModelLocation(hopper, "_side");
-        gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(hopper)
-                .with(PropertyDispatch.property(BlockStateProperties.FACING_HOPPER)
-                        .select(Direction.DOWN, variant(down))
-                        .select(Direction.NORTH, variant(side))
-                        .select(Direction.EAST, variant(side, VariantProperties.Rotation.R90))
-                        .select(Direction.SOUTH, variant(side, VariantProperties.Rotation.R180))
-                        .select(Direction.WEST, variant(side, VariantProperties.Rotation.R270))));
+        Identifier down = ModelLocationUtils.getModelLocation(hopper);
+        Identifier side = ModelLocationUtils.getModelLocation(hopper, "_side");
+        gen.blockStateOutput.accept(MultiVariantGenerator.dispatch(hopper)
+                .with(PropertyDispatch.initial(BlockStateProperties.FACING_HOPPER)
+                        .select(Direction.DOWN, plainVariant(down))
+                        .select(Direction.NORTH, plainVariant(side))
+                        .select(Direction.EAST, plainVariant(side).with(Y_ROT_90))
+                        .select(Direction.SOUTH, plainVariant(side).with(Y_ROT_180))
+                        .select(Direction.WEST, plainVariant(side).with(Y_ROT_270))));
     }
 
     private void createCopperSconce(BlockModelGenerators gen, WeatherState state, Block copper) {
@@ -163,7 +175,7 @@ public class VPUModelProvider extends FabricModelProvider {
                 .put(SCONCE_IRON, TextureMapping.getBlockTexture(copper))
                 .put(SCONCE_RIVET, TextureMapping.getBlockTexture(Blocks.ANVIL));
 
-        Map<SconceMount, ResourceLocation> models = new EnumMap<>(SconceMount.class);
+        Map<SconceMount, Identifier> models = new EnumMap<>(SconceMount.class);
         for (SconceMount mount : SconceMount.values()) {
             String suffix = mount == SconceMount.BLOCK ? "" : "_" + mount.getSerializedName();
             ModelTemplate template = new ModelTemplate(Optional.of(Vanillaplusutils.id("block/sconce" + suffix)), Optional.empty(),
@@ -172,19 +184,19 @@ public class VPUModelProvider extends FabricModelProvider {
         }
 
         for (Block block : List.of(sconce, waxedSconce)) {
-            gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(block)
-                    .with(PropertyDispatch.properties(BlockStateProperties.HORIZONTAL_FACING, VPUBlockStateProperties.SCONCE_MOUNT)
+            gen.blockStateOutput.accept(MultiVariantGenerator.dispatch(block)
+                    .with(PropertyDispatch.initial(BlockStateProperties.HORIZONTAL_FACING, VPUBlockStateProperties.SCONCE_MOUNT)
                             .generate((facing, mount) -> horizontalVariant(models.get(mount), facing))));
-            gen.delegateItemModel(block, models.get(SconceMount.BLOCK));
+            gen.registerSimpleItemModel(block, models.get(SconceMount.BLOCK));
         }
     }
 
-    private void createBrazier(BlockModelGenerators gen, Block brazier, ResourceLocation unlit, ResourceLocation lit) {
-        gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(brazier)
-                .with(PropertyDispatch.property(BlockStateProperties.LIT)
-                        .select(false, variant(unlit))
-                        .select(true, variant(lit))));
-        gen.delegateItemModel(brazier, unlit);
+    private void createBrazier(BlockModelGenerators gen, Block brazier, Identifier unlit, Identifier lit) {
+        gen.blockStateOutput.accept(MultiVariantGenerator.dispatch(brazier)
+                .with(PropertyDispatch.initial(BlockStateProperties.LIT)
+                        .select(false, plainVariant(unlit))
+                        .select(true, plainVariant(lit))));
+        gen.registerSimpleItemModel(brazier, unlit);
     }
 
     private void createCopperBrazier(BlockModelGenerators gen, WeatherState state, Block copper) {
@@ -198,33 +210,33 @@ public class VPUModelProvider extends FabricModelProvider {
                 TextureSlot.PARTICLE, SCONCE_IRON, SCONCE_RIVET);
         ModelTemplate litTemplate = new ModelTemplate(Optional.of(Vanillaplusutils.id("block/brazier_lit")), Optional.empty(),
                 TextureSlot.PARTICLE, SCONCE_IRON, SCONCE_RIVET);
-        ResourceLocation unlit = unlitTemplate.create(brazier, mapping, gen.modelOutput);
-        ResourceLocation lit = litTemplate.createWithSuffix(brazier, "_lit", mapping, gen.modelOutput);
+        Identifier unlit = unlitTemplate.create(brazier, mapping, gen.modelOutput);
+        Identifier lit = litTemplate.createWithSuffix(brazier, "_lit", mapping, gen.modelOutput);
         createBrazier(gen, brazier, unlit, lit);
         createBrazier(gen, waxedBrazier, unlit, lit);
     }
 
     private void createRope(BlockModelGenerators gen, Block rope) {
-        ResourceLocation middle = ModelLocationUtils.getModelLocation(rope);
-        ResourceLocation end = ModelLocationUtils.getModelLocation(rope, "_end");
-        ResourceLocation hook = ModelLocationUtils.getModelLocation(rope, "_hook");
-        gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(rope)
-                .with(PropertyDispatch.properties(BlockStateProperties.HORIZONTAL_FACING, RopeBlock.HOOKED, RopeBlock.END)
-                        .generate((facing, hooked, last) -> hooked ? horizontalVariant(hook, facing) : variant(last ? end : middle))));
+        Identifier middle = ModelLocationUtils.getModelLocation(rope);
+        Identifier end = ModelLocationUtils.getModelLocation(rope, "_end");
+        Identifier hook = ModelLocationUtils.getModelLocation(rope, "_hook");
+        gen.blockStateOutput.accept(MultiVariantGenerator.dispatch(rope)
+                .with(PropertyDispatch.initial(BlockStateProperties.HORIZONTAL_FACING, RopeBlock.HOOKED, RopeBlock.END)
+                        .generate((facing, hooked, last) -> hooked ? horizontalVariant(hook, facing) : plainVariant(last ? end : middle))));
     }
 
     private void createWallCarpet(BlockModelGenerators gen, Block wallCarpet, Block carpet) {
-        ResourceLocation model = ModelLocationUtils.getModelLocation(carpet);
+        Identifier model = ModelLocationUtils.getModelLocation(carpet);
         gen.blockStateOutput.accept(MultiPartGenerator.multiPart(wallCarpet)
-                .with(Condition.condition().term(BlockStateProperties.DOWN, true), variant(model))
-                .with(Condition.condition().term(BlockStateProperties.SOUTH, true), hangingVariant(model, VariantProperties.Rotation.R0))
-                .with(Condition.condition().term(BlockStateProperties.WEST, true), hangingVariant(model, VariantProperties.Rotation.R90))
-                .with(Condition.condition().term(BlockStateProperties.NORTH, true), hangingVariant(model, VariantProperties.Rotation.R180))
-                .with(Condition.condition().term(BlockStateProperties.EAST, true), hangingVariant(model, VariantProperties.Rotation.R270)));
+                .with(condition().term(BlockStateProperties.DOWN, true), plainVariant(model))
+                .with(condition().term(BlockStateProperties.SOUTH, true), hangingVariant(model, NOP))
+                .with(condition().term(BlockStateProperties.WEST, true), hangingVariant(model, Y_ROT_90))
+                .with(condition().term(BlockStateProperties.NORTH, true), hangingVariant(model, Y_ROT_180))
+                .with(condition().term(BlockStateProperties.EAST, true), hangingVariant(model, Y_ROT_270)));
     }
 
-    private static Variant hangingVariant(ResourceLocation model, VariantProperties.Rotation rotation) {
-        return variant(model, rotation).with(VariantProperties.X_ROT, VariantProperties.Rotation.R90);
+    private static MultiVariant hangingVariant(Identifier model, VariantMutator rotation) {
+        return plainVariant(model).with(X_ROT_90).with(rotation);
     }
 
     private void createUtilityBlocks(BlockModelGenerators gen) {
@@ -232,21 +244,35 @@ public class VPUModelProvider extends FabricModelProvider {
         VPUShulkerBlocks.REINFORCED_SHULKER_BOXES.forEach((box, vanillaBox) -> createShulkerBox(gen, box.asBlock(), vanillaBox));
     }
 
-    private void createShulkerBox(BlockModelGenerators gen, Block box, Block particle) {
-        ResourceLocation model = ModelTemplates.PARTICLE_ONLY.create(box, TextureMapping.particle(particle), gen.modelOutput);
-        gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(box, variant(model)));
-        gen.delegateItemModel(box, ResourceLocation.withDefaultNamespace("item/template_shulker_box"));
+    private void createShulkerBox(BlockModelGenerators gen, Block box, Block vanillaBox) {
+        gen.blockStateOutput.accept(MultiVariantGenerator.dispatch(box, gen.createParticleOnlyBlockModel(box, vanillaBox)));
+
+        DyeColor color = ((ShulkerBoxBlock) vanillaBox).getColor();
+        ShulkerBoxSpecialRenderer.Unbaked shell = color == null ? new ShulkerBoxSpecialRenderer.Unbaked() : new ShulkerBoxSpecialRenderer.Unbaked(color);
+        ShulkerBoxSpecialRenderer.Unbaked reinforcement = new ShulkerBoxSpecialRenderer.Unbaked(Vanillaplusutils.id("reinforced_overlay"), 0.0F);
+        Transformation transformation = ShulkerBoxRenderer.modelTransform(Direction.UP);
+        Transformation reinforcementTransformation = new Transformation(new Matrix4f()
+                .translation(0.5F, 0.5F, 0.5F)
+                .scale(REINFORCEMENT_SCALE)
+                .translate(-0.5F, -0.5F, -0.5F)
+                .mul(transformation.getMatrix()));
+
+        Identifier base = ModelTemplates.SHULKER_BOX_INVENTORY.create(box.asItem(), TextureMapping.particle(vanillaBox), gen.modelOutput);
+        ItemModel.Unbaked model = ItemModelUtils.composite(
+                ItemModelUtils.specialModel(base, transformation, shell),
+                ItemModelUtils.specialModel(base, reinforcementTransformation, reinforcement));
+        gen.itemModelOutput.accept(box.asItem(), model);
     }
 
     private void createPoweredCube(BlockModelGenerators gen, Block block, String poweredSuffix) {
         TextureMapping poweredTextures = TextureMapping.cube(TextureMapping.getBlockTexture(block, poweredSuffix));
-        ResourceLocation unpowered = ModelTemplates.CUBE_ALL.create(block, TextureMapping.cube(block), gen.modelOutput);
-        ResourceLocation powered = ModelTemplates.CUBE_ALL.createWithSuffix(block, poweredSuffix, poweredTextures, gen.modelOutput);
-        gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(block)
-                .with(PropertyDispatch.property(BlockStateProperties.POWERED)
-                        .select(false, variant(unpowered))
-                        .select(true, variant(powered))));
-        gen.delegateItemModel(block, unpowered);
+        Identifier unpowered = ModelTemplates.CUBE_ALL.create(block, TextureMapping.cube(block), gen.modelOutput);
+        Identifier powered = ModelTemplates.CUBE_ALL.createWithSuffix(block, poweredSuffix, poweredTextures, gen.modelOutput);
+        gen.blockStateOutput.accept(MultiVariantGenerator.dispatch(block)
+                .with(PropertyDispatch.initial(BlockStateProperties.POWERED)
+                        .select(false, plainVariant(unpowered))
+                        .select(true, plainVariant(powered))));
+        gen.registerSimpleItemModel(block, unpowered);
     }
 
     @Override
@@ -254,8 +280,8 @@ public class VPUModelProvider extends FabricModelProvider {
         createUtilityBlocks(gen);
         gen.createTrivialCube(VPUBlocks.CHARCOAL_BLOCK.asBlock());
         gen.createFurnace(VPUBlocks.KILN.asBlock(), TexturedModel.ORIENTABLE);
-        gen.delegateItemModel(VPUBlocks.KILN.asBlock(), ModelLocationUtils.getModelLocation(VPUBlocks.KILN.asBlock()));
-        gen.delegateItemModel(VPUBlocks.SCONCE.asBlock(), Vanillaplusutils.id("block/sconce"));
+        gen.registerSimpleItemModel(VPUBlocks.KILN.asBlock(), ModelLocationUtils.getModelLocation(VPUBlocks.KILN.asBlock()));
+        gen.registerSimpleItemModel(VPUBlocks.SCONCE.asBlock(), Vanillaplusutils.id("block/sconce"));
         createCopperSconce(gen, WeatherState.UNAFFECTED, Blocks.COPPER_BLOCK);
         createCopperSconce(gen, WeatherState.EXPOSED, Blocks.EXPOSED_COPPER);
         createCopperSconce(gen, WeatherState.WEATHERED, Blocks.WEATHERED_COPPER);
@@ -275,7 +301,7 @@ public class VPUModelProvider extends FabricModelProvider {
         });
         VPUPostBlocks.POSTS.forEach((post, fullBlock) -> createPost(gen, post.asBlock(), fullBlock));
         VPUBlocks.WOOD_WALLS.forEach((wall, planks) -> createWoodWall(gen, wall.asBlock(), planks));
-        createGlassPane(gen, VPUGlassBlocks.TINTED_GLASS_PANE.asBlock(), Blocks.TINTED_GLASS, VPUGlassBlocks.TINTED_GLASS_PANE.asBlock());
+        createGlassPane(gen, VPUGlassBlocks.TINTED_GLASS_PANE.asBlock(), Blocks.TINTED_GLASS);
         VPUCarpetBlocks.WALL_CARPETS.forEach((wallCarpet, carpet) -> createWallCarpet(gen, wallCarpet.asBlock(), carpet));
     }
 
@@ -298,10 +324,16 @@ public class VPUModelProvider extends FabricModelProvider {
         gen.generateFlatItem(VPUItems.EMERALD_AXE.asItem(), ModelTemplates.FLAT_HANDHELD_ITEM);
         gen.generateFlatItem(VPUItems.EMERALD_SHOVEL.asItem(), ModelTemplates.FLAT_HANDHELD_ITEM);
         gen.generateFlatItem(VPUItems.EMERALD_HOE.asItem(), ModelTemplates.FLAT_HANDHELD_ITEM);
-        gen.generateArmorTrims((ArmorItem) VPUItems.EMERALD_HELMET.asItem());
-        gen.generateArmorTrims((ArmorItem) VPUItems.EMERALD_CHESTPLATE.asItem());
-        gen.generateArmorTrims((ArmorItem) VPUItems.EMERALD_LEGGINGS.asItem());
-        gen.generateArmorTrims((ArmorItem) VPUItems.EMERALD_BOOTS.asItem());
+        createArmor(gen, VPUItems.EMERALD_HELMET, ItemModelGenerators.TRIM_PREFIX_HELMET);
+        createArmor(gen, VPUItems.EMERALD_CHESTPLATE, ItemModelGenerators.TRIM_PREFIX_CHESTPLATE);
+        createArmor(gen, VPUItems.EMERALD_LEGGINGS, ItemModelGenerators.TRIM_PREFIX_LEGGINGS);
+        createArmor(gen, VPUItems.EMERALD_BOOTS, ItemModelGenerators.TRIM_PREFIX_BOOTS);
         gen.generateFlatItem(VPUItems.EMERALD_HORSE_ARMOR.asItem(), ModelTemplates.FLAT_ITEM);
+        gen.generateFlatItem(VPUItems.EMERALD_NAUTILUS_ARMOR.asItem(), ModelTemplates.FLAT_ITEM);
+        gen.generateSpear(VPUItems.EMERALD_SPEAR.asItem());
+    }
+
+    private static void createArmor(ItemModelGenerators gen, ItemLike armor, Identifier trimPrefix) {
+        gen.generateTrimmableItem(armor.asItem(), VPUArmorMaterials.EMERALD.assetId(), trimPrefix, false);
     }
 }

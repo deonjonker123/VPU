@@ -1,8 +1,5 @@
 {
   "values": [
-    {
-      "id": "vpu:emerald_spear",
-      "required": false
-    }
+    "vpu:emerald_spear"
   ]
 }

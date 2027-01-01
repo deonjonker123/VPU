@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "#": {
-      "item": "vpu:mud_brick_vertical_slab"
-    }
+    "#": "vpu:mud_brick_vertical_slab"
   },
   "pattern": [
     "#",

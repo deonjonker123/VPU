@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "#": {
-      "item": "vpu:cherry_vertical_slab"
-    }
+    "#": "vpu:cherry_vertical_slab"
   },
   "pattern": [
     "#",

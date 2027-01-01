@@ -3,9 +3,7 @@
   "category": "building",
   "group": "wooden_slab",
   "key": {
-    "#": {
-      "tag": "minecraft:jungle_logs"
-    }
+    "#": "#minecraft:jungle_logs"
   },
   "pattern": [
     "###"

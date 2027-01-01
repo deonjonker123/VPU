@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "M": {
-      "item": "minecraft:iron_ingot"
-    },
-    "P": {
-      "item": "minecraft:shulker_box"
-    }
+    "M": "minecraft:iron_ingot",
+    "P": "minecraft:shulker_box"
   },
   "pattern": [
     "MMM",
@@ -15,7 +11,6 @@
     "MMM"
   ],
   "result": {
-    "count": 1,
     "id": "vpu:reinforced_shulker_box"
   }
 }

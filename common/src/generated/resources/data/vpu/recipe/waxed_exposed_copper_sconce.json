@@ -2,15 +2,10 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "vpu:exposed_copper_sconce"
-    },
-    {
-      "item": "minecraft:honeycomb"
-    }
+    "vpu:exposed_copper_sconce",
+    "minecraft:honeycomb"
   ],
   "result": {
-    "count": 1,
     "id": "vpu:waxed_exposed_copper_sconce"
   }
 }

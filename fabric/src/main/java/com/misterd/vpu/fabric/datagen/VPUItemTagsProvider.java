@@ -4,8 +4,8 @@ import com.misterd.vpu.block.VPUBlocks;
 import com.misterd.vpu.block.VPUPostBlocks;
 import com.misterd.vpu.item.VPUItems;
 import com.misterd.vpu.tag.VPUItemTags;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -14,8 +14,8 @@ import net.minecraft.world.item.Items;
 
 import java.util.concurrent.CompletableFuture;
 
-public class VPUItemTagsProvider extends FabricTagProvider.ItemTagProvider {
-    public VPUItemTagsProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+public class VPUItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
+    public VPUItemTagsProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
         super(output, registriesFuture);
     }
 
@@ -25,29 +25,30 @@ public class VPUItemTagsProvider extends FabricTagProvider.ItemTagProvider {
         addPaxels(ItemTags.AXES);
         addPaxels(ItemTags.SHOVELS);
         addPaxels(ItemTags.CLUSTER_MAX_HARVESTABLES);
-        getOrCreateTagBuilder(ItemTags.SWORDS).add(VPUItems.EMERALD_SWORD.asItem());
-        getOrCreateTagBuilder(ItemTags.PICKAXES).add(VPUItems.EMERALD_PICKAXE.asItem());
-        getOrCreateTagBuilder(ItemTags.AXES).add(VPUItems.EMERALD_AXE.asItem());
-        getOrCreateTagBuilder(ItemTags.SHOVELS).add(VPUItems.EMERALD_SHOVEL.asItem());
-        getOrCreateTagBuilder(ItemTags.HOES).add(VPUItems.EMERALD_HOE.asItem());
-        getOrCreateTagBuilder(ItemTags.CLUSTER_MAX_HARVESTABLES).add(VPUItems.EMERALD_PICKAXE.asItem());
-        getOrCreateTagBuilder(ItemTags.HEAD_ARMOR).add(VPUItems.EMERALD_HELMET.asItem());
-        getOrCreateTagBuilder(ItemTags.CHEST_ARMOR).add(VPUItems.EMERALD_CHESTPLATE.asItem());
-        getOrCreateTagBuilder(ItemTags.LEG_ARMOR).add(VPUItems.EMERALD_LEGGINGS.asItem());
-        getOrCreateTagBuilder(ItemTags.FOOT_ARMOR).add(VPUItems.EMERALD_BOOTS.asItem());
-        getOrCreateTagBuilder(ItemTags.TRIMMABLE_ARMOR)
+        valueLookupBuilder(ItemTags.SWORDS).add(VPUItems.EMERALD_SWORD.asItem());
+        valueLookupBuilder(ItemTags.SPEARS).add(VPUItems.EMERALD_SPEAR.asItem());
+        valueLookupBuilder(ItemTags.PICKAXES).add(VPUItems.EMERALD_PICKAXE.asItem());
+        valueLookupBuilder(ItemTags.AXES).add(VPUItems.EMERALD_AXE.asItem());
+        valueLookupBuilder(ItemTags.SHOVELS).add(VPUItems.EMERALD_SHOVEL.asItem());
+        valueLookupBuilder(ItemTags.HOES).add(VPUItems.EMERALD_HOE.asItem());
+        valueLookupBuilder(ItemTags.CLUSTER_MAX_HARVESTABLES).add(VPUItems.EMERALD_PICKAXE.asItem());
+        valueLookupBuilder(ItemTags.HEAD_ARMOR).add(VPUItems.EMERALD_HELMET.asItem());
+        valueLookupBuilder(ItemTags.CHEST_ARMOR).add(VPUItems.EMERALD_CHESTPLATE.asItem());
+        valueLookupBuilder(ItemTags.LEG_ARMOR).add(VPUItems.EMERALD_LEGGINGS.asItem());
+        valueLookupBuilder(ItemTags.FOOT_ARMOR).add(VPUItems.EMERALD_BOOTS.asItem());
+        valueLookupBuilder(ItemTags.TRIMMABLE_ARMOR)
                 .add(VPUItems.EMERALD_HELMET.asItem())
                 .add(VPUItems.EMERALD_CHESTPLATE.asItem())
                 .add(VPUItems.EMERALD_LEGGINGS.asItem())
                 .add(VPUItems.EMERALD_BOOTS.asItem());
 
-        var woodenSlabs = getOrCreateTagBuilder(ItemTags.WOODEN_SLABS);
+        var woodenSlabs = valueLookupBuilder(ItemTags.WOODEN_SLABS);
         VPUBlocks.WOOD_VERTICAL_SLABS.keySet().forEach(slab -> woodenSlabs.add(slab.asItem()));
 
-        var walls = getOrCreateTagBuilder(ItemTags.WALLS);
+        var walls = valueLookupBuilder(ItemTags.WALLS);
         VPUBlocks.WOOD_WALLS.keySet().forEach(wall -> walls.add(wall.asItem()));
 
-        var nonFlammable = getOrCreateTagBuilder(ItemTags.NON_FLAMMABLE_WOOD)
+        var nonFlammable = valueLookupBuilder(ItemTags.NON_FLAMMABLE_WOOD)
                 .add(VPUBlocks.CRIMSON_VERTICAL_SLAB.asItem())
                 .add(VPUBlocks.WARPED_VERTICAL_SLAB.asItem())
                 .add(VPUBlocks.CRIMSON_WALL.asItem())
@@ -56,7 +57,7 @@ public class VPUItemTagsProvider extends FabricTagProvider.ItemTagProvider {
             if (slab == VPUBlocks.CRIMSON_VERTICAL_SLAB || slab == VPUBlocks.WARPED_VERTICAL_SLAB) nonFlammable.add(post.asItem());
         });
 
-        getOrCreateTagBuilder(VPUItemTags.KILN_SMELTABLES)
+        valueLookupBuilder(VPUItemTags.KILN_SMELTABLES)
                 .addOptionalTag(ItemTags.SMELTS_TO_GLASS)
                 .add(Items.COBBLESTONE)
                 .add(Items.STONE)
@@ -92,7 +93,7 @@ public class VPUItemTagsProvider extends FabricTagProvider.ItemTagProvider {
     }
 
     private void addPaxels(TagKey<Item> tag) {
-        getOrCreateTagBuilder(tag)
+        valueLookupBuilder(tag)
                 .add(VPUItems.STONE_PAXEL.asItem())
                 .add(VPUItems.IRON_PAXEL.asItem())
                 .add(VPUItems.EMERALD_PAXEL.asItem())

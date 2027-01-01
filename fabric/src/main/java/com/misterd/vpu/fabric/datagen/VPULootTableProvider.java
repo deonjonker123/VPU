@@ -5,9 +5,9 @@ import com.misterd.vpu.block.custom.PostBlock;
 import com.misterd.vpu.block.custom.WallCarpetBlock;
 import com.misterd.vpu.util.VPUBlockStateProperties;
 import com.misterd.vpu.util.VerticalSlabType;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootTableProvider;
-import net.minecraft.advancements.critereon.StatePropertiesPredicate;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootSubProvider;
+import net.minecraft.advancements.criterion.StatePropertiesPredicate;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
@@ -21,10 +21,10 @@ import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
-public class VPULootTableProvider extends FabricBlockLootTableProvider {
+public class VPULootTableProvider extends FabricBlockLootSubProvider {
     private static final List<BooleanProperty> POST_CORNERS = List.of(PostBlock.NORTH_WEST, PostBlock.NORTH_EAST, PostBlock.SOUTH_EAST, PostBlock.SOUTH_WEST);
 
-    public VPULootTableProvider(FabricDataOutput dataOutput, CompletableFuture<HolderLookup.Provider> provider) {
+    public VPULootTableProvider(FabricPackOutput dataOutput, CompletableFuture<HolderLookup.Provider> provider) {
         super(dataOutput, provider);
     }
 

@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "minecraft:iron_ingot"
-    },
-    "F": {
-      "item": "minecraft:furnace"
-    },
-    "S": {
-      "tag": "minecraft:terracotta"
-    }
+    "B": "minecraft:iron_ingot",
+    "F": "minecraft:furnace",
+    "S": "#minecraft:terracotta"
   },
   "pattern": [
     "BBB",
@@ -18,7 +12,6 @@
     "SSS"
   ],
   "result": {
-    "count": 1,
     "id": "vpu:kiln"
   }
 }

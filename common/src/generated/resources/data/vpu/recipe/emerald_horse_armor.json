@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "M": {
-      "item": "minecraft:emerald"
-    }
+    "M": "minecraft:emerald"
   },
   "pattern": [
     "M M",
@@ -12,7 +10,6 @@
     "M M"
   ],
   "result": {
-    "count": 1,
     "id": "vpu:emerald_horse_armor"
   }
 }

@@ -2,33 +2,16 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "vpu:charcoal_bits"
-    },
-    {
-      "item": "vpu:charcoal_bits"
-    },
-    {
-      "item": "vpu:charcoal_bits"
-    },
-    {
-      "item": "vpu:charcoal_bits"
-    },
-    {
-      "item": "vpu:charcoal_bits"
-    },
-    {
-      "item": "vpu:charcoal_bits"
-    },
-    {
-      "item": "vpu:charcoal_bits"
-    },
-    {
-      "item": "vpu:charcoal_bits"
-    }
+    "vpu:charcoal_bits",
+    "vpu:charcoal_bits",
+    "vpu:charcoal_bits",
+    "vpu:charcoal_bits",
+    "vpu:charcoal_bits",
+    "vpu:charcoal_bits",
+    "vpu:charcoal_bits",
+    "vpu:charcoal_bits"
   ],
   "result": {
-    "count": 1,
     "id": "minecraft:charcoal"
   }
 }

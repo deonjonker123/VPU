@@ -3,9 +3,7 @@
   "category": "redstone",
   "group": "wooden_trapdoor",
   "key": {
-    "#": {
-      "tag": "minecraft:jungle_logs"
-    }
+    "#": "#minecraft:jungle_logs"
   },
   "pattern": [
     "###",

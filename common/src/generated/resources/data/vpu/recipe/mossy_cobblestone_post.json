@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "#": {
-      "item": "vpu:mossy_cobblestone_vertical_slab"
-    }
+    "#": "vpu:mossy_cobblestone_vertical_slab"
   },
   "pattern": [
     "#",

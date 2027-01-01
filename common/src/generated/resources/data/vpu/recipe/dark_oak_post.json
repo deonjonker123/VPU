@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "#": {
-      "item": "vpu:dark_oak_vertical_slab"
-    }
+    "#": "vpu:dark_oak_vertical_slab"
   },
   "pattern": [
     "#",

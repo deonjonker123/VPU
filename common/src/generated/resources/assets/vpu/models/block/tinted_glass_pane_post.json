@@ -1,7 +1,13 @@
 {
   "parent": "minecraft:block/template_glass_pane_post",
   "textures": {
-    "edge": "vpu:block/tinted_glass_pane_top",
-    "pane": "minecraft:block/tinted_glass"
+    "edge": {
+      "force_translucent": true,
+      "sprite": "vpu:block/tinted_glass_pane_top"
+    },
+    "pane": {
+      "force_translucent": true,
+      "sprite": "minecraft:block/tinted_glass"
+    }
   }
 }

@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "#": {
-      "item": "vpu:weathered_copper_vertical_slab"
-    }
+    "#": "vpu:weathered_copper_vertical_slab"
   },
   "pattern": [
     "#",

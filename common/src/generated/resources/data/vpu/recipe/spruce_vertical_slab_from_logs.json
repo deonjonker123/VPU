@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "#": {
-      "tag": "minecraft:spruce_logs"
-    }
+    "#": "#minecraft:spruce_logs"
   },
   "pattern": [
     "#",

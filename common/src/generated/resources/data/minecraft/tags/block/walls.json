@@ -9,23 +9,8 @@
     "vpu:jungle_wall",
     "vpu:mangrove_wall",
     "vpu:oak_wall",
+    "vpu:pale_oak_wall",
     "vpu:spruce_wall",
-    "vpu:warped_wall",
-    {
-      "id": "vpu:apricorn_wall",
-      "required": false
-    },
-    {
-      "id": "vpu:saccharine_wall",
-      "required": false
-    },
-    {
-      "id": "vpu:pale_oak_wall",
-      "required": false
-    },
-    {
-      "id": "vpu:poplar_wall",
-      "required": false
-    }
+    "vpu:warped_wall"
   ]
 }

@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "A": {
-      "item": "minecraft:stone_axe"
-    },
-    "P": {
-      "item": "minecraft:stone_pickaxe"
-    },
-    "S": {
-      "item": "minecraft:stone_shovel"
-    },
-    "T": {
-      "item": "minecraft:stick"
-    }
+    "A": "minecraft:stone_axe",
+    "P": "minecraft:stone_pickaxe",
+    "S": "minecraft:stone_shovel",
+    "T": "minecraft:stick"
   },
   "pattern": [
     "ASP",
@@ -21,7 +13,6 @@
     " T "
   ],
   "result": {
-    "count": 1,
     "id": "vpu:stone_paxel"
   }
 }

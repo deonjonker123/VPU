@@ -6,12 +6,11 @@
   },
   "display": {
     "announce_to_chat": false,
-    "background": "minecraft:textures/block/deepslate_bricks.png",
+    "background": "minecraft:block/deepslate_bricks",
     "description": {
       "translate": "advancements.vpu.root.description"
     },
     "icon": {
-      "count": 1,
       "id": "vpu:builders_trowel"
     },
     "show_toast": false,

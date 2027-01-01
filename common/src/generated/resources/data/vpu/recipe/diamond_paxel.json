@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "A": {
-      "item": "minecraft:diamond_axe"
-    },
-    "P": {
-      "item": "minecraft:diamond_pickaxe"
-    },
-    "S": {
-      "item": "minecraft:diamond_shovel"
-    },
-    "T": {
-      "item": "minecraft:stick"
-    }
+    "A": "minecraft:diamond_axe",
+    "P": "minecraft:diamond_pickaxe",
+    "S": "minecraft:diamond_shovel",
+    "T": "minecraft:stick"
   },
   "pattern": [
     "ASP",
@@ -21,7 +13,6 @@
     " T "
   ],
   "result": {
-    "count": 1,
     "id": "vpu:diamond_paxel"
   }
 }

@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "#": {
-      "item": "vpu:warped_vertical_slab"
-    }
+    "#": "vpu:warped_vertical_slab"
   },
   "pattern": [
     "#",
