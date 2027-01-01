@@ -4,21 +4,14 @@ import com.misterd.vpu.entity.LavaBoat;
 import com.misterd.vpu.item.VPUItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.vehicle.Boat;
-import net.minecraft.world.entity.vehicle.ChestBoat;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.entity.vehicle.boat.ChestBoat;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.Level;
 
 public class ObsidianChestBoat extends ChestBoat implements LavaBoat {
 
-    public ObsidianChestBoat(EntityType<? extends Boat> type, Level level) {
-        super(type, level);
-    }
-
-    @Override
-    public Item getDropItem() {
-        return VPUItems.OBSIDIAN_CHEST_BOAT.asItem();
+    public ObsidianChestBoat(EntityType<? extends ChestBoat> type, Level level) {
+        super(type, level, VPUItems.OBSIDIAN_CHEST_BOAT::asItem);
     }
 
     @Override

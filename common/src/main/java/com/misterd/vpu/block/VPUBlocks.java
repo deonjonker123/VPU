@@ -1,14 +1,14 @@
 package com.misterd.vpu.block;
 
-import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.block.custom.*;
+import com.misterd.vpu.Vanillaplusutils;
 import net.blay09.mods.balm.world.level.block.DeferredBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.PushReaction;
 
 import java.util.EnumMap;
@@ -16,6 +16,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.function.BiFunction;
 import java.util.function.Function;
+import java.util.function.Supplier;
 
 public class VPUBlocks {
     public static final Map<DeferredBlock, Block> WOOD_VERTICAL_SLABS = new LinkedHashMap<>();
@@ -109,6 +110,10 @@ public class VPUBlocks {
         return Vanillaplusutils.blocks.register(name, function, p -> p).withDefaultItem().asDeferredBlock();
     }
 
+    static DeferredBlock registerCopy(String name, Function<BlockBehaviour.Properties, Block> function, Supplier<? extends Block> original) {
+        return Vanillaplusutils.blocks.register(name, function, p -> BlockBehaviour.Properties.ofFullCopy(original.get())).withDefaultItem().asDeferredBlock();
+    }
+
     private static Map<WeatherState, DeferredBlock> registerCopperSconces(String prefix, BiFunction<WeatherState, BlockBehaviour.Properties, Block> factory) {
         Map<WeatherState, DeferredBlock> sconces = new EnumMap<>(WeatherState.class);
         for (WeatherState state : WeatherState.values()) {
@@ -120,13 +125,13 @@ public class VPUBlocks {
     }
 
     private static DeferredBlock registerVerticalSlab(String name, Block fullBlock, Map<DeferredBlock, Block> slabs) {
-        DeferredBlock slab = registerBlock(name, p -> new VerticalSlabBlock(BlockBehaviour.Properties.ofFullCopy(fullBlock)));
+        DeferredBlock slab = registerCopy(name, VerticalSlabBlock::new, () -> fullBlock);
         slabs.put(slab, fullBlock);
         return slab;
     }
 
     private static DeferredBlock registerWoodWall(String name, Block planks) {
-        DeferredBlock wall = registerBlock(name, p -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(planks).forceSolidOn()));
+        DeferredBlock wall = registerCopy(name, p -> new WallBlock(p.forceSolidOn()), () -> planks);
         WOOD_WALLS.put(wall, planks);
         return wall;
     }

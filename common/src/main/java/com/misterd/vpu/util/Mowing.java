@@ -1,8 +1,8 @@
 package com.misterd.vpu.util;
 
-import com.misterd.vpu.Vanillaplusutils;
-import com.misterd.vpu.item.VPUTiers;
+import com.misterd.vpu.item.VPUItems;
 import com.misterd.vpu.tag.VPUBlockTags;
+import com.misterd.vpu.Vanillaplusutils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -12,15 +12,13 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Tier;
-import net.minecraft.world.item.TieredItem;
-import net.minecraft.world.item.Tiers;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 public class Mowing {
     private static final int HEIGHT = 2;
@@ -63,7 +61,7 @@ public class Mowing {
         if (!state.is(plants) || !level.mayInteract(player, pos)) return false;
         if (!player.gameMode.destroyBlock(pos)) return false;
 
-        level.sendParticles(player, new BlockParticleOption(ParticleTypes.BLOCK, state), false, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 6, 0.25, 0.25, 0.25, 0.05);
+        level.sendParticles(player, new BlockParticleOption(ParticleTypes.BLOCK, state), false, false, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 6, 0.25, 0.25, 0.25, 0.05);
         return true;
     }
 
@@ -76,12 +74,9 @@ public class Mowing {
     }
 
     private static int getRadius(ItemStack hoe) {
-        if (!(hoe.getItem() instanceof TieredItem item)) return 3;
-
-        Tier tier = item.getTier();
-        if (tier == Tiers.WOOD || tier == Tiers.STONE) return 2;
-        if (tier == Tiers.DIAMOND || tier == VPUTiers.EMERALD) return 4;
-        if (tier == Tiers.NETHERITE) return 5;
+        if (hoe.is(Items.WOODEN_HOE) || hoe.is(Items.STONE_HOE)) return 2;
+        if (hoe.is(Items.DIAMOND_HOE) || hoe.is(VPUItems.EMERALD_HOE.asItem())) return 4;
+        if (hoe.is(Items.NETHERITE_HOE)) return 5;
         return 3;
     }
 }

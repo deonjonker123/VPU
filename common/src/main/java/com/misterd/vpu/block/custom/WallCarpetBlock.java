@@ -1,31 +1,31 @@
 package com.misterd.vpu.block.custom;
 
-import com.google.common.collect.ImmutableMap;
 import com.misterd.vpu.util.VPUFeatures;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
 import java.util.function.UnaryOperator;
 
 public class WallCarpetBlock extends Block {
@@ -41,10 +41,10 @@ public class WallCarpetBlock extends Block {
     );
 
     private final Block carpet;
-    private final ImmutableMap<BlockState, VoxelShape> shapes;
+    private final Function<BlockState, VoxelShape> shapes;
 
     public WallCarpetBlock(Block carpet, Properties properties) {
-        super(properties);
+        super(properties.overrideDescription(carpet.getDescriptionId()));
         this.carpet = carpet;
         BlockState state = this.defaultBlockState();
         for (BooleanProperty side : SIDES) {
@@ -100,7 +100,7 @@ public class WallCarpetBlock extends Block {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+    protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction direction, BlockPos neighborPos, BlockState neighborState, RandomSource random) {
         if (direction == Direction.UP || !state.getValue(getProperty(direction)) || isSupported(level, pos, direction)) return state;
 
         BlockState remaining = state.setValue(getProperty(direction), false);
@@ -113,7 +113,7 @@ public class WallCarpetBlock extends Block {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return shapes.get(state);
+        return shapes.apply(state);
     }
 
     @Override
@@ -122,13 +122,8 @@ public class WallCarpetBlock extends Block {
     }
 
     @Override
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
+    protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
         return new ItemStack(carpet);
-    }
-
-    @Override
-    public String getDescriptionId() {
-        return carpet.getDescriptionId();
     }
 
     @Override

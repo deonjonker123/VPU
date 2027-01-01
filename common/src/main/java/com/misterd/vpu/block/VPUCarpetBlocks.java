@@ -1,14 +1,14 @@
 package com.misterd.vpu.block;
 
-import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.block.custom.WallCarpetBlock;
+import com.misterd.vpu.Vanillaplusutils;
 import net.blay09.mods.balm.world.level.block.DeferredBlock;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.PushReaction;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -40,7 +40,7 @@ public class VPUCarpetBlocks {
     private static void registerWallCarpet(Block carpet) {
         String name = BuiltInRegistries.BLOCK.getKey(carpet).getPath().replace("_carpet", "_wall_carpet");
         DeferredBlock wallCarpet = Vanillaplusutils.blocks.register(name,
-                        p -> new WallCarpetBlock(carpet, BlockBehaviour.Properties.ofFullCopy(carpet).pushReaction(PushReaction.DESTROY)), p -> p)
+                        p -> new WallCarpetBlock(carpet, p), p -> BlockBehaviour.Properties.ofFullCopy(carpet).pushReaction(PushReaction.DESTROY))
                 .asDeferredBlock();
         WALL_CARPETS.put(wallCarpet, carpet);
     }

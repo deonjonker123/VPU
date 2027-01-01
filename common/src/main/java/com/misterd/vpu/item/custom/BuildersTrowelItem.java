@@ -6,30 +6,35 @@ import com.misterd.vpu.util.TrowelRow;
 import com.misterd.vpu.util.TrowelUndo;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.item.context.UseOnContext;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 
 public class BuildersTrowelItem extends Item {
 
@@ -71,7 +76,7 @@ public class BuildersTrowelItem extends Item {
         if (!blocks.isEmpty() && player.hasInfiniteMaterials()) return MAX_LENGTH;
 
         int available = 0;
-        for (int slot = 0; slot < inventory.items.size(); slot++) {
+        for (int slot = 0; slot < inventory.getNonEquipmentItems().size(); slot++) {
             ItemStack stack = inventory.getItem(slot);
             if (isSlotLocked(trowel, slot)) continue;
             if (blocks.stream().anyMatch(block -> ItemStack.isSameItemSameComponents(block, stack))) available += stack.getCount();
@@ -97,7 +102,7 @@ public class BuildersTrowelItem extends Item {
         if (getHotbarBlocks(player.getInventory(), trowel, row).isEmpty()) return InteractionResult.PASS;
 
         Level level = context.getLevel();
-        if (level.isClientSide) return InteractionResult.SUCCESS;
+        if (level.isClientSide()) return InteractionResult.SUCCESS;
 
         InteractionHand hand = context.getHand();
         BlockHitResult hit = new BlockHitResult(context.getClickLocation(), context.getClickedFace(), context.getClickedPos(), context.isInside());
@@ -112,8 +117,14 @@ public class BuildersTrowelItem extends Item {
         TrowelUndo.remember(player, placed);
         if (placed.size() > 1) VPUAdvancements.award(player, VPUAdvancements.TROWEL_ROW);
         SoundType sound = placed.getFirst().state().getSoundType();
-        player.playNotifySound(sound.getPlaceSound(), SoundSource.BLOCKS, (sound.getVolume() + 1.0F) / 2.0F, sound.getPitch() * 0.8F);
+        playSoundTo(player, sound);
         return InteractionResult.CONSUME;
+    }
+
+    private static void playSoundTo(Player player, SoundType sound) {
+        if (!(player instanceof ServerPlayer serverPlayer)) return;
+        serverPlayer.connection.send(new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(sound.getPlaceSound()), SoundSource.BLOCKS,
+                player.getX(), player.getY(), player.getZ(), (sound.getVolume() + 1.0F) / 2.0F, sound.getPitch() * 0.8F, player.getRandom().nextLong()));
     }
 
     private static boolean placeRandomBlock(Level level, Player player, InteractionHand hand, ItemStack trowel, BlockHitResult hit, boolean row, List<TrowelUndo.Placement> placed) {
@@ -126,7 +137,7 @@ public class BuildersTrowelItem extends Item {
         if (row && !pos.equals(hit.getBlockPos())) return false;
         if (!level.mayInteract(player, pos)) return false;
 
-        int slot = inventory.items.indexOf(chosen);
+        int slot = inventory.getNonEquipmentItems().indexOf(chosen);
         ItemStack used = chosen.copyWithCount(1);
         BlockState previous = level.getBlockState(pos);
         if (!chosen.useOn(context).consumesAction()) return false;
@@ -136,7 +147,7 @@ public class BuildersTrowelItem extends Item {
     }
 
     private static void refill(Inventory inventory, int hotbarSlot, ItemStack used) {
-        for (int slot = Inventory.getSelectionSize(); slot < inventory.items.size(); slot++) {
+        for (int slot = Inventory.getSelectionSize(); slot < inventory.getNonEquipmentItems().size(); slot++) {
             if (!ItemStack.isSameItemSameComponents(inventory.getItem(slot), used)) continue;
             inventory.setItem(hotbarSlot, inventory.removeItemNoUpdate(slot));
             return;
@@ -171,12 +182,12 @@ public class BuildersTrowelItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        super.appendHoverText(stack, context, tooltip, flag);
-        tooltip.add(Component.translatable("tooltip.vpu.builders_trowel").withStyle(ChatFormatting.GOLD));
-        tooltip.add(Component.translatable("tooltip.vpu.builders_trowel.length", getLength(stack)).withStyle(ChatFormatting.GRAY));
-        tooltip.add(Component.translatable("tooltip.vpu.builders_trowel.scroll").withStyle(ChatFormatting.DARK_GRAY));
-        tooltip.add(Component.translatable("tooltip.vpu.builders_trowel.lock").withStyle(ChatFormatting.DARK_GRAY));
-        tooltip.add(Component.translatable("tooltip.vpu.builders_trowel.undo", Component.keybind("key.vpu.undo_trowel")).withStyle(ChatFormatting.DARK_GRAY));
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
+        super.appendHoverText(stack, context, display, tooltip, flag);
+        tooltip.accept(Component.translatable("tooltip.vpu.builders_trowel").withStyle(ChatFormatting.GOLD));
+        tooltip.accept(Component.translatable("tooltip.vpu.builders_trowel.length", getLength(stack)).withStyle(ChatFormatting.GRAY));
+        tooltip.accept(Component.translatable("tooltip.vpu.builders_trowel.scroll").withStyle(ChatFormatting.DARK_GRAY));
+        tooltip.accept(Component.translatable("tooltip.vpu.builders_trowel.lock").withStyle(ChatFormatting.DARK_GRAY));
+        tooltip.accept(Component.translatable("tooltip.vpu.builders_trowel.undo", Component.keybind("key.vpu.undo_trowel")).withStyle(ChatFormatting.DARK_GRAY));
     }
 }

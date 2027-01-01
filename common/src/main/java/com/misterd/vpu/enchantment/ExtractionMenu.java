@@ -1,6 +1,6 @@
 package com.misterd.vpu.enchantment;
 
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 public interface ExtractionMenu {
     int NEXT_BUTTON_ID = 0;

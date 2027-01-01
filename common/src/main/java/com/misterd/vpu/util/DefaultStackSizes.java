@@ -1,8 +1,7 @@
 package com.misterd.vpu.util;
 
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.*;
 
 import java.util.Set;
@@ -23,13 +22,26 @@ public class DefaultStackSizes {
             Items.MUSHROOM_STEW,
             Items.RABBIT_STEW,
             Items.BEETROOT_SOUP,
-            Items.SADDLE
+            Items.SADDLE,
+            Items.LEATHER_HORSE_ARMOR,
+            Items.COPPER_HORSE_ARMOR,
+            Items.IRON_HORSE_ARMOR,
+            Items.GOLDEN_HORSE_ARMOR,
+            Items.DIAMOND_HORSE_ARMOR,
+            Items.NETHERITE_HORSE_ARMOR,
+            Items.COPPER_NAUTILUS_ARMOR,
+            Items.IRON_NAUTILUS_ARMOR,
+            Items.GOLDEN_NAUTILUS_ARMOR,
+            Items.DIAMOND_NAUTILUS_ARMOR,
+            Items.NETHERITE_NAUTILUS_ARMOR
     );
 
     private static final Set<Item> FULL_STACKS = Set.of(
             Items.ENDER_PEARL,
             Items.SNOWBALL,
             Items.EGG,
+            Items.BLUE_EGG,
+            Items.BROWN_EGG,
             Items.HONEY_BOTTLE
     );
 
@@ -42,15 +54,11 @@ public class DefaultStackSizes {
     }
 
     private static boolean isVanilla(Item item) {
-        return BuiltInRegistries.ITEM.getKey(item).getNamespace().equals(ResourceLocation.DEFAULT_NAMESPACE);
+        return BuiltInRegistries.ITEM.getKey(item).getNamespace().equals(Identifier.DEFAULT_NAMESPACE);
     }
 
     private static boolean isSmallStack(Item item) {
-        return SMALL_STACKS.contains(item) || item instanceof MinecartItem || item instanceof BoatItem || item instanceof BedItem || isMountArmor(item);
-    }
-
-    private static boolean isMountArmor(Item item) {
-        return item instanceof ArmorItem armor && armor.getType() == ArmorItem.Type.BODY && !item.components().has(DataComponents.MAX_DAMAGE);
+        return SMALL_STACKS.contains(item) || item instanceof MinecartItem || item instanceof BoatItem || item instanceof BedItem;
     }
 
     private static boolean isFullStack(Item item) {

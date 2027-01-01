@@ -6,7 +6,6 @@ import net.blay09.mods.balm.world.level.block.DeferredBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 
 import java.util.List;
 import java.util.stream.Stream;
@@ -29,10 +28,8 @@ public class VPUCopperBlocks {
     public static final List<CopperSlab> VERTICAL_SLABS = Stream.concat(COPPER_VERTICAL_SLABS.stream(), CUT_COPPER_VERTICAL_SLABS.stream()).toList();
 
     private static CopperSlab registerSlab(String name, WeatherState state, Block fullBlock, Block waxedFullBlock) {
-        DeferredBlock slab = VPUBlocks.registerBlock(name,
-                p -> new WeatheringVerticalSlabBlock(state, BlockBehaviour.Properties.ofFullCopy(fullBlock)));
-        DeferredBlock waxedSlab = VPUBlocks.registerBlock("waxed_" + name,
-                p -> new VerticalSlabBlock(BlockBehaviour.Properties.ofFullCopy(waxedFullBlock)));
+        DeferredBlock slab = VPUBlocks.registerCopy(name, p -> new WeatheringVerticalSlabBlock(state, p), () -> fullBlock);
+        DeferredBlock waxedSlab = VPUBlocks.registerCopy("waxed_" + name, VerticalSlabBlock::new, () -> waxedFullBlock);
         return new CopperSlab(slab, waxedSlab, fullBlock, waxedFullBlock);
     }
 

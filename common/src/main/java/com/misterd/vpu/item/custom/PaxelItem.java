@@ -1,22 +1,20 @@
 package com.misterd.vpu.item.custom;
 
-import com.misterd.vpu.item.PaxelTier;
+import com.misterd.vpu.item.VPUToolMaterials;
 import com.misterd.vpu.tag.VPUBlockTags;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.DiggerItem;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.Tier;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.phys.BlockHitResult;
 
-public class PaxelItem extends DiggerItem {
+public class PaxelItem extends Item {
 
-    public PaxelItem(Tier tier, Properties properties) {
-        super(new PaxelTier(tier), VPUBlockTags.PAXEL_MINEABLE, properties);
+    public PaxelItem(ToolMaterial material, float attackDamage, float attackSpeed, Properties properties) {
+        super(properties.tool(VPUToolMaterials.forPaxel(material), VPUBlockTags.PAXEL_MINEABLE, attackDamage, attackSpeed, 0.0F));
     }
 
     @Override
@@ -32,7 +30,7 @@ public class PaxelItem extends DiggerItem {
 
         InteractionResult result = tool.useOn(toolContext);
         if (result.consumesAction() && player != null) {
-            context.getItemInHand().hurtAndBreak(1, player, LivingEntity.getSlotForHand(context.getHand()));
+            context.getItemInHand().hurtAndBreak(1, player, context.getHand());
         }
         return result;
     }

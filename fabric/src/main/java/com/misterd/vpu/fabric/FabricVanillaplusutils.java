@@ -11,14 +11,14 @@ import com.misterd.vpu.util.DefaultStackSizes;
 import com.misterd.vpu.util.ElytraSlot;
 import com.misterd.vpu.util.ShulkerBoxInteractions;
 import com.misterd.vpu.util.VPUFuels;
-import net.blay09.mods.balm.api.Balm;
-import net.blay09.mods.balm.api.EmptyLoadContext;
+import net.blay09.mods.balm.Balm;
+import net.blay09.mods.balm.fabric.platform.runtime.FabricLoadContext;
 import net.blay09.mods.balm.world.level.block.DeferredBlock;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.fabricmc.fabric.api.registry.OxidizableBlocksRegistry;
-import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
-import net.fabricmc.fabric.api.resource.ResourcePackActivationType;
+import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
+import net.fabricmc.fabric.api.resource.v1.pack.PackActivationType;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
 import net.minecraft.core.component.DataComponents;
@@ -31,7 +31,7 @@ import java.util.Map;
 public class FabricVanillaplusutils implements ModInitializer {
     @Override
     public void onInitialize() {
-        Balm.initializeMod(Vanillaplusutils.MOD_ID, EmptyLoadContext.INSTANCE, Vanillaplusutils::initialize);
+        Balm.initializeMod(Vanillaplusutils.MOD_ID, FabricLoadContext.INSTANCE, Vanillaplusutils::initialize);
         VPUFuels.register();
         ShulkerBoxInteractions.register();
         registerCopperBlocks(VPUBlocks.COPPER_SCONCES, VPUBlocks.WAXED_COPPER_SCONCES);
@@ -47,31 +47,31 @@ public class FabricVanillaplusutils implements ModInitializer {
     private static void registerElytraSlot() {
         if (!ElytraSlot.isActive()) return;
         ModContainer mod = FabricLoader.getInstance().getModContainer(Vanillaplusutils.MOD_ID).orElseThrow();
-        ResourceManagerHelper.registerBuiltinResourcePack(Vanillaplusutils.id(ElytraSlot.PACK), mod,
-                Component.translatable("pack.vpu.elytra_slot"), ResourcePackActivationType.ALWAYS_ENABLED);
+        ResourceLoader.registerBuiltinPack(Vanillaplusutils.id(ElytraSlot.PACK), mod,
+                Component.translatable("pack.vpu.elytra_slot"), PackActivationType.ALWAYS_ENABLED);
     }
 
     private static void registerCopperBlocks(Map<WeatherState, DeferredBlock> blocks, Map<WeatherState, DeferredBlock> waxedBlocks) {
         WeatherState[] states = WeatherState.values();
         for (int i = 1; i < states.length; i++) {
-            OxidizableBlocksRegistry.registerOxidizableBlockPair(blocks.get(states[i - 1]).asBlock(), blocks.get(states[i]).asBlock());
+            OxidizableBlocksRegistry.registerNextStage(blocks.get(states[i - 1]).asBlock(), blocks.get(states[i]).asBlock());
         }
         blocks.forEach((state, block) ->
-                OxidizableBlocksRegistry.registerWaxableBlockPair(block.asBlock(), waxedBlocks.get(state).asBlock()));
+                OxidizableBlocksRegistry.registerWaxable(block.asBlock(), waxedBlocks.get(state).asBlock()));
     }
 
     private static void registerCopperSlabs(List<CopperSlab> slabs) {
         for (int i = 1; i < slabs.size(); i++) {
-            OxidizableBlocksRegistry.registerOxidizableBlockPair(slabs.get(i - 1).slab().asBlock(), slabs.get(i).slab().asBlock());
+            OxidizableBlocksRegistry.registerNextStage(slabs.get(i - 1).slab().asBlock(), slabs.get(i).slab().asBlock());
         }
-        slabs.forEach(copper -> OxidizableBlocksRegistry.registerWaxableBlockPair(copper.slab().asBlock(), copper.waxedSlab().asBlock()));
+        slabs.forEach(copper -> OxidizableBlocksRegistry.registerWaxable(copper.slab().asBlock(), copper.waxedSlab().asBlock()));
     }
 
     private static void registerCopperPosts(List<CopperPost> posts) {
         for (int i = 1; i < posts.size(); i++) {
-            OxidizableBlocksRegistry.registerOxidizableBlockPair(posts.get(i - 1).post().asBlock(), posts.get(i).post().asBlock());
+            OxidizableBlocksRegistry.registerNextStage(posts.get(i - 1).post().asBlock(), posts.get(i).post().asBlock());
         }
-        posts.forEach(copper -> OxidizableBlocksRegistry.registerWaxableBlockPair(copper.post().asBlock(), copper.waxedPost().asBlock()));
+        posts.forEach(copper -> OxidizableBlocksRegistry.registerWaxable(copper.post().asBlock(), copper.waxedPost().asBlock()));
     }
 
     private static void modifyComponents(DefaultItemComponentEvents.ModifyContext context) {

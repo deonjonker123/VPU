@@ -1,23 +1,23 @@
 package com.misterd.vpu.block.custom;
 
-import com.misterd.vpu.blockentity.VPUBlockEntities;
 import com.misterd.vpu.blockentity.custom.KilnBlockEntity;
+import com.misterd.vpu.blockentity.VPUBlockEntities;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.AbstractFurnaceBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.level.Level;
+import org.jspecify.annotations.Nullable;
 
 public class KilnBlock extends AbstractFurnaceBlock {
 
@@ -40,7 +40,8 @@ public class KilnBlock extends AbstractFurnaceBlock {
     @Override
     @Nullable
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide ? null : createTickerHelper(type, VPUBlockEntities.KILN_BE.get(), KilnBlockEntity::tick);
+        if (!(level instanceof ServerLevel serverLevel)) return null;
+        return createTickerHelper(type, VPUBlockEntities.KILN_BE.get(), (tickLevel, pos, tickState, kiln) -> KilnBlockEntity.tick(serverLevel, pos, tickState, kiln));
     }
 
     @Override

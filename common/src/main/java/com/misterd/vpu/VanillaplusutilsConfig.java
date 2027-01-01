@@ -1,8 +1,8 @@
 package com.misterd.vpu;
 
-import net.blay09.mods.balm.api.config.reflection.Comment;
-import net.blay09.mods.balm.api.config.reflection.Config;
-import net.blay09.mods.balm.api.config.reflection.Synced;
+import net.blay09.mods.balm.platform.config.reflection.Comment;
+import net.blay09.mods.balm.platform.config.reflection.Config;
+import net.blay09.mods.balm.platform.config.reflection.Synced;
 
 @Config(Vanillaplusutils.MOD_ID)
 public class VanillaplusutilsConfig {

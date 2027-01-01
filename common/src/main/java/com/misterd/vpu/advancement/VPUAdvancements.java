@@ -21,7 +21,7 @@ public class VPUAdvancements {
     public static void award(Player player, String name) {
         if (!(player instanceof ServerPlayer serverPlayer)) return;
 
-        AdvancementHolder advancement = serverPlayer.server.getAdvancements().get(Vanillaplusutils.id(name));
+        AdvancementHolder advancement = serverPlayer.level().getServer().getAdvancements().get(Vanillaplusutils.id(name));
         if (advancement != null) serverPlayer.getAdvancements().award(advancement, CRITERION);
     }
 }

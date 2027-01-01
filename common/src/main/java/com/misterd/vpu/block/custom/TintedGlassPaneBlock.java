@@ -1,9 +1,6 @@
 package com.misterd.vpu.block.custom;
 
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.IronBarsBlock;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class TintedGlassPaneBlock extends IronBarsBlock {
@@ -13,12 +10,12 @@ public class TintedGlassPaneBlock extends IronBarsBlock {
     }
 
     @Override
-    protected boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
+    protected boolean propagatesSkylightDown(BlockState state) {
         return false;
     }
 
     @Override
-    protected int getLightBlock(BlockState state, BlockGetter level, BlockPos pos) {
-        return level.getMaxLightLevel();
+    protected int getLightDampening(BlockState state) {
+        return 15;
     }
 }

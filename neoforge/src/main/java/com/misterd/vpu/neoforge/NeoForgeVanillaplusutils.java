@@ -6,8 +6,8 @@ import com.misterd.vpu.util.DefaultStackSizes;
 import com.misterd.vpu.util.ElytraSlot;
 import com.misterd.vpu.util.ShulkerBoxInteractions;
 import com.misterd.vpu.util.VPUFuels;
-import net.blay09.mods.balm.api.Balm;
-import net.blay09.mods.balm.neoforge.NeoForgeLoadContext;
+import net.blay09.mods.balm.Balm;
+import net.blay09.mods.balm.neoforge.platform.runtime.NeoForgeLoadContext;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.PackType;
@@ -16,6 +16,7 @@ import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -24,14 +25,14 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
-import net.neoforged.neoforge.items.VanillaHopperItemHandler;
-import net.neoforged.neoforge.items.wrapper.SidedInvWrapper;
+import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
+import net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper;
 
 @Mod(Vanillaplusutils.MOD_ID)
 public class NeoForgeVanillaplusutils {
 
-    public NeoForgeVanillaplusutils(IEventBus modEventBus) {
-        final var context = new NeoForgeLoadContext(modEventBus);
+    public NeoForgeVanillaplusutils(ModContainer modContainer, IEventBus modEventBus) {
+        final var context = new NeoForgeLoadContext(modContainer, modEventBus);
         Balm.initializeMod(Vanillaplusutils.MOD_ID, context, Vanillaplusutils::initialize);
         modEventBus.addListener(FMLCommonSetupEvent.class, event -> {
             event.enqueueWork(VPUFuels::register);
@@ -50,9 +51,9 @@ public class NeoForgeVanillaplusutils {
     }
 
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
-        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VPUBlockEntities.KILN_BE.get(), (kiln, side) -> new SidedInvWrapper(kiln, side));
-        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VPUBlockEntities.FILTERED_HOPPER_BE.get(), (hopper, side) -> new VanillaHopperItemHandler(hopper));
-        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VPUBlockEntities.REINFORCED_SHULKER_BOX_BE.get(), (box, side) -> new SidedInvWrapper(box, side));
+        event.registerBlockEntity(Capabilities.Item.BLOCK, VPUBlockEntities.KILN_BE.get(), (kiln, side) -> new WorldlyContainerWrapper(kiln, side));
+        event.registerBlockEntity(Capabilities.Item.BLOCK, VPUBlockEntities.FILTERED_HOPPER_BE.get(), (hopper, side) -> VanillaContainerWrapper.of(hopper));
+        event.registerBlockEntity(Capabilities.Item.BLOCK, VPUBlockEntities.REINFORCED_SHULKER_BOX_BE.get(), (box, side) -> new WorldlyContainerWrapper(box, side));
     }
 
     private static void modifyComponents(ModifyDefaultComponentsEvent event) {

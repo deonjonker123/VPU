@@ -4,20 +4,14 @@ import com.misterd.vpu.entity.LavaBoat;
 import com.misterd.vpu.item.VPUItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.vehicle.Boat;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.entity.vehicle.boat.Boat;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.Level;
 
 public class ObsidianBoat extends Boat implements LavaBoat {
 
     public ObsidianBoat(EntityType<? extends Boat> type, Level level) {
-        super(type, level);
-    }
-
-    @Override
-    public Item getDropItem() {
-        return VPUItems.OBSIDIAN_BOAT.asItem();
+        super(type, level, VPUItems.OBSIDIAN_BOAT::asItem);
     }
 
     @Override

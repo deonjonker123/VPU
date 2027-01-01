@@ -6,15 +6,13 @@ import com.misterd.vpu.compat.separatedleaves.SeparatedLeavesCompat;
 import com.misterd.vpu.entity.VPUEntities;
 import com.misterd.vpu.event.*;
 import com.misterd.vpu.gui.VPUMenuTypes;
-import com.misterd.vpu.item.VPUArmorMaterials;
 import com.misterd.vpu.item.VPUCreativeTabs;
 import com.misterd.vpu.item.VPUDataComponents;
 import com.misterd.vpu.item.VPUItems;
 import com.misterd.vpu.network.VPUNetwork;
 import com.misterd.vpu.util.TreeFelling;
 import com.misterd.vpu.util.TrowelUndo;
-import net.blay09.mods.balm.api.Balm;
-import net.blay09.mods.balm.core.BalmRegistrar;
+import net.blay09.mods.balm.Balm;
 import net.blay09.mods.balm.core.BalmRegistrars;
 import net.blay09.mods.balm.core.component.BalmDataComponentTypeRegistrar;
 import net.blay09.mods.balm.world.entity.BalmEntityTypeRegistrar;
@@ -23,9 +21,7 @@ import net.blay09.mods.balm.world.item.BalmCreativeModeTabRegistrar;
 import net.blay09.mods.balm.world.item.BalmItemRegistrar;
 import net.blay09.mods.balm.world.level.block.BalmBlockRegistrar;
 import net.blay09.mods.balm.world.level.block.entity.BalmBlockEntityTypeRegistrar;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.ArmorMaterial;
+import net.minecraft.resources.Identifier;
 
 public class Vanillaplusutils {
     public static final String MOD_ID = "vpu";
@@ -34,25 +30,25 @@ public class Vanillaplusutils {
     public static BalmBlockEntityTypeRegistrar blockEntityTypes;
     public static BalmEntityTypeRegistrar entityTypes;
     public static BalmMenuTypeRegistrar menuTypes;
-    public static BalmRegistrar.Scoped<ArmorMaterial> armorMaterials;
     public static BalmDataComponentTypeRegistrar dataComponents;
     public static BalmItemRegistrar items;
     public static BalmCreativeModeTabRegistrar creativeTabs;
 
-    public static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+    public static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(MOD_ID, path);
     }
 
     public static VanillaplusutilsConfig config() {
-        return Balm.getConfig().getActiveConfig(VanillaplusutilsConfig.class);
+        return Balm.config().getActiveConfig(VanillaplusutilsConfig.class);
     }
 
     public static void initialize(BalmRegistrars registrars) {
-        Balm.getConfig().registerConfig(VanillaplusutilsConfig.class);
+        Balm.config().registerConfig(VanillaplusutilsConfig.class);
         VPUNetwork.register();
 
         registrars.blocks(registrar -> {
             blocks = registrar;
+            registrar.enableBlockDescriptionPrefixForItems();
             VPUBlocks.register();
             VPUCopperBlocks.register();
             VPUPostBlocks.register();
@@ -69,10 +65,6 @@ public class Vanillaplusutils {
         registrars.menuTypes(registrar -> {
             menuTypes = registrar;
             VPUMenuTypes.register();
-        });
-        registrars.registrar(Registries.ARMOR_MATERIAL, registrar -> {
-            armorMaterials = registrar;
-            VPUArmorMaterials.register();
         });
         registrars.dataComponentTypes(registrar -> {
             dataComponents = registrar;

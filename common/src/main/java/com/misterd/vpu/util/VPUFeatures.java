@@ -1,13 +1,13 @@
 package com.misterd.vpu.util;
 
-import com.misterd.vpu.Vanillaplusutils;
-import com.misterd.vpu.VanillaplusutilsConfig;
 import com.misterd.vpu.advancement.VPUAdvancements;
 import com.misterd.vpu.block.custom.*;
 import com.misterd.vpu.item.custom.ObsidianBoatItem;
 import com.misterd.vpu.item.custom.PaxelItem;
+import com.misterd.vpu.Vanillaplusutils;
+import com.misterd.vpu.VanillaplusutilsConfig;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
@@ -42,7 +42,7 @@ public class VPUFeatures {
     }
 
     private static boolean isEmeraldGear(Item item) {
-        ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
+        Identifier id = BuiltInRegistries.ITEM.getKey(item);
         return id.getNamespace().equals(Vanillaplusutils.MOD_ID) && id.getPath().startsWith("emerald_");
     }
 }

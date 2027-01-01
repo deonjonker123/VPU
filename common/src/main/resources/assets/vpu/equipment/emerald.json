@@ -1,0 +1,29 @@
+{
+  "layers": {
+    "horse_body": [
+      {
+        "texture": "vpu:emerald"
+      }
+    ],
+    "humanoid": [
+      {
+        "texture": "vpu:emerald"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "vpu:emerald"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "vpu:emerald"
+      }
+    ],
+    "nautilus_body": [
+      {
+        "texture": "vpu:emerald"
+      }
+    ]
+  }
+}

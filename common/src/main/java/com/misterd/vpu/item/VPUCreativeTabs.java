@@ -36,11 +36,13 @@ public class VPUCreativeTabs {
                         output.accept(VPUItems.EMERALD_AXE);
                         output.accept(VPUItems.EMERALD_SHOVEL);
                         output.accept(VPUItems.EMERALD_HOE);
+                        output.accept(VPUItems.EMERALD_SPEAR);
                         output.accept(VPUItems.EMERALD_HELMET);
                         output.accept(VPUItems.EMERALD_CHESTPLATE);
                         output.accept(VPUItems.EMERALD_LEGGINGS);
                         output.accept(VPUItems.EMERALD_BOOTS);
                         output.accept(VPUItems.EMERALD_HORSE_ARMOR);
+                        output.accept(VPUItems.EMERALD_NAUTILUS_ARMOR);
                         output.accept(VPUItems.BUILDERS_TROWEL);
                         output.accept(VPUDecorBlocks.ROPE);
                         output.accept(VPUItems.OBSIDIAN_BOAT);

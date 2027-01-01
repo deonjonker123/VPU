@@ -3,16 +3,13 @@ package com.misterd.vpu.block;
 import com.misterd.vpu.block.custom.BrazierBlock;
 import com.misterd.vpu.block.custom.RopeBlock;
 import com.misterd.vpu.block.custom.WeatheringBrazierBlock;
+import com.misterd.vpu.item.custom.RopeItem;
+import com.misterd.vpu.Vanillaplusutils;
 import net.blay09.mods.balm.world.level.block.DeferredBlock;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
 import net.minecraft.world.level.material.PushReaction;
 
 import java.util.ArrayList;
@@ -25,17 +22,10 @@ import java.util.function.Function;
 public class VPUDecorBlocks {
     public static final List<DeferredBlock> BRAZIERS = new ArrayList<>();
 
-    public static final DeferredBlock ROPE = VPUBlocks.registerBlock("rope",
-            p -> new RopeBlock(p.strength(0.4F).sound(SoundType.WOOL).noCollission().noOcclusion().pushReaction(PushReaction.DESTROY))
-            {
-                public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
-                    tooltipComponents.add(Component.translatable("tooltip.vpu.rope.line1").withStyle(ChatFormatting.DARK_GRAY).withStyle(ChatFormatting.ITALIC));
-                    tooltipComponents.add(Component.translatable("tooltip.vpu.rope.line2").withStyle(ChatFormatting.DARK_GRAY).withStyle(ChatFormatting.ITALIC));
-                    tooltipComponents.add(Component.translatable("tooltip.vpu.rope.line3").withStyle(ChatFormatting.DARK_GRAY).withStyle(ChatFormatting.ITALIC));
-                    super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
-                }
-            }
-    );
+    public static final DeferredBlock ROPE = Vanillaplusutils.blocks.register("rope", RopeBlock::new,
+                    p -> p.strength(0.4F).sound(SoundType.WOOL).noCollision().noOcclusion().pushReaction(PushReaction.DESTROY))
+            .withItem(RopeItem::new)
+            .asDeferredBlock();
 
     public static final DeferredBlock BRAZIER = registerBrazier("brazier", SoundType.METAL, BrazierBlock::new);
 

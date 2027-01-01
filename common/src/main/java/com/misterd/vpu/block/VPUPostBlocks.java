@@ -1,12 +1,12 @@
 package com.misterd.vpu.block;
 
-import com.misterd.vpu.block.VPUCopperBlocks.CopperSlab;
 import com.misterd.vpu.block.custom.PostBlock;
 import com.misterd.vpu.block.custom.WeatheringPostBlock;
+import com.misterd.vpu.block.VPUCopperBlocks.CopperSlab;
 import net.blay09.mods.balm.world.level.block.DeferredBlock;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -52,11 +52,11 @@ public class VPUPostBlocks {
     }
 
     private static DeferredBlock registerPost(DeferredBlock slab, Function<BlockBehaviour.Properties, Block> factory) {
-        return VPUBlocks.registerBlock(getPostName(slab), p -> factory.apply(BlockBehaviour.Properties.ofFullCopy(slab.asBlock())));
+        return VPUBlocks.registerCopy(getPostName(slab), factory, slab::asBlock);
     }
 
     private static String getPostName(DeferredBlock slab) {
-        return slab.unwrapKey().orElseThrow().location().getPath().replace("_vertical_slab", "_post");
+        return slab.unwrapKey().orElseThrow().identifier().getPath().replace("_vertical_slab", "_post");
     }
 
     public record CopperPost(DeferredBlock post, DeferredBlock waxedPost, CopperSlab slab) {}
