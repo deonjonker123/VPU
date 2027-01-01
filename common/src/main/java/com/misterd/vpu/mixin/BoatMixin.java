@@ -4,7 +4,7 @@ import com.misterd.vpu.entity.LavaBoat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.vehicle.Boat;
+import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.AABB;
@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(Boat.class)
+@Mixin(AbstractBoat.class)
 public abstract class BoatMixin {
 
     @Unique
@@ -30,7 +30,7 @@ public abstract class BoatMixin {
     @Inject(method = "checkInWater", at = @At("HEAD"), cancellable = true)
     private void vpu$checkInLava(CallbackInfoReturnable<Boolean> cir) {
         if (!(this instanceof LavaBoat)) return;
-        Boat boat = (Boat) (Object) this;
+        AbstractBoat boat = (AbstractBoat) (Object) this;
         AABB box = boat.getBoundingBox();
         double surface = vpu$getLavaSurface(boat.level(), box, Mth.floor(box.minY), Mth.ceil(box.minY + 0.001));
         waterLevel = surface + VPU_LAVA_FLOAT_OFFSET;
@@ -38,19 +38,19 @@ public abstract class BoatMixin {
     }
 
     @Inject(method = "isUnderwater", at = @At("HEAD"), cancellable = true)
-    private void vpu$isUnderLava(CallbackInfoReturnable<Boat.Status> cir) {
+    private void vpu$isUnderLava(CallbackInfoReturnable<AbstractBoat.Status> cir) {
         if (!(this instanceof LavaBoat)) return;
-        Boat boat = (Boat) (Object) this;
+        AbstractBoat boat = (AbstractBoat) (Object) this;
         AABB box = boat.getBoundingBox();
         double top = box.maxY + 0.001;
         double surface = vpu$getLavaSurface(boat.level(), box, Mth.floor(box.maxY), Mth.ceil(top));
-        cir.setReturnValue(top < surface ? Boat.Status.UNDER_WATER : null);
+        cir.setReturnValue(top < surface ? AbstractBoat.Status.UNDER_WATER : null);
     }
 
     @Inject(method = "getWaterLevelAbove", at = @At("HEAD"), cancellable = true)
     private void vpu$getLavaLevelAbove(CallbackInfoReturnable<Float> cir) {
         if (!(this instanceof LavaBoat)) return;
-        Boat boat = (Boat) (Object) this;
+        AbstractBoat boat = (AbstractBoat) (Object) this;
         AABB box = boat.getBoundingBox();
         int maxY = Mth.ceil(box.maxY - lastYd);
         for (int y = Mth.floor(box.maxY); y < maxY; y++) {

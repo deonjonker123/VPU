@@ -28,6 +28,6 @@ public record TrowelLengthPacket(boolean longer) implements CustomPacketPayload 
         if (!(stack.getItem() instanceof BuildersTrowelItem)) return;
 
         BuildersTrowelItem.changeLength(stack, packet.longer());
-        player.displayClientMessage(Component.translatable("message.vpu.builders_trowel.length", BuildersTrowelItem.getLength(stack)), true);
+        player.sendOverlayMessage(Component.translatable("message.vpu.builders_trowel.length", BuildersTrowelItem.getLength(stack)));
     }
 }

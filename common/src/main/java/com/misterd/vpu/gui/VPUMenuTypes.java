@@ -1,12 +1,12 @@
 package com.misterd.vpu.gui;
 
-import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.gui.custom.FilteredHopperMenu;
 import com.misterd.vpu.gui.custom.ReinforcedShulkerBoxMenu;
-import net.blay09.mods.balm.api.menu.BalmMenuFactory;
+import com.misterd.vpu.Vanillaplusutils;
+import net.blay09.mods.balm.world.BalmMenuFactory;
 import net.minecraft.core.Holder;
-import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.util.Unit;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.MenuType;

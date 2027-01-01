@@ -1,48 +1,47 @@
 package com.misterd.vpu.event;
 
-import net.blay09.mods.balm.api.Balm;
-import net.blay09.mods.balm.api.event.UseBlockEvent;
+import net.blay09.mods.balm.platform.event.callback.BlockCallback;
+import net.blay09.mods.balm.platform.event.callback.InteractionEventResult;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import org.jspecify.annotations.Nullable;
 
 public class LadderEvents {
 
     public static void register() {
-        Balm.getEvents().onEvent(UseBlockEvent.class, LadderEvents::onUseBlock);
+        BlockCallback.Use.EVENT.register(LadderEvents::onUseBlock);
     }
 
-    private static void onUseBlock(UseBlockEvent event) {
-        Level level = event.getLevel();
-        Player player = event.getPlayer();
-        BlockPos pos = event.getHitResult().getBlockPos();
-        ItemStack stack = player.getItemInHand(event.getHand());
+    private static InteractionEventResult onUseBlock(Player player, Level level, InteractionHand hand, BlockHitResult hit) {
+        BlockPos pos = hit.getBlockPos();
+        ItemStack stack = player.getItemInHand(hand);
 
-        if (player.isShiftKeyDown()) return;
-        if (!(stack.getItem() instanceof BlockItem item) || !(item.getBlock() instanceof LadderBlock)) return;
+        if (player.isShiftKeyDown()) return InteractionEventResult.DEFAULT;
+        if (!(stack.getItem() instanceof BlockItem item) || !(item.getBlock() instanceof LadderBlock)) return InteractionEventResult.DEFAULT;
         BlockState clicked = level.getBlockState(pos);
-        if (!clicked.is(item.getBlock())) return;
+        if (!clicked.is(item.getBlock())) return InteractionEventResult.DEFAULT;
 
         Direction direction = player.getXRot() < 0.0F ? Direction.UP : Direction.DOWN;
         BlockPos target = findEnd(level, pos, clicked, direction);
         BlockState ladder = getPlacement(level, player, target, clicked);
-        if (ladder == null) return;
-        if (!level.mayInteract(player, target)) return;
-        if (!player.mayUseItemAt(target, event.getHitResult().getDirection(), stack)) return;
+        if (ladder == null) return InteractionEventResult.DEFAULT;
+        if (!level.mayInteract(player, target)) return InteractionEventResult.DEFAULT;
+        if (!player.mayUseItemAt(target, hit.getDirection(), stack)) return InteractionEventResult.DEFAULT;
 
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             level.setBlockAndUpdate(target, ladder);
             level.gameEvent(GameEvent.BLOCK_PLACE, target, GameEvent.Context.of(player, ladder));
             SoundType sound = ladder.getSoundType();
@@ -50,8 +49,7 @@ public class LadderEvents {
             stack.consume(1, player);
         }
 
-        event.setResult(InteractionResult.sidedSuccess(level.isClientSide));
-        if (Balm.getPlatform().equals("neoforge")) event.setCanceled(true);
+        return InteractionEventResult.SUCCESS;
     }
 
     private static BlockPos findEnd(Level level, BlockPos pos, BlockState ladder, Direction direction) {

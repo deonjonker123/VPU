@@ -15,8 +15,8 @@ public abstract class EntityMixin {
     @Shadow
     public abstract Entity getVehicle();
 
-    @Inject(method = "lavaHurt", at = @At("HEAD"), cancellable = true)
-    private void vpu$cancelLavaHurt(CallbackInfo ci) {
+    @Inject(method = {"lavaIgnite", "lavaHurt"}, at = @At("HEAD"), cancellable = true)
+    private void vpu$cancelLavaDamage(CallbackInfo ci) {
         if (getVehicle() instanceof LavaBoat) ci.cancel();
     }
 

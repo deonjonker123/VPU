@@ -25,12 +25,12 @@ public abstract class AnvilMenuMixin extends AbstractContainerMenu {
         super(menuType, containerId);
     }
 
-    @ModifyConstant(method = "createResult", constant = @Constant(intValue = 40, ordinal = 2))
+    @ModifyConstant(method = {"createResult", "createResultInternal"}, constant = @Constant(intValue = 40, ordinal = 2))
     private int vpu$removeCostCap(int cap) {
         return !VPUFeatures.config().enchanting || getSlot(0).getItem().getCount() > 1 ? cap : Integer.MAX_VALUE;
     }
 
-    @Inject(method = "createResult", at = @At("TAIL"))
+    @Inject(method = {"createResult", "createResultInternal"}, at = @At("TAIL"))
     private void vpu$cheapRename(CallbackInfo ci) {
         if (!VPUFeatures.config().enchanting || getSlot(1).hasItem() || !getSlot(2).hasItem()) return;
         cost.set(1);

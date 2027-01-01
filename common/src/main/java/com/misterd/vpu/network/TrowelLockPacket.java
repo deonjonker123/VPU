@@ -32,7 +32,7 @@ public record TrowelLockPacket(int slot) implements CustomPacketPayload {
 
         BuildersTrowelItem.toggleSlotLock(stack, slot);
         String message = BuildersTrowelItem.isSlotLocked(stack, slot) ? "message.vpu.builders_trowel.locked" : "message.vpu.builders_trowel.unlocked";
-        player.displayClientMessage(Component.translatable(message, slot + 1), true);
+        player.sendOverlayMessage(Component.translatable(message, slot + 1));
         VPUAdvancements.award(player, VPUAdvancements.TROWEL_LOCK);
     }
 }

@@ -1,8 +1,6 @@
 package com.misterd.vpu.util;
 
-import net.blay09.mods.balm.api.Balm;
-import net.blay09.mods.balm.api.event.PlayerChangedDimensionEvent;
-import net.blay09.mods.balm.api.event.PlayerLogoutEvent;
+import net.blay09.mods.balm.platform.event.callback.ServerPlayerCallback;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -42,8 +40,8 @@ public class TrowelUndo {
     private record Step(List<Placement> placements, boolean refund) {}
 
     public static void register() {
-        Balm.getEvents().onEvent(PlayerLogoutEvent.class, event -> HISTORY.remove(event.getPlayer().getUUID()));
-        Balm.getEvents().onEvent(PlayerChangedDimensionEvent.class, event -> HISTORY.remove(event.getPlayer().getUUID()));
+        ServerPlayerCallback.Leave.EVENT.register(player -> HISTORY.remove(player.getUUID()));
+        ServerPlayerCallback.DimensionChange.EVENT.register((player, from, to) -> HISTORY.remove(player.getUUID()));
     }
 
     public static void remember(Player player, List<Placement> placed) {
@@ -70,7 +68,7 @@ public class TrowelUndo {
         }
 
         steps.removeLast();
-        ServerLevel level = player.serverLevel();
+        ServerLevel level = player.level();
         int undone = 0;
         for (Placement placement : step.placements().reversed()) {
             if (!undo(level, player, placement)) continue;
@@ -84,7 +82,7 @@ public class TrowelUndo {
 
         SoundType sound = step.placements().getFirst().state().getSoundType();
         level.playSound(null, first, sound.getBreakSound(), SoundSource.BLOCKS, (sound.getVolume() + 1.0F) / 2.0F, sound.getPitch() * 0.8F);
-        player.displayClientMessage(Component.translatable("message.vpu.builders_trowel.undo", undone), true);
+        player.sendOverlayMessage(Component.translatable("message.vpu.builders_trowel.undo", undone));
     }
 
     private static boolean undo(ServerLevel level, ServerPlayer player, Placement placement) {
@@ -120,6 +118,6 @@ public class TrowelUndo {
     }
 
     private static void sendMessage(ServerPlayer player, String key) {
-        player.displayClientMessage(Component.translatable("message.vpu.builders_trowel." + key), true);
+        player.sendOverlayMessage(Component.translatable("message.vpu.builders_trowel." + key));
     }
 }

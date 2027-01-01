@@ -2,10 +2,10 @@ package com.misterd.vpu.mixin;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -33,14 +33,14 @@ public abstract class AbstractFurnaceBlockEntityMixin {
     }
 
     @Inject(method = "serverTick", at = @At("HEAD"))
-    private static void vpu$setSpareLavaAside(Level level, BlockPos pos, BlockState state, AbstractFurnaceBlockEntity furnace, CallbackInfo ci) {
+    private static void vpu$setSpareLavaAside(ServerLevel level, BlockPos pos, BlockState state, AbstractFurnaceBlockEntity furnace, CallbackInfo ci) {
         ItemStack fuel = furnace.getItem(vpu$FUEL_SLOT);
         if (!fuel.is(Items.LAVA_BUCKET) || fuel.getCount() <= 1) return;
         ((AbstractFurnaceBlockEntityMixin) (Object) furnace).vpu$spareLava = fuel.split(fuel.getCount() - 1);
     }
 
     @Inject(method = "serverTick", at = @At("RETURN"))
-    private static void vpu$putSpareLavaBack(Level level, BlockPos pos, BlockState state, AbstractFurnaceBlockEntity furnace, CallbackInfo ci) {
+    private static void vpu$putSpareLavaBack(ServerLevel level, BlockPos pos, BlockState state, AbstractFurnaceBlockEntity furnace, CallbackInfo ci) {
         AbstractFurnaceBlockEntityMixin mixin = (AbstractFurnaceBlockEntityMixin) (Object) furnace;
         ItemStack spare = mixin.vpu$spareLava;
         if (spare.isEmpty()) return;

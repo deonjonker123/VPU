@@ -3,10 +3,11 @@ package com.misterd.vpu.mixin;
 import com.misterd.vpu.villager.EmeraldLure;
 import com.misterd.vpu.villager.RerollableVillager;
 import com.misterd.vpu.villager.TradeReroll;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.npc.AbstractVillager;
-import net.minecraft.world.entity.npc.Villager;
-import net.minecraft.world.entity.npc.VillagerData;
+import net.minecraft.world.entity.npc.villager.AbstractVillager;
+import net.minecraft.world.entity.npc.villager.Villager;
+import net.minecraft.world.entity.npc.villager.VillagerData;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
@@ -48,8 +49,8 @@ public abstract class VillagerMixin extends AbstractVillager implements Rerollab
     protected abstract void resendOffersToTradingPlayer();
 
     @Inject(method = "customServerAiStep", at = @At("HEAD"))
-    private void vpu$followEmeralds(CallbackInfo ci) {
-        vpu$lured = EmeraldLure.tick((Villager) (Object) this, vpu$lured);
+    private void vpu$followEmeralds(ServerLevel level, CallbackInfo ci) {
+        vpu$lured = EmeraldLure.tick(level, (Villager) (Object) this, vpu$lured);
     }
 
     @Override
@@ -65,13 +66,15 @@ public abstract class VillagerMixin extends AbstractVillager implements Rerollab
     @Override
     public boolean vpu$canReroll() {
         return getVillagerXp() == 0
-                && getVillagerData().getLevel() == 1
+                && getVillagerData().level() == 1
                 && !getOffers().isEmpty()
                 && getOffers().stream().noneMatch(offer -> offer.getUses() > 0);
     }
 
     @Override
     public void vpu$rerollTrades(int locks) {
+        if (!(level() instanceof ServerLevel level)) return;
+
         MerchantOffers current = getOffers();
         List<MerchantOffer> kept = new ArrayList<>();
         for (int i = 0; i < current.size(); i++) {
@@ -84,7 +87,7 @@ public abstract class VillagerMixin extends AbstractVillager implements Rerollab
         List<MerchantOffer> rolled = new ArrayList<>();
         for (int attempt = 0; attempt < TradeReroll.MAX_ATTEMPTS && rolled.size() < needed; attempt++) {
             offers = new MerchantOffers();
-            updateTrades();
+            updateTrades(level);
             for (MerchantOffer offer : offers) {
                 boolean isNew = Stream.concat(kept.stream(), rolled.stream()).noneMatch(other -> TradeReroll.isSameTrade(other, offer));
                 if (isNew && rolled.size() < needed) rolled.add(offer);

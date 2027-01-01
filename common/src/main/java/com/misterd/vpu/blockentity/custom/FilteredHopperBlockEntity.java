@@ -2,22 +2,22 @@ package com.misterd.vpu.blockentity.custom;
 
 import com.misterd.vpu.blockentity.VPUBlockEntities;
 import com.misterd.vpu.gui.custom.FilteredHopperMenu;
-import net.blay09.mods.balm.api.menu.BalmMenuProvider;
+import net.blay09.mods.balm.world.BalmMenuProvider;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Unit;
-import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.SimpleContainer;
 
 public class FilteredHopperBlockEntity extends HopperBlockEntity implements BalmMenuProvider<Unit> {
 
@@ -50,16 +50,16 @@ public class FilteredHopperBlockEntity extends HopperBlockEntity implements Balm
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
         ItemStack filterStack = filter.getItem(0);
-        if (!filterStack.isEmpty()) tag.put("Filter", filterStack.save(registries));
+        if (!filterStack.isEmpty()) output.store("Filter", ItemStack.CODEC, filterStack);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        filter.setItem(0, ItemStack.parseOptional(registries, tag.getCompound("Filter")));
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        filter.setItem(0, input.read("Filter", ItemStack.CODEC).orElse(ItemStack.EMPTY));
     }
 
     @Override

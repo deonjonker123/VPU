@@ -3,7 +3,7 @@ package com.misterd.vpu.mixin;
 import com.misterd.vpu.util.VPUFeatures;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.world.entity.monster.Spider;
+import net.minecraft.world.entity.monster.spider.Spider;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -16,7 +16,7 @@ public abstract class SpiderMixin {
     @Unique
     private static final int vpu$WATER_DEPTH = 4;
 
-    @ModifyArg(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/monster/Spider;setClimbing(Z)V"))
+    @ModifyArg(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/monster/spider/Spider;setClimbing(Z)V"))
     private boolean vpu$washOut(boolean climbing) {
         return climbing && !(VPUFeatures.config().washedOutSpiders && vpu$isOverWater());
     }

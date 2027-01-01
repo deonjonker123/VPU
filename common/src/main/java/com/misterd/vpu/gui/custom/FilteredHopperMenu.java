@@ -2,13 +2,13 @@ package com.misterd.vpu.gui.custom;
 
 import com.misterd.vpu.gui.VPUMenuTypes;
 import net.minecraft.world.Container;
-import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.SimpleContainer;
 
 public class FilteredHopperMenu extends AbstractContainerMenu {
 
@@ -63,14 +63,14 @@ public class FilteredHopperMenu extends AbstractContainerMenu {
     }
 
     @Override
-    public void clicked(int slotId, int button, ClickType clickType, Player player) {
-        if (slotId == SLOT_FILTER && clickType != ClickType.QUICK_CRAFT) {
-            if (clickType == ClickType.PICKUP || clickType == ClickType.QUICK_MOVE) {
+    public void clicked(int slotId, int button, ContainerInput input, Player player) {
+        if (slotId == SLOT_FILTER && input != ContainerInput.QUICK_CRAFT) {
+            if (input == ContainerInput.PICKUP || input == ContainerInput.QUICK_MOVE) {
                 filter.setItem(0, getCarried().copyWithCount(1));
             }
             return;
         }
-        super.clicked(slotId, button, clickType, player);
+        super.clicked(slotId, button, input, player);
     }
 
     @Override

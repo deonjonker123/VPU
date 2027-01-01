@@ -1,14 +1,14 @@
 package com.misterd.vpu.util;
 
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.phys.BlockHitResult;
 
 import java.util.Set;
@@ -32,11 +32,11 @@ public class PickaxeTorches {
 
     private static boolean isOffhandFree(Player player) {
         ItemStack offhand = player.getOffhandItem();
-        return offhand.isEmpty() || offhand.getUseAnimation() == UseAnim.BLOCK;
+        return offhand.isEmpty() || offhand.getUseAnimation() == ItemUseAnimation.BLOCK;
     }
 
     private static ItemStack findTorch(Player player) {
-        for (ItemStack stack : player.getInventory().items) {
+        for (ItemStack stack : player.getInventory().getNonEquipmentItems()) {
             if (TORCHES.contains(stack.getItem())) return stack;
         }
         return ItemStack.EMPTY;

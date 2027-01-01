@@ -1,11 +1,12 @@
 package com.misterd.vpu.villager;
 
-import net.minecraft.world.entity.ai.Brain;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.ai.behavior.EntityTracker;
+import net.minecraft.world.entity.ai.Brain;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.memory.WalkTarget;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
-import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.schedule.Activity;
 import net.minecraft.world.item.Items;
@@ -20,11 +21,11 @@ public class EmeraldLure {
     private static final TargetingConditions HOLDING_EMERALD = TargetingConditions.forNonCombat()
             .range(RANGE)
             .ignoreLineOfSight()
-            .selector(entity -> entity.isHolding(Items.EMERALD));
+            .selector((entity, level) -> entity.isHolding(Items.EMERALD));
 
-    public static boolean tick(Villager villager, boolean wasLured) {
+    public static boolean tick(ServerLevel level, Villager villager, boolean wasLured) {
         Brain<Villager> brain = villager.getBrain();
-        Player player = canBeLured(villager) ? villager.level().getNearestPlayer(HOLDING_EMERALD, villager) : null;
+        Player player = canBeLured(villager) ? level.getNearestPlayer(HOLDING_EMERALD, villager) : null;
 
         if (player == null) {
             if (wasLured) {

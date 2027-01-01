@@ -1,9 +1,6 @@
 package com.misterd.vpu.util;
 
-import com.misterd.vpu.compat.separatedleaves.SeparatedLeavesCompat;
-import net.blay09.mods.balm.api.Balm;
-import net.blay09.mods.balm.api.event.TickPhase;
-import net.blay09.mods.balm.api.event.TickType;
+import net.blay09.mods.balm.platform.event.callback.ServerTickCallback;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -49,7 +46,7 @@ public class TreeFelling {
     public record Tree(BlockPos origin, Block log, List<BlockPos> logs, boolean fungus) {}
 
     public static void register() {
-        Balm.getEvents().onTickEvent(TickType.Server, TickPhase.Start, server -> JOBS.removeIf(Job::tick));
+        ServerTickCallback.BEFORE.register(server -> JOBS.removeIf(Job::tick));
     }
 
     @Nullable
@@ -122,18 +119,15 @@ public class TreeFelling {
         return !state.hasProperty(LeavesBlock.PERSISTENT) || !state.getValue(LeavesBlock.PERSISTENT);
     }
 
-    private static Set<BlockPos> findLeaves(ServerLevel level, List<BlockPos> felled, Block log, boolean fungus, boolean separated) {
+    private static Set<BlockPos> findLeaves(ServerLevel level, List<BlockPos> felled, boolean fungus) {
         Set<BlockPos> leaves = new LinkedHashSet<>();
         List<BlockPos> edge = felled;
         for (int step = 0; step < LEAF_REACH; step++) {
             List<BlockPos> next = new ArrayList<>();
             for (BlockPos pos : edge) {
-                BlockState support = step == 0 ? log.defaultBlockState() : level.getBlockState(pos);
                 for (Direction direction : Direction.values()) {
                     BlockPos neighbor = pos.relative(direction);
-                    BlockState state = level.getBlockState(neighbor);
-                    if (!isLeaf(state, fungus) || separated && !SeparatedLeavesCompat.connects(state, support)) continue;
-                    if (leaves.add(neighbor)) next.add(neighbor);
+                    if (isLeaf(level.getBlockState(neighbor), fungus) && leaves.add(neighbor)) next.add(neighbor);
                 }
             }
             edge = next;
@@ -141,11 +135,11 @@ public class TreeFelling {
         return leaves;
     }
 
-    private static Set<BlockPos> findSupported(ServerLevel level, Set<BlockPos> leaves, boolean separated) {
+    private static Set<BlockPos> findSupported(ServerLevel level, Set<BlockPos> leaves) {
         List<Set<BlockPos>> layers = new ArrayList<>();
         for (int distance = 0; distance <= LEAF_REACH; distance++) layers.add(new HashSet<>());
         for (BlockPos leaf : leaves) {
-            int distance = getOutsideDistance(level, leaf, leaves, separated);
+            int distance = getOutsideDistance(level, leaf, leaves);
             if (distance <= LEAF_REACH) layers.get(distance).add(leaf);
         }
 
@@ -153,27 +147,22 @@ public class TreeFelling {
         for (int distance = 1; distance <= LEAF_REACH; distance++) {
             for (BlockPos leaf : layers.get(distance)) {
                 if (!supported.add(leaf) || distance == LEAF_REACH) continue;
-                BlockState support = level.getBlockState(leaf);
                 for (Direction direction : Direction.values()) {
                     BlockPos neighbor = leaf.relative(direction);
-                    if (!leaves.contains(neighbor)) continue;
-                    if (separated && !SeparatedLeavesCompat.connects(level.getBlockState(neighbor), support)) continue;
-                    layers.get(distance + 1).add(neighbor);
+                    if (leaves.contains(neighbor)) layers.get(distance + 1).add(neighbor);
                 }
             }
         }
         return supported;
     }
 
-    private static int getOutsideDistance(ServerLevel level, BlockPos leaf, Set<BlockPos> leaves, boolean separated) {
+    private static int getOutsideDistance(ServerLevel level, BlockPos leaf, Set<BlockPos> leaves) {
         int distance = LeavesBlock.DECAY_DISTANCE;
-        BlockState leafState = level.getBlockState(leaf);
         for (Direction direction : Direction.values()) {
             BlockPos neighbor = leaf.relative(direction);
             if (leaves.contains(neighbor)) continue;
 
             BlockState state = level.getBlockState(neighbor);
-            if (separated && !SeparatedLeavesCompat.connects(leafState, state)) continue;
             if (state.is(BlockTags.LOGS)) return 1;
             if (state.hasProperty(LeavesBlock.DISTANCE)) distance = Math.min(distance, state.getValue(LeavesBlock.DISTANCE) + 1);
         }
@@ -200,7 +189,7 @@ public class TreeFelling {
         }
 
         private boolean tick() {
-            if (player.hasDisconnected() || player.isRemoved() || player.serverLevel() != level) return true;
+            if (player.hasDisconnected() || player.isRemoved() || player.level() != level) return true;
             return leaves == null ? tickLogs() : tickLeaves();
         }
 
@@ -218,9 +207,8 @@ public class TreeFelling {
             }
             if (done < logs.size()) return false;
 
-            boolean separated = SeparatedLeavesCompat.isActive(level, tree.origin());
-            Set<BlockPos> found = findLeaves(level, felled, tree.log(), tree.fungus(), separated);
-            found.removeAll(findSupported(level, found, separated));
+            Set<BlockPos> found = findLeaves(level, felled, tree.fungus());
+            found.removeAll(findSupported(level, found));
             leaves = new ArrayList<>(found);
             sortByHeight(leaves);
             ticks = 0;

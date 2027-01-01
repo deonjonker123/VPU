@@ -1,6 +1,6 @@
 package com.misterd.vpu.network;
 
-import net.blay09.mods.balm.api.Balm;
+import net.blay09.mods.balm.Balm;
 
 public class VPUNetwork {
     public static void register() {

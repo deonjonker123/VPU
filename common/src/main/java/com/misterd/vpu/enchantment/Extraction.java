@@ -1,17 +1,16 @@
 package com.misterd.vpu.enchantment;
 
 import com.misterd.vpu.util.VPUFeatures;
-import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.Holder;
 import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.EnchantedBookItem;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -54,7 +53,7 @@ public record Extraction(int itemSlot, int choices, Holder<Enchantment> enchantm
     }
 
     public ItemStack createBook() {
-        return EnchantedBookItem.createForEnchantment(new EnchantmentInstance(enchantment, level));
+        return EnchantmentHelper.createBook(new EnchantmentInstance(enchantment, level));
     }
 
     public ItemStack removeFrom(ItemStack item) {

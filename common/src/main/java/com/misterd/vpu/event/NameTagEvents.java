@@ -1,28 +1,28 @@
 package com.misterd.vpu.event;
 
 import com.misterd.vpu.client.VanillaplusutilsClient;
-import net.blay09.mods.balm.api.Balm;
-import net.blay09.mods.balm.api.event.UseItemEvent;
+import net.blay09.mods.balm.platform.event.callback.InteractionEventResult;
+import net.blay09.mods.balm.platform.event.callback.ItemCallback;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 
 public class NameTagEvents {
 
     public static void register() {
-        Balm.getEvents().onEvent(UseItemEvent.class, NameTagEvents::onUseItem);
+        ItemCallback.Use.EVENT.register(NameTagEvents::onUseItem);
     }
 
-    private static void onUseItem(UseItemEvent event) {
-        if (event.getHand() != InteractionHand.MAIN_HAND) return;
+    private static InteractionEventResult onUseItem(Player player, Level level, InteractionHand hand) {
+        if (hand != InteractionHand.MAIN_HAND) return InteractionEventResult.DEFAULT;
 
-        ItemStack stack = event.getPlayer().getItemInHand(event.getHand());
-        if (!stack.is(Items.NAME_TAG)) return;
+        ItemStack stack = player.getItemInHand(hand);
+        if (!stack.is(Items.NAME_TAG)) return InteractionEventResult.DEFAULT;
 
-        if (event.getLevel().isClientSide) VanillaplusutilsClient.openNameTagScreen(stack);
+        if (level.isClientSide()) VanillaplusutilsClient.openNameTagScreen(stack);
 
-        event.setResult(InteractionResult.SUCCESS);
-        if (Balm.getPlatform().equals("neoforge")) event.setCanceled(true);
+        return InteractionEventResult.SUCCESS;
     }
 }

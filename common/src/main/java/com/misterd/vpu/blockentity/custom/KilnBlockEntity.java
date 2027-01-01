@@ -5,11 +5,11 @@ import com.misterd.vpu.gui.custom.KilnMenu;
 import com.misterd.vpu.tag.VPUItemTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -21,7 +21,7 @@ public class KilnBlockEntity extends AbstractFurnaceBlockEntity {
         super(VPUBlockEntities.KILN_BE.get(), pos, state, RecipeType.SMELTING);
     }
 
-    public static void tick(Level level, BlockPos pos, BlockState state, KilnBlockEntity kiln) {
+    public static void tick(ServerLevel level, BlockPos pos, BlockState state, KilnBlockEntity kiln) {
         ItemStack input = kiln.items.get(SLOT_INPUT);
         boolean blocked = !input.isEmpty() && !input.is(VPUItemTags.KILN_SMELTABLES);
 

@@ -2,10 +2,10 @@ package com.misterd.vpu.util;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -56,9 +56,9 @@ public record TrowelRow(Player player, InteractionHand hand, ItemStack trowel, B
     private Direction getAimedEdge() {
         Vec3 aim = hit.getLocation().subtract(Vec3.atCenterOf(hit.getBlockPos()));
         return switch (hit.getDirection().getAxis()) {
-            case X -> Direction.getNearest(0.0, aim.y, aim.z);
-            case Y -> Direction.getNearest(aim.x, 0.0, aim.z);
-            case Z -> Direction.getNearest(aim.x, aim.y, 0.0);
+            case X -> Direction.getApproximateNearest(0.0, aim.y, aim.z);
+            case Y -> Direction.getApproximateNearest(aim.x, 0.0, aim.z);
+            case Z -> Direction.getApproximateNearest(aim.x, aim.y, 0.0);
         };
     }
 

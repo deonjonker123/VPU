@@ -2,7 +2,6 @@ package com.misterd.vpu;
 
 import com.misterd.vpu.block.*;
 import com.misterd.vpu.blockentity.VPUBlockEntities;
-import com.misterd.vpu.compat.separatedleaves.SeparatedLeavesCompat;
 import com.misterd.vpu.entity.VPUEntities;
 import com.misterd.vpu.event.*;
 import com.misterd.vpu.gui.VPUMenuTypes;
@@ -85,6 +84,5 @@ public class Vanillaplusutils {
         HarvestEvents.register();
         TrowelUndo.register();
         TreeFelling.register();
-        SeparatedLeavesCompat.register();
     }
 }

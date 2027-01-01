@@ -1,14 +1,14 @@
 package com.misterd.vpu.compat.bridging;
 
-import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.item.custom.BuildersTrowelItem;
+import com.misterd.vpu.Vanillaplusutils;
 import com.mojang.logging.LogUtils;
-import net.blay09.mods.balm.api.Balm;
+import net.blay09.mods.balm.Balm;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Tuple;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -31,14 +31,14 @@ public class BridgingCompat {
     private static Method crouchOnlyGetter;
 
     public static void register() {
-        if (!Balm.isModLoaded(BRIDGING_MOD)) return;
+        if (!Balm.platform().isModLoaded(BRIDGING_MOD)) return;
 
         try {
             Class<?> handlerType = Class.forName(BRIDGING_PACKAGE + "compat.SpecialBridgingHandler");
             Object handler = Proxy.newProxyInstance(handlerType.getClassLoader(), new Class<?>[]{handlerType},
                     (proxy, method, arguments) -> handle(method.getName(), arguments));
             Class.forName(BRIDGING_PACKAGE + "compat.SpecialHandlers")
-                    .getMethod("registerSpecialHandler", ResourceLocation.class, handlerType)
+                    .getMethod("registerSpecialHandler", Identifier.class, handlerType)
                     .invoke(null, Vanillaplusutils.id("builders_trowel"), handler);
 
             configGetter = Class.forName(BRIDGING_PACKAGE + "BridgingMod").getMethod("getConfig");

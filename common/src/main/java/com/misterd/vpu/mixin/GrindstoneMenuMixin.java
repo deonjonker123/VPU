@@ -33,7 +33,7 @@ public abstract class GrindstoneMenuMixin extends AbstractContainerMenu implemen
 
     @Shadow
     @Final
-    Container repairSlots;
+    private Container repairSlots;
 
     @Shadow
     @Final
