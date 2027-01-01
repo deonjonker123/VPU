@@ -10,7 +10,6 @@ import com.misterd.vpu.blockentity.client.ReinforcedShulkerBoxRenderer;
 import com.misterd.vpu.blockentity.client.XpBankRenderer;
 import com.misterd.vpu.compat.bridging.BridgingCompat;
 import com.misterd.vpu.entity.VPUEntities;
-import com.misterd.vpu.entity.client.DeathSpiritRenderer;
 import com.misterd.vpu.entity.client.ObsidianBoatRenderer;
 import com.misterd.vpu.event.LadderSpeed;
 import com.misterd.vpu.gui.VPUMenuTypes;
@@ -38,7 +37,6 @@ public class VanillaplusutilsClient {
         registrars.entityRenderers(registrar -> {
             registrar.register(VPUEntities.OBSIDIAN_BOAT, context -> new ObsidianBoatRenderer<>(context, false));
             registrar.register(VPUEntities.OBSIDIAN_CHEST_BOAT, context -> new ObsidianBoatRenderer<>(context, true));
-            registrar.register(VPUEntities.DEATH_SPIRIT, DeathSpiritRenderer::new);
         });
         registrars.blockEntityRenderers(registrar -> {
             registrar.register("reinforced_chest", VPUBlockEntities.REINFORCED_CHEST_BE, ReinforcedChestRenderer::new);

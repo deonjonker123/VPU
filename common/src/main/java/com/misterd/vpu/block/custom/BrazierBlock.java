@@ -1,10 +1,8 @@
 package com.misterd.vpu.block.custom;
 
-import com.misterd.vpu.util.DeathTrip;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.ItemTags;
@@ -71,10 +69,6 @@ public class BrazierBlock extends Block implements SimpleWaterloggedBlock {
 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (state.getValue(LIT) && DeathTrip.isPayment(stack)) {
-            if (player instanceof ServerPlayer serverPlayer) DeathTrip.useBrazier(serverPlayer, pos, hand);
-            return ItemInteractionResult.sidedSuccess(level.isClientSide);
-        }
         if (!state.getValue(LIT) || !stack.is(ItemTags.SHOVELS) || !player.mayUseItemAt(pos, hit.getDirection(), stack)) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }

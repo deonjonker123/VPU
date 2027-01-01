@@ -24,12 +24,6 @@ public class VanillaplusutilsConfig {
     @Comment("Health bars over mobs that were just hurt. Always off when Neat is installed")
     public HealthBars healthBars = new HealthBars();
 
-    @Comment("Going back to where you last died, by using ender pearls on a lit brazier")
-    public DeathTripSettings deathTrip = new DeathTripSettings();
-
-    @Comment("The spirit that holds your items where you die")
-    public SpiritSettings spirits = new SpiritSettings();
-
     public static class HealthBars {
         @Comment("Shows a health bar over mobs that were just hurt")
         public boolean enabled = true;
@@ -39,52 +33,6 @@ public class VanillaplusutilsConfig {
 
         @Comment("How long a bar stays after the last hit, in seconds")
         public int seconds = 5;
-    }
-
-    public static class DeathTripSettings {
-        @Synced
-        @Comment("Lets players pay at a lit brazier to go back to where they last died")
-        public boolean enabled = true;
-
-        @Synced
-        @Comment("The item it costs")
-        public String item = "minecraft:ender_pearl";
-
-        @Comment("How many items each distance step costs. There are four steps, and another dimension is always the fourth")
-        public int itemsPerStep = 1;
-
-        @Comment("Deaths up to this far away cost one step, in blocks")
-        public int shortDistance = 500;
-
-        @Comment("Deaths up to this far away cost two steps, in blocks")
-        public int mediumDistance = 1500;
-
-        @Comment("Deaths up to this far away cost three steps, in blocks. Anything further costs four")
-        public int longDistance = 3000;
-
-        @Comment("Extra items for each death in a row")
-        public int repeatDeathCost = 1;
-
-        @Comment("Deaths closer together than this count as in a row, in minutes")
-        public int repeatDeathMinutes = 20;
-
-        @Comment("How long mobs ignore you after arriving, in seconds. Hitting something ends it early")
-        public int safeSeconds = 10;
-
-        @Synced
-        @Comment("Lets players go back to the brazier afterwards, for free")
-        public boolean tripHome = false;
-
-        @Comment("How long players have to go home, in minutes")
-        public int tripHomeMinutes = 5;
-    }
-
-    public static class SpiritSettings {
-        @Comment("Leaves a spirit with your items where you die. When off, items drop like in vanilla")
-        public boolean enabled = true;
-
-        @Comment("How much XP you lose when a spirit takes your items, in percent (0 - 100)")
-        public int xpLossPercent = 50;
     }
 
     public static class Features {

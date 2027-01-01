@@ -24,7 +24,6 @@
     "RecipeManagerMixin",
     "ServerAdvancementManagerMixin",
     "ServerPlayerGameModeMixin",
-    "ServerPlayerMixin",
     "ShapedRecipeMixin",
     "ShulkerBoxColoringMixin",
     "SpawnerBlockMixin",

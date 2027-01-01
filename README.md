@@ -64,12 +64,6 @@ Cool and useful vanilla plus stuff and things.
 
 **Anvil** - No more "Too Expensive!", and renaming always costs 1 level. Right-click a worn one with a Block of Iron to repair it by one stage: damaged to chipped, chipped to normal.
 
-## Dying
-
-**Your spirit** - When you die, a spirit with your skin stays behind and holds your items, including Curios and Trinkets, plus half your XP. Get close and a soul tether leads you to it, even through walls. Right-click it to get everything back. Only you can see it, and it waits as long as it takes. You can change the XP loss or turn spirits off in the config.
-
-**The way back** - Right-click a lit brazier with ender pearls to go back to where you last died. It costs 1 to 4 pearls depending on the distance, and more if you keep dying. Mobs ignore you for the first 10 seconds, or until you hit something. You can also allow a free trip home in the config.
-
 ## Small stuff
 
 - Jump over fences and walls
@@ -104,4 +98,4 @@ You can turn off chests and barrels, hoppers, emerald gear, paxels, obsidian boa
 
 Items and blocks you already have stay in your world.
 
-Spirits and the way back after dying have their own categories, so you can use either one without the other. You can also change the health bars, fence jumping, ladder speed and whether mowing uses durability.
+You can also change the health bars, fence jumping, ladder speed and whether mowing uses durability.

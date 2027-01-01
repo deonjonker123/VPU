@@ -7,7 +7,6 @@
   "key.vpu.reroll_enchantments": "Reroll Enchantments",
   "key.vpu.open_crafting_stick": "Open Crafting Table on a Stick",
   "key.vpu.undo_trowel": "Undo Trowel Placement",
-  "key.vpu.trip_home": "Go Home After a Death Trip",
 
   "item.vpu.coal_bits": "Coal Bits",
   "item.vpu.charcoal_bits": "Charcoal Bits",
@@ -41,7 +40,6 @@
 
   "entity.vpu.obsidian_boat": "Obsidian Boat",
   "entity.vpu.obsidian_chest_boat": "Obsidian Chest Boat",
-  "entity.vpu.death_spirit": "Spirit",
 
   "block.vpu.reinforced_chest": "Reinforced Chest",
   "block.vpu.reinforced_barrel": "Reinforced Barrel",
@@ -383,16 +381,6 @@
   "message.vpu.builders_trowel.undo_far": "Too far away to undo",
   "message.vpu.builders_trowel.undo_changed": "Those blocks have changed",
 
-  "message.vpu.death_trip.none": "You have no death to go back to",
-  "message.vpu.death_trip.cost": "Hold %s × %s to go back to where you died",
-  "message.vpu.death_trip.offer": "You died %s blocks away. Click again to go back for %s × %s",
-  "message.vpu.death_trip.offer_dimension": "You died in another dimension. Click again to go back for %s × %s",
-  "message.vpu.death_trip.start": "Stand still...",
-  "message.vpu.death_trip.cancelled": "Trip cancelled",
-  "message.vpu.death_trip.no_spot": "There's no safe place to land",
-  "message.vpu.death_trip.home": "Press %s to go home within %s minutes",
-  "message.vpu.death_trip.no_home": "You have no trip home",
-
   "message.vpu.chest_upgrade.not_enough": "You need %s upgrades to upgrade a double chest",
   "message.vpu.redstone_clock.interval": "Seconds between pulses: %s",
 
@@ -501,35 +489,5 @@
   "config.vpu.healthBars.anyDamage": "Show Any Damage",
   "config.vpu.healthBars.anyDamage.tooltip": "Shows bars for any damage, instead of only yours and your pets'",
   "config.vpu.healthBars.seconds": "Bar Duration",
-  "config.vpu.healthBars.seconds.tooltip": "How long a bar stays after the last hit, in seconds",
-
-  "config.vpu.deathTrip": "Death Trip",
-  "vpu.configuration.deathTrip": "Death Trip",
-  "vpu.configuration.deathTrip.tooltip": "Going back to where you last died, by using ender pearls on a lit brazier",
-  "config.vpu.deathTrip.enabled": "Allow Death Trips",
-  "config.vpu.deathTrip.enabled.tooltip": "Lets players pay at a lit brazier to go back to where they last died",
-  "config.vpu.deathTrip.spirits": "Spirits",
-  "config.vpu.deathTrip.spirits.tooltip": "Leaves a spirit with your items where you die. Needs death trips to be on",
-  "config.vpu.deathTrip.xpLossPercent": "XP Loss (%%)",
-  "config.vpu.deathTrip.xpLossPercent.tooltip": "How much XP you lose when a spirit takes your items",
-  "config.vpu.deathTrip.item": "Payment Item",
-  "config.vpu.deathTrip.item.tooltip": "The item it costs",
-  "config.vpu.deathTrip.itemsPerStep": "Items per Step",
-  "config.vpu.deathTrip.itemsPerStep.tooltip": "How many items each distance step costs. There are four steps, and another dimension is always the fourth",
-  "config.vpu.deathTrip.shortDistance": "Short Distance",
-  "config.vpu.deathTrip.shortDistance.tooltip": "Deaths up to this far away cost one step, in blocks",
-  "config.vpu.deathTrip.mediumDistance": "Medium Distance",
-  "config.vpu.deathTrip.mediumDistance.tooltip": "Deaths up to this far away cost two steps, in blocks",
-  "config.vpu.deathTrip.longDistance": "Long Distance",
-  "config.vpu.deathTrip.longDistance.tooltip": "Deaths up to this far away cost three steps, in blocks. Anything further costs four",
-  "config.vpu.deathTrip.repeatDeathCost": "Repeat Death Cost",
-  "config.vpu.deathTrip.repeatDeathCost.tooltip": "Extra items for each death in a row",
-  "config.vpu.deathTrip.repeatDeathMinutes": "Repeat Death Time",
-  "config.vpu.deathTrip.repeatDeathMinutes.tooltip": "Deaths closer together than this count as in a row, in minutes",
-  "config.vpu.deathTrip.safeSeconds": "Safe Time",
-  "config.vpu.deathTrip.safeSeconds.tooltip": "How long mobs ignore you after arriving, in seconds. Hitting something ends it early",
-  "config.vpu.deathTrip.tripHome": "Allow Trip Home",
-  "config.vpu.deathTrip.tripHome.tooltip": "Lets players go back to the brazier afterwards, for free",
-  "config.vpu.deathTrip.tripHomeMinutes": "Trip Home Time",
-  "config.vpu.deathTrip.tripHomeMinutes.tooltip": "How long players have to go home, in minutes"
+  "config.vpu.healthBars.seconds.tooltip": "How long a bar stays after the last hit, in seconds"
 }

@@ -2,7 +2,6 @@ package com.misterd.vpu.mixin;
 
 import com.misterd.vpu.block.custom.TintedGlassPaneBlock;
 import com.misterd.vpu.client.HealthBars;
-import com.misterd.vpu.client.SoulTether;
 import com.misterd.vpu.client.TrowelPreview;
 import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
@@ -50,6 +49,5 @@ public abstract class LevelRendererMixin {
     private void vpu$drawOverlays(DeltaTracker deltaTracker, boolean renderBlockOutline, Camera camera, GameRenderer gameRenderer, LightTexture lightTexture, Matrix4f frustumMatrix, Matrix4f projectionMatrix, CallbackInfo ci) {
         if (renderBlockOutline) TrowelPreview.drawBridge(camera, renderBuffers.bufferSource());
         HealthBars.draw(camera, renderBuffers.bufferSource(), deltaTracker);
-        SoulTether.draw(camera, deltaTracker);
     }
 }

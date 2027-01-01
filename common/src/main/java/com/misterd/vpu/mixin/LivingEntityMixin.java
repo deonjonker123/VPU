@@ -2,12 +2,7 @@ package com.misterd.vpu.mixin;
 
 import com.misterd.vpu.event.FenceJump;
 import com.misterd.vpu.event.LadderSpeed;
-import com.misterd.vpu.util.DeathTrip;
 import com.misterd.vpu.util.ElytraSlot;
-import com.misterd.vpu.util.Spirits;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -29,16 +24,6 @@ public abstract class LivingEntityMixin {
     @Inject(method = "jumpFromGround", at = @At("TAIL"))
     private void vpu$jumpOverFences(CallbackInfo ci) {
         if ((Object) this instanceof Player player) FenceJump.onJump(player);
-    }
-
-    @Inject(method = "dropAllDeathLoot", at = @At("HEAD"))
-    private void vpu$leaveSpirit(ServerLevel level, DamageSource source, CallbackInfo ci) {
-        if ((Object) this instanceof ServerPlayer player) Spirits.onDeath(player);
-    }
-
-    @Inject(method = "canBeSeenAsEnemy", at = @At("HEAD"), cancellable = true)
-    private void vpu$hideAfterDeathTrip(CallbackInfoReturnable<Boolean> cir) {
-        if (DeathTrip.isProtected((LivingEntity) (Object) this)) cir.setReturnValue(false);
     }
 
     @Inject(method = "handleRelativeFrictionAndCalculateMovement", at = @At("RETURN"), cancellable = true)
