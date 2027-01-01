@@ -54,6 +54,10 @@ public class VPUItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
         var walls = builder(ItemTags.WALLS);
         VPUBlocks.WOOD_WALLS.keySet().forEach(wall -> walls.add(key(wall.asItem())));
 
+        var dampening = builder(ItemTags.DAMPENS_VIBRATIONS);
+        VPUBlocks.WOOL_VERTICAL_SLABS.keySet().forEach(slab -> dampening.add(key(slab.asItem())));
+        VPUPostBlocks.WOOL_POSTS.keySet().forEach(post -> dampening.add(key(post.asItem())));
+
         var nonFlammable = builder(ItemTags.NON_FLAMMABLE_WOOD)
                 .add(key(VPUBlocks.CRIMSON_VERTICAL_SLAB.asItem()))
                 .add(key(VPUBlocks.WARPED_VERTICAL_SLAB.asItem()))

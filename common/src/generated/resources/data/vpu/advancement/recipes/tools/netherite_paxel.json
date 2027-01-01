@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:netherite_paxel"
+        "recipes": "vpu:netherite_paxel"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

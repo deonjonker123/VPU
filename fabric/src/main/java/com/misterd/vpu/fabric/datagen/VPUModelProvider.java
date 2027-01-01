@@ -288,6 +288,7 @@ public class VPUModelProvider extends FabricModelProvider {
         createRope(gen, VPUDecorBlocks.ROPE.asBlock());
         createHopper(gen, VPUBlocks.FILTERED_HOPPER.asBlock());
         VPUBlocks.WOOD_VERTICAL_SLABS.forEach((slab, fullBlock) -> createVerticalSlab(gen, slab.asBlock(), fullBlock));
+        VPUBlocks.WOOL_VERTICAL_SLABS.forEach((slab, fullBlock) -> createVerticalSlab(gen, slab.asBlock(), fullBlock));
         VPUBlocks.STONE_VERTICAL_SLABS.forEach((slab, fullBlock) -> createVerticalSlab(gen, slab.asBlock(), fullBlock));
         VPUCopperBlocks.VERTICAL_SLABS.forEach(copper -> {
             createVerticalSlab(gen, copper.slab().asBlock(), copper.fullBlock());
@@ -328,6 +329,6 @@ public class VPUModelProvider extends FabricModelProvider {
     }
 
     private static void createArmor(ItemModelGenerators gen, ItemLike armor, Identifier trimPrefix) {
-        gen.generateTrimmableItem(armor.asItem(), VPUArmorMaterials.EMERALD.assetId(), trimPrefix, false);
+        gen.generateTrimmableItem(armor.asItem(), trimPrefix, false, Map.of());
     }
 }

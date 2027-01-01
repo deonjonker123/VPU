@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:mangrove_post_from_logs"
+        "recipes": "vpu:mangrove_post_from_logs"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

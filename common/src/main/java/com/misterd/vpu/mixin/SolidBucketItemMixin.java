@@ -1,5 +1,6 @@
 package com.misterd.vpu.mixin;
 
+import net.minecraft.util.Prediction;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.ItemStack;
@@ -17,7 +18,7 @@ public abstract class SolidBucketItemMixin {
         if (stack.isEmpty() || player.hasInfiniteMaterials()) return BucketItem.getEmptySuccessItem(stack, player);
 
         ItemStack bucket = new ItemStack(Items.BUCKET);
-        if (!player.getInventory().add(bucket)) player.drop(bucket, false);
+        if (!player.getInventory().add(bucket)) player.drop(bucket, false, Prediction.PREDICTED);
         return stack;
     }
 }

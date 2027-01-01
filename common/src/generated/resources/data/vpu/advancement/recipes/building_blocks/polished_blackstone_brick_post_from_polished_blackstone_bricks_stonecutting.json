@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:polished_blackstone_brick_post_from_polished_blackstone_bricks_stonecutting"
+        "recipes": "vpu:polished_blackstone_brick_post_from_polished_blackstone_bricks_stonecutting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

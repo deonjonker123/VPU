@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:copper_brazier"
+        "recipes": "vpu:copper_brazier"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -4,15 +4,17 @@ import com.misterd.vpu.block.VPUBlocks;
 import com.misterd.vpu.block.VPUPostBlocks;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.BlockFamilies;
 import net.minecraft.data.BlockFamily;
 import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
@@ -31,6 +33,7 @@ public class VPULogRecipeProvider extends FabricRecipeProvider {
             Map.entry(Blocks.ACACIA_PLANKS, ItemTags.ACACIA_LOGS),
             Map.entry(Blocks.DARK_OAK_PLANKS, ItemTags.DARK_OAK_LOGS),
             Map.entry(Blocks.PALE_OAK_PLANKS, ItemTags.PALE_OAK_LOGS),
+            Map.entry(Blocks.POPLAR_PLANKS, ItemTags.POPLAR_LOGS),
             Map.entry(Blocks.MANGROVE_PLANKS, ItemTags.MANGROVE_LOGS),
             Map.entry(Blocks.CHERRY_PLANKS, ItemTags.CHERRY_LOGS),
             Map.entry(Blocks.CRIMSON_PLANKS, ItemTags.CRIMSON_STEMS),
@@ -42,8 +45,8 @@ public class VPULogRecipeProvider extends FabricRecipeProvider {
     }
 
     @Override
-    protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
-        return new Recipes(registries, output);
+    protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+        return new Recipes(recipes, advancements);
     }
 
     @Override
@@ -52,8 +55,8 @@ public class VPULogRecipeProvider extends FabricRecipeProvider {
     }
 
     private static class Recipes extends RecipeProvider {
-        private Recipes(HolderLookup.Provider registries, RecipeOutput output) {
-            super(registries, output);
+        private Recipes(BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+            super(recipes, advancements);
         }
 
         @Override

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:polished_deepslate_post_from_polished_deepslate_stonecutting"
+        "recipes": "vpu:polished_deepslate_post_from_polished_deepslate_stonecutting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

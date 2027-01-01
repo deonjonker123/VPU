@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:waxed_cut_copper_post"
+        "recipes": "vpu:waxed_cut_copper_post"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

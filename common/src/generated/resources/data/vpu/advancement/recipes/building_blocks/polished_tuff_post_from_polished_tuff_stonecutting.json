@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:polished_tuff_post_from_polished_tuff_stonecutting"
+        "recipes": "vpu:polished_tuff_post_from_polished_tuff_stonecutting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

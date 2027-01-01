@@ -58,7 +58,7 @@ public class NeoForgeVanillaplusutils {
 
     private static void modifyComponents(ModifyDefaultComponentsEvent event) {
         DefaultStackSizes.apply((item, size) ->
-                event.modify(item, builder -> builder.set(DataComponents.MAX_STACK_SIZE, size)));
+                event.modify(item, (builder, registries, modified) -> builder.set(DataComponents.MAX_STACK_SIZE, size)));
     }
 
     private static void removeSpawnerExperience(BlockDropsEvent event) {

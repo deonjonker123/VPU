@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:purpur_post"
+        "recipes": "vpu:purpur_post"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:waxed_exposed_cut_copper_post_from_honeycomb"
+        "recipes": "vpu:waxed_exposed_cut_copper_post_from_honeycomb"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

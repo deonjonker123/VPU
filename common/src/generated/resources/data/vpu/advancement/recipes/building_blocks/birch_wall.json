@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:birch_wall"
+        "recipes": "vpu:birch_wall"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

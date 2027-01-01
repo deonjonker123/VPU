@@ -45,7 +45,7 @@ public class VPUBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
 
     private void addMowingTags() {
         var brush = builder(VPUBlockTags.MOWABLE_BRUSH);
-        brush.addAll(keys(Blocks.SHORT_GRASS, Blocks.TALL_GRASS, Blocks.FERN, Blocks.LARGE_FERN, Blocks.DEAD_BUSH));
+        brush.addAll(keys(Blocks.SHORT_GRASS, Blocks.TALL_GRASS, Blocks.FERN, Blocks.LARGE_FERN, Blocks.DEAD_BUSH, Blocks.RED_SHRUB));
         brush.addAll(keys(Blocks.BUSH, Blocks.FIREFLY_BUSH, Blocks.SHORT_DRY_GRASS, Blocks.TALL_DRY_GRASS, Blocks.LEAF_LITTER));
 
         var flowers = builder(VPUBlockTags.MOWABLE_FLOWERS);
@@ -101,6 +101,15 @@ public class VPUBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
         VPUBlocks.WOOD_WALLS.keySet().forEach(wall -> walls.add(key(wall.asBlock())));
 
         var dampening = builder(BlockTags.DAMPENS_VIBRATIONS);
+        var woolSlabs = builder(BlockTags.WOOL_SLABS);
+        VPUBlocks.WOOL_VERTICAL_SLABS.keySet().forEach(slab -> woolSlabs.add(key(slab.asBlock())));
+
+        var shears = builder(BlockTags.SHEARS_MAJOR_BREAKING_SPEED);
+        VPUPostBlocks.WOOL_POSTS.keySet().forEach(post -> {
+            dampening.add(key(post.asBlock()));
+            shears.add(key(post.asBlock()));
+        });
+
         var hoe = builder(BlockTags.MINEABLE_WITH_HOE);
         VPUCarpetBlocks.WALL_CARPETS.forEach((wallCarpet, carpet) ->
                 (carpet instanceof WoolCarpetBlock ? dampening : hoe).add(key(wallCarpet.asBlock())));

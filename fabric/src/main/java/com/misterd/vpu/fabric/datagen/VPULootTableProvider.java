@@ -15,8 +15,8 @@ import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
-import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import net.minecraft.world.level.storage.loot.predicates.MatchBlock;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -41,6 +41,7 @@ public class VPULootTableProvider extends FabricBlockLootSubProvider {
         add(VPUBlocks.FILTERED_HOPPER.asBlock(), createNameableBlockEntityTable(VPUBlocks.FILTERED_HOPPER.asBlock()));
         VPUShulkerBlocks.REINFORCED_SHULKER_BOXES.keySet().forEach(box -> add(box.asBlock(), createShulkerBoxDrop(box.asBlock())));
         VPUBlocks.WOOD_VERTICAL_SLABS.keySet().forEach(slab -> add(slab.asBlock(), createVerticalSlabItemTable(slab.asBlock())));
+        VPUBlocks.WOOL_VERTICAL_SLABS.keySet().forEach(slab -> add(slab.asBlock(), createVerticalSlabItemTable(slab.asBlock())));
         VPUBlocks.STONE_VERTICAL_SLABS.keySet().forEach(slab -> add(slab.asBlock(), createVerticalSlabItemTable(slab.asBlock())));
         VPUCopperBlocks.VERTICAL_SLABS.forEach(copper -> {
             add(copper.slab().asBlock(), createVerticalSlabItemTable(copper.slab().asBlock()));
@@ -55,22 +56,20 @@ public class VPULootTableProvider extends FabricBlockLootSubProvider {
 
     private LootTable.Builder createVerticalSlabItemTable(Block slab) {
         return LootTable.lootTable().withPool(LootPool.lootPool()
-                .setRolls(ConstantValue.exactly(1))
+                .setRolls(ContextIntProviders.exactly(1))
                 .add(applyExplosionDecay(slab, LootItem.lootTableItem(slab)
-                        .apply(SetItemCountFunction.setCount(ConstantValue.exactly(2))
-                                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(slab)
-                                        .setProperties(StatePropertiesPredicate.Builder.properties()
-                                                .hasProperty(VPUBlockStateProperties.VERTICAL_SLAB_TYPE, VerticalSlabType.DOUBLE)))))));
+                        .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(2))
+                                .when(MatchBlock.blockMatches(blocks, slab, StatePropertiesPredicate.Builder.properties()
+                                        .hasProperty(VPUBlockStateProperties.VERTICAL_SLAB_TYPE, VerticalSlabType.DOUBLE)))))));
     }
 
     private LootTable.Builder createPartsTable(Block block, Block drop, List<BooleanProperty> parts) {
         LootTable.Builder table = LootTable.lootTable();
         for (BooleanProperty part : parts) {
             table.withPool(LootPool.lootPool()
-                    .setRolls(ConstantValue.exactly(1))
+                    .setRolls(ContextIntProviders.exactly(1))
                     .add(applyExplosionDecay(drop, LootItem.lootTableItem(drop)))
-                    .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
-                            .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(part, true))));
+                    .when(MatchBlock.blockMatches(blocks, block, StatePropertiesPredicate.Builder.properties().hasProperty(part, true))));
         }
         return table;
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:copper_sconce"
+        "recipes": "vpu:copper_sconce"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

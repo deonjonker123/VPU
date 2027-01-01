@@ -3,6 +3,8 @@ package com.misterd.vpu.block;
 import com.misterd.vpu.block.custom.*;
 import com.misterd.vpu.Vanillaplusutils;
 import net.blay09.mods.balm.world.level.block.DeferredBlock;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
@@ -10,9 +12,12 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 import java.util.EnumMap;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.function.BiFunction;
 import java.util.function.Function;
@@ -21,13 +26,23 @@ import java.util.function.Supplier;
 public class VPUBlocks {
     public static final Map<DeferredBlock, Block> WOOD_VERTICAL_SLABS = new LinkedHashMap<>();
     public static final Map<DeferredBlock, Block> STONE_VERTICAL_SLABS = new LinkedHashMap<>();
+    public static final Map<DeferredBlock, Block> WOOL_VERTICAL_SLABS = new LinkedHashMap<>();
     public static final Map<DeferredBlock, Block> WOOD_WALLS = new LinkedHashMap<>();
 
-    public static final DeferredBlock CHARCOAL_BLOCK = registerBlock("charcoal_block",
-            p -> new Block(p.strength(3F, 6F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    private static final List<DyeColor> COLOR_ORDER = List.of(
+            DyeColor.WHITE, DyeColor.LIGHT_GRAY, DyeColor.GRAY, DyeColor.BLACK,
+            DyeColor.BROWN, DyeColor.RED, DyeColor.ORANGE, DyeColor.YELLOW,
+            DyeColor.LIME, DyeColor.GREEN, DyeColor.CYAN, DyeColor.LIGHT_BLUE,
+            DyeColor.BLUE, DyeColor.PURPLE, DyeColor.MAGENTA, DyeColor.PINK
+    );
+
+    public static final DeferredBlock CHARCOAL_BLOCK = Vanillaplusutils.blocks.register("charcoal_block", Block::new,
+                    p -> p.strength(3F, 6F).sound(SoundType.STONE).requiresCorrectToolForDrops())
+            .withDefaultItem(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_COAL_BLOCK))
+            .asDeferredBlock();
 
     public static final DeferredBlock SCONCE = registerBlock("sconce",
-            p -> new SconceBlock(p.strength(2F, 6F).sound(SoundType.METAL).noOcclusion().pushReaction(PushReaction.DESTROY)));
+            p -> new SconceBlock(p.strength(2F, 6F).sound(SoundType.METAL).noOcclusion().pushReaction(PushReaction.POPPED)));
 
     public static final Map<WeatherState, DeferredBlock> COPPER_SCONCES = registerCopperSconces("", WeatheringSconceBlock::new);
     public static final Map<WeatherState, DeferredBlock> WAXED_COPPER_SCONCES = registerCopperSconces("waxed_", (state, p) -> new SconceBlock(p));
@@ -39,19 +54,20 @@ public class VPUBlocks {
     public static final DeferredBlock FILTERED_HOPPER = registerBlock("filtered_hopper",
             p -> new FilteredHopperBlock(p.strength(3F, 4.8F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion()));
 
-    public static final DeferredBlock ACACIA_VERTICAL_SLAB = registerVerticalSlab("acacia_vertical_slab", Blocks.ACACIA_PLANKS, WOOD_VERTICAL_SLABS);
-    public static final DeferredBlock BAMBOO_VERTICAL_SLAB = registerVerticalSlab("bamboo_vertical_slab", Blocks.BAMBOO_PLANKS, WOOD_VERTICAL_SLABS);
-    public static final DeferredBlock BAMBOO_MOSAIC_VERTICAL_SLAB = registerVerticalSlab("bamboo_mosaic_vertical_slab", Blocks.BAMBOO_MOSAIC, WOOD_VERTICAL_SLABS);
-    public static final DeferredBlock BIRCH_VERTICAL_SLAB = registerVerticalSlab("birch_vertical_slab", Blocks.BIRCH_PLANKS, WOOD_VERTICAL_SLABS);
-    public static final DeferredBlock CHERRY_VERTICAL_SLAB = registerVerticalSlab("cherry_vertical_slab", Blocks.CHERRY_PLANKS, WOOD_VERTICAL_SLABS);
-    public static final DeferredBlock CRIMSON_VERTICAL_SLAB = registerVerticalSlab("crimson_vertical_slab", Blocks.CRIMSON_PLANKS, WOOD_VERTICAL_SLABS);
-    public static final DeferredBlock DARK_OAK_VERTICAL_SLAB = registerVerticalSlab("dark_oak_vertical_slab", Blocks.DARK_OAK_PLANKS, WOOD_VERTICAL_SLABS);
-    public static final DeferredBlock JUNGLE_VERTICAL_SLAB = registerVerticalSlab("jungle_vertical_slab", Blocks.JUNGLE_PLANKS, WOOD_VERTICAL_SLABS);
-    public static final DeferredBlock MANGROVE_VERTICAL_SLAB = registerVerticalSlab("mangrove_vertical_slab", Blocks.MANGROVE_PLANKS, WOOD_VERTICAL_SLABS);
-    public static final DeferredBlock OAK_VERTICAL_SLAB = registerVerticalSlab("oak_vertical_slab", Blocks.OAK_PLANKS, WOOD_VERTICAL_SLABS);
-    public static final DeferredBlock PALE_OAK_VERTICAL_SLAB = registerVerticalSlab("pale_oak_vertical_slab", Blocks.PALE_OAK_PLANKS, WOOD_VERTICAL_SLABS);
-    public static final DeferredBlock SPRUCE_VERTICAL_SLAB = registerVerticalSlab("spruce_vertical_slab", Blocks.SPRUCE_PLANKS, WOOD_VERTICAL_SLABS);
-    public static final DeferredBlock WARPED_VERTICAL_SLAB = registerVerticalSlab("warped_vertical_slab", Blocks.WARPED_PLANKS, WOOD_VERTICAL_SLABS);
+    public static final DeferredBlock ACACIA_VERTICAL_SLAB = registerWoodSlab("acacia_vertical_slab", Blocks.ACACIA_PLANKS);
+    public static final DeferredBlock BAMBOO_VERTICAL_SLAB = registerWoodSlab("bamboo_vertical_slab", Blocks.BAMBOO_PLANKS);
+    public static final DeferredBlock BAMBOO_MOSAIC_VERTICAL_SLAB = registerWoodSlab("bamboo_mosaic_vertical_slab", Blocks.BAMBOO_MOSAIC);
+    public static final DeferredBlock BIRCH_VERTICAL_SLAB = registerWoodSlab("birch_vertical_slab", Blocks.BIRCH_PLANKS);
+    public static final DeferredBlock CHERRY_VERTICAL_SLAB = registerWoodSlab("cherry_vertical_slab", Blocks.CHERRY_PLANKS);
+    public static final DeferredBlock CRIMSON_VERTICAL_SLAB = registerWoodSlab("crimson_vertical_slab", Blocks.CRIMSON_PLANKS);
+    public static final DeferredBlock DARK_OAK_VERTICAL_SLAB = registerWoodSlab("dark_oak_vertical_slab", Blocks.DARK_OAK_PLANKS);
+    public static final DeferredBlock JUNGLE_VERTICAL_SLAB = registerWoodSlab("jungle_vertical_slab", Blocks.JUNGLE_PLANKS);
+    public static final DeferredBlock MANGROVE_VERTICAL_SLAB = registerWoodSlab("mangrove_vertical_slab", Blocks.MANGROVE_PLANKS);
+    public static final DeferredBlock OAK_VERTICAL_SLAB = registerWoodSlab("oak_vertical_slab", Blocks.OAK_PLANKS);
+    public static final DeferredBlock PALE_OAK_VERTICAL_SLAB = registerWoodSlab("pale_oak_vertical_slab", Blocks.PALE_OAK_PLANKS);
+    public static final DeferredBlock POPLAR_VERTICAL_SLAB = registerWoodSlab("poplar_vertical_slab", Blocks.POPLAR_PLANKS);
+    public static final DeferredBlock SPRUCE_VERTICAL_SLAB = registerWoodSlab("spruce_vertical_slab", Blocks.SPRUCE_PLANKS);
+    public static final DeferredBlock WARPED_VERTICAL_SLAB = registerWoodSlab("warped_vertical_slab", Blocks.WARPED_PLANKS);
 
     public static final DeferredBlock STONE_VERTICAL_SLAB = registerVerticalSlab("stone_vertical_slab", Blocks.STONE, STONE_VERTICAL_SLABS);
     public static final DeferredBlock SMOOTH_STONE_VERTICAL_SLAB = registerVerticalSlab("smooth_stone_vertical_slab", Blocks.SMOOTH_STONE, STONE_VERTICAL_SLABS);
@@ -109,6 +125,7 @@ public class VPUBlocks {
     public static final DeferredBlock MANGROVE_WALL = registerWoodWall("mangrove_wall", Blocks.MANGROVE_PLANKS);
     public static final DeferredBlock OAK_WALL = registerWoodWall("oak_wall", Blocks.OAK_PLANKS);
     public static final DeferredBlock PALE_OAK_WALL = registerWoodWall("pale_oak_wall", Blocks.PALE_OAK_PLANKS);
+    public static final DeferredBlock POPLAR_WALL = registerWoodWall("poplar_wall", Blocks.POPLAR_PLANKS);
     public static final DeferredBlock SPRUCE_WALL = registerWoodWall("spruce_wall", Blocks.SPRUCE_PLANKS);
     public static final DeferredBlock WARPED_WALL = registerWoodWall("warped_wall", Blocks.WARPED_PLANKS);
 
@@ -120,12 +137,22 @@ public class VPUBlocks {
         return Vanillaplusutils.blocks.register(name, function, p -> BlockBehaviour.Properties.ofFullCopy(original.get())).withDefaultItem().asDeferredBlock();
     }
 
+    static DeferredBlock registerFuel(String name, Function<BlockBehaviour.Properties, Block> function, Supplier<? extends Block> original, ResourceKey<ContextIntProvider> burnTime) {
+        return Vanillaplusutils.blocks.register(name, function, p -> BlockBehaviour.Properties.ofFullCopy(original.get()))
+                .withDefaultItem(p -> p.cookingFuel(burnTime))
+                .asDeferredBlock();
+    }
+
+    static boolean isFireproof(Block planks) {
+        return planks == Blocks.CRIMSON_PLANKS || planks == Blocks.WARPED_PLANKS;
+    }
+
     private static Map<WeatherState, DeferredBlock> registerCopperSconces(String prefix, BiFunction<WeatherState, BlockBehaviour.Properties, Block> factory) {
         Map<WeatherState, DeferredBlock> sconces = new EnumMap<>(WeatherState.class);
         for (WeatherState state : WeatherState.values()) {
             String age = state == WeatherState.UNAFFECTED ? "" : state.getSerializedName() + "_";
             sconces.put(state, registerBlock(prefix + age + "copper_sconce",
-                    p -> factory.apply(state, p.strength(2F, 6F).sound(SoundType.COPPER).noOcclusion().pushReaction(PushReaction.DESTROY))));
+                    p -> factory.apply(state, p.strength(2F, 6F).sound(SoundType.COPPER).noOcclusion().pushReaction(PushReaction.POPPED))));
         }
         return sconces;
     }
@@ -136,13 +163,35 @@ public class VPUBlocks {
         return slab;
     }
 
+    private static DeferredBlock registerWoodSlab(String name, Block planks) {
+        DeferredBlock slab = registerWood(name, VerticalSlabBlock::new, planks, ContextIntProviders.COOKING_TIME_WOOD_SLABS);
+        WOOD_VERTICAL_SLABS.put(slab, planks);
+        return slab;
+    }
+
     private static DeferredBlock registerWoodWall(String name, Block planks) {
-        DeferredBlock wall = registerCopy(name, p -> new WallBlock(p.forceSolidOn()), () -> planks);
+        DeferredBlock wall = registerWood(name, p -> new WallBlock(p.forceSolidOn()), planks, ContextIntProviders.COOKING_TIME_WOOD_BLOCKS);
         WOOD_WALLS.put(wall, planks);
         return wall;
     }
 
+    private static DeferredBlock registerWood(String name, Function<BlockBehaviour.Properties, Block> function, Block planks, ResourceKey<ContextIntProvider> burnTime) {
+        return isFireproof(planks) ? registerCopy(name, function, () -> planks) : registerFuel(name, function, () -> planks, burnTime);
+    }
+
+    private static void registerColoredSlabs() {
+        for (DyeColor color : COLOR_ORDER) {
+            Block wool = Blocks.WOOL.pick(color);
+            DeferredBlock slab = registerFuel(color.getName() + "_wool_vertical_slab", VerticalSlabBlock::new, () -> wool, ContextIntProviders.COOKING_TIME_WOOL_SLABS);
+            WOOL_VERTICAL_SLABS.put(slab, wool);
+        }
+        for (DyeColor color : COLOR_ORDER) {
+            registerVerticalSlab(color.getName() + "_concrete_vertical_slab", Blocks.CONCRETE.pick(color), STONE_VERTICAL_SLABS);
+        }
+    }
+
     public static void register() {
+        registerColoredSlabs();
         VPUCarpetBlocks.register();
         VPUDecorBlocks.register();
         VPUUtilityBlocks.register();

@@ -21,6 +21,6 @@ public class ButtonHotkey {
     }
 
     public void release(KeyEvent event) {
-        if (keyMapping.matchesKey(event.key(), event.scancode(), event.modifiers())) held = false;
+        if (keyMapping.matchesKey(event.key(), event.keycode(), event.modifiers())) held = false;
     }
 }

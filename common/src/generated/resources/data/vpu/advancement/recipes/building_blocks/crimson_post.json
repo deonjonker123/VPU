@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:crimson_post"
+        "recipes": "vpu:crimson_post"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

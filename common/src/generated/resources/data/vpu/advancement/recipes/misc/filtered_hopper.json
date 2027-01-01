@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:filtered_hopper"
+        "recipes": "vpu:filtered_hopper"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

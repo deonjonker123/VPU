@@ -32,7 +32,7 @@ public class VPUCarpetBlocks {
     private static void registerWallCarpet(Block carpet) {
         String name = BuiltInRegistries.BLOCK.getKey(carpet).getPath().replace("_carpet", "_wall_carpet");
         DeferredBlock wallCarpet = Vanillaplusutils.blocks.register(name,
-                        p -> new WallCarpetBlock(carpet, p), p -> BlockBehaviour.Properties.ofFullCopy(carpet).pushReaction(PushReaction.DESTROY))
+                        p -> new WallCarpetBlock(carpet, p), p -> BlockBehaviour.Properties.ofFullCopy(carpet).pushReaction(PushReaction.POPPED))
                 .asDeferredBlock();
         WALL_CARPETS.put(wallCarpet, carpet);
     }

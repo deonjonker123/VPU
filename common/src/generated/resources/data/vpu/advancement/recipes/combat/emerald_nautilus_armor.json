@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:emerald_nautilus_armor"
+        "recipes": "vpu:emerald_nautilus_armor"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

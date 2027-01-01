@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:exposed_cut_copper_post_from_exposed_cut_copper_stonecutting"
+        "recipes": "vpu:exposed_cut_copper_post_from_exposed_cut_copper_stonecutting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

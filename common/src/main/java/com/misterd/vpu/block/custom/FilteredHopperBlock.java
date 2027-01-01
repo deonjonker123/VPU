@@ -2,7 +2,6 @@ package com.misterd.vpu.block.custom;
 
 import com.misterd.vpu.blockentity.custom.FilteredHopperBlockEntity;
 import com.misterd.vpu.blockentity.VPUBlockEntities;
-import com.mojang.serialization.MapCodec;
 import net.blay09.mods.balm.Balm;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
@@ -19,15 +18,8 @@ import org.jspecify.annotations.Nullable;
 
 public class FilteredHopperBlock extends HopperBlock {
 
-    public static final MapCodec<HopperBlock> CODEC = simpleCodec(FilteredHopperBlock::new);
-
     public FilteredHopperBlock(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    public MapCodec<HopperBlock> codec() {
-        return CODEC;
     }
 
     @Override

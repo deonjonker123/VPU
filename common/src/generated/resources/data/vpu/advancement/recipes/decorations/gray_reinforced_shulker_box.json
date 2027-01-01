@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:gray_reinforced_shulker_box"
+        "recipes": "vpu:gray_reinforced_shulker_box"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -2,119 +2,99 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "conditions": [
-        {
-          "block": "vpu:light_gray_wall_carpet",
-          "condition": "minecraft:block_state_property",
-          "properties": {
-            "north": "true"
-          }
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "vpu:light_gray_wall_carpet",
+        "state": {
+          "north": "true"
         }
-      ],
+      },
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "function": "minecraft:explosion_decay"
-            }
-          ],
+          "modifier": {
+            "type": "minecraft:explosion_decay"
+          },
           "name": "minecraft:light_gray_carpet"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     },
     {
-      "conditions": [
-        {
-          "block": "vpu:light_gray_wall_carpet",
-          "condition": "minecraft:block_state_property",
-          "properties": {
-            "east": "true"
-          }
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "vpu:light_gray_wall_carpet",
+        "state": {
+          "east": "true"
         }
-      ],
+      },
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "function": "minecraft:explosion_decay"
-            }
-          ],
+          "modifier": {
+            "type": "minecraft:explosion_decay"
+          },
           "name": "minecraft:light_gray_carpet"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     },
     {
-      "conditions": [
-        {
-          "block": "vpu:light_gray_wall_carpet",
-          "condition": "minecraft:block_state_property",
-          "properties": {
-            "south": "true"
-          }
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "vpu:light_gray_wall_carpet",
+        "state": {
+          "south": "true"
         }
-      ],
+      },
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "function": "minecraft:explosion_decay"
-            }
-          ],
+          "modifier": {
+            "type": "minecraft:explosion_decay"
+          },
           "name": "minecraft:light_gray_carpet"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     },
     {
-      "conditions": [
-        {
-          "block": "vpu:light_gray_wall_carpet",
-          "condition": "minecraft:block_state_property",
-          "properties": {
-            "west": "true"
-          }
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "vpu:light_gray_wall_carpet",
+        "state": {
+          "west": "true"
         }
-      ],
+      },
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "function": "minecraft:explosion_decay"
-            }
-          ],
+          "modifier": {
+            "type": "minecraft:explosion_decay"
+          },
           "name": "minecraft:light_gray_carpet"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     },
     {
-      "conditions": [
-        {
-          "block": "vpu:light_gray_wall_carpet",
-          "condition": "minecraft:block_state_property",
-          "properties": {
-            "down": "true"
-          }
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "vpu:light_gray_wall_carpet",
+        "state": {
+          "down": "true"
         }
-      ],
+      },
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "function": "minecraft:explosion_decay"
-            }
-          ],
+          "modifier": {
+            "type": "minecraft:explosion_decay"
+          },
           "name": "minecraft:light_gray_carpet"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ]
 }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:quartz_post_from_quartz_block_stonecutting"
+        "recipes": "vpu:quartz_post_from_quartz_block_stonecutting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

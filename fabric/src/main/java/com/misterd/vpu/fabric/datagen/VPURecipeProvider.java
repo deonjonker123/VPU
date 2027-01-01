@@ -6,13 +6,14 @@ import com.misterd.vpu.block.VPUCopperBlocks.CopperSlab;
 import com.misterd.vpu.item.VPUItems;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.TransmuteRecipeBuilder;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
@@ -32,8 +33,8 @@ public class VPURecipeProvider extends FabricRecipeProvider {
     }
 
     @Override
-    protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
-        return new Recipes(registries, output);
+    protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+        return new Recipes(recipes, advancements);
     }
 
     @Override
@@ -46,8 +47,8 @@ public class VPURecipeProvider extends FabricRecipeProvider {
     }
 
     private static class Recipes extends RecipeProvider {
-        private Recipes(HolderLookup.Provider registries, RecipeOutput output) {
-            super(registries, output);
+        private Recipes(BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+            super(recipes, advancements);
         }
 
         @Override
@@ -189,6 +190,7 @@ public class VPURecipeProvider extends FabricRecipeProvider {
             paxel(VPUItems.NETHERITE_PAXEL, Items.NETHERITE_AXE, Items.NETHERITE_PICKAXE, Items.NETHERITE_SHOVEL);
 
             VPUBlocks.WOOD_VERTICAL_SLABS.forEach((slab, fullBlock) -> verticalSlab(slab, fullBlock));
+            VPUBlocks.WOOL_VERTICAL_SLABS.forEach((slab, fullBlock) -> verticalSlab(slab, fullBlock));
             VPUBlocks.STONE_VERTICAL_SLABS.forEach((slab, fullBlock) -> cuttableVerticalSlab(slab, fullBlock));
             copperVerticalSlabs();
             VPUBlocks.WOOD_WALLS.forEach((wall, planks) -> woodWall(wall, planks));

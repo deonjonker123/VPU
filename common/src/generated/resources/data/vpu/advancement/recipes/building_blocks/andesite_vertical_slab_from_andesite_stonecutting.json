@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:andesite_vertical_slab_from_andesite_stonecutting"
+        "recipes": "vpu:andesite_vertical_slab_from_andesite_stonecutting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

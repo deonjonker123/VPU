@@ -6,6 +6,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -72,7 +73,7 @@ public class TrowelUndo {
         int undone = 0;
         for (Placement placement : step.placements().reversed()) {
             if (!undo(level, player, placement)) continue;
-            if (step.refund()) player.getInventory().placeItemBackInInventory(placement.item().copy());
+            if (step.refund()) player.getInventory().placeItemBackInInventory(placement.item().copy(), Prediction.SERVER_ONLY);
             undone++;
         }
         if (undone == 0) {

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "wooden_slab",
+  "key": {
+    "#": "#minecraft:poplar_logs"
+  },
+  "pattern": [
+    "###"
+  ],
+  "result": {
+    "count": 24,
+    "id": "minecraft:poplar_slab"
+  }
+}

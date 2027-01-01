@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:warped_wall"
+        "recipes": "vpu:warped_wall"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

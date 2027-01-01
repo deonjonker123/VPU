@@ -2,8 +2,6 @@ package com.misterd.vpu.block.custom;
 
 import com.misterd.vpu.blockentity.custom.ReinforcedShulkerBoxBlockEntity;
 import com.misterd.vpu.blockentity.VPUBlockEntities;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.mojang.serialization.MapCodec;
 import net.blay09.mods.balm.Balm;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -25,22 +23,10 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
-import java.util.Optional;
-
 public class ReinforcedShulkerBoxBlock extends ShulkerBoxBlock {
-
-    private static final MapCodec<ShulkerBoxBlock> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-            DyeColor.CODEC.optionalFieldOf("color").forGetter(box -> Optional.ofNullable(box.getColor())),
-            propertiesCodec()
-    ).apply(instance, (color, properties) -> new ReinforcedShulkerBoxBlock(color.orElse(null), properties)));
 
     public ReinforcedShulkerBoxBlock(@Nullable DyeColor color, Properties properties) {
         super(color, properties);
-    }
-
-    @Override
-    public MapCodec<ShulkerBoxBlock> codec() {
-        return CODEC;
     }
 
     @Override

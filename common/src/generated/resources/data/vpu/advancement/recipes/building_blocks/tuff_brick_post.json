@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:tuff_brick_post"
+        "recipes": "vpu:tuff_brick_post"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

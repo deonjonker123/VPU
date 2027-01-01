@@ -6,6 +6,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.util.Prediction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -102,7 +103,7 @@ public class RopeBlock extends Block implements SimpleWaterloggedBlock {
     private void giveRope(Player player, int count) {
         ItemStack rope = new ItemStack(this);
         for (int left = count; left > 0; left -= rope.getMaxStackSize()) {
-            player.getInventory().placeItemBackInInventory(rope.copyWithCount(Math.min(left, rope.getMaxStackSize())));
+            player.getInventory().placeItemBackInInventory(rope.copyWithCount(Math.min(left, rope.getMaxStackSize())), Prediction.SERVER_ONLY);
         }
     }
 

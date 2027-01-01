@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:cinnabar_brick_vertical_slab_from_cinnabar_bricks_stonecutting"
+        "recipes": "vpu:cinnabar_brick_vertical_slab_from_cinnabar_bricks_stonecutting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

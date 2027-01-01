@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:spruce_wall"
+        "recipes": "vpu:spruce_wall"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

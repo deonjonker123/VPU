@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:emerald_leggings"
+        "recipes": "vpu:emerald_leggings"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

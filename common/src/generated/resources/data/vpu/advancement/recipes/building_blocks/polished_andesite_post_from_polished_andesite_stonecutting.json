@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:polished_andesite_post_from_polished_andesite_stonecutting"
+        "recipes": "vpu:polished_andesite_post_from_polished_andesite_stonecutting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:diorite_post_from_diorite_stonecutting"
+        "recipes": "vpu:diorite_post_from_diorite_stonecutting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

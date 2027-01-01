@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:oxidized_copper_post_from_oxidized_copper_stonecutting"
+        "recipes": "vpu:oxidized_copper_post_from_oxidized_copper_stonecutting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

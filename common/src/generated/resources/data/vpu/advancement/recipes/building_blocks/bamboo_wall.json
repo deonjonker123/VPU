@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:bamboo_wall"
+        "recipes": "vpu:bamboo_wall"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

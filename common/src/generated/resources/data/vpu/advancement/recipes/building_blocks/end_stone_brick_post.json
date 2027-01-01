@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:end_stone_brick_post"
+        "recipes": "vpu:end_stone_brick_post"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

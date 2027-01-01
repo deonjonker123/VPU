@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:redstone_cog"
+        "recipes": "vpu:redstone_cog"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

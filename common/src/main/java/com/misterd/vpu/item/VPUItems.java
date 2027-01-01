@@ -6,13 +6,16 @@ import com.misterd.vpu.item.custom.*;
 import net.blay09.mods.balm.world.item.DeferredItem;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 import java.util.function.Function;
 
 public class VPUItems {
-    public static final DeferredItem COAL_BITS = registerItem("coal_bits", Item::new);
+    public static final DeferredItem COAL_BITS = registerItem("coal_bits",
+            p -> new Item(p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_LARGE)));
 
-    public static final DeferredItem CHARCOAL_BITS = registerItem("charcoal_bits", Item::new);
+    public static final DeferredItem CHARCOAL_BITS = registerItem("charcoal_bits",
+            p -> new Item(p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_LARGE)));
 
     public static final DeferredItem OBSIDIAN_BOAT = registerItem("obsidian_boat",
             p -> new ObsidianBoatItem(() -> VPUEntities.OBSIDIAN_BOAT.value(), p.stacksTo(16).fireResistant()));
@@ -45,13 +48,13 @@ public class VPUItems {
             p -> new Item(p.pickaxe(VPUToolMaterials.EMERALD, 1.0F, -2.8F)));
 
     public static final DeferredItem EMERALD_AXE = registerItem("emerald_axe",
-            p -> new AxeItem(VPUToolMaterials.EMERALD, 5.5F, -3.1F, p));
+            p -> new Item(p.axe(VPUToolMaterials.EMERALD, 5.5F, -3.1F)));
 
     public static final DeferredItem EMERALD_SHOVEL = registerItem("emerald_shovel",
-            p -> new ShovelItem(VPUToolMaterials.EMERALD, 1.5F, -3.0F, p));
+            p -> new Item(p.shovel(VPUToolMaterials.EMERALD, 1.5F, -3.0F)));
 
     public static final DeferredItem EMERALD_HOE = registerItem("emerald_hoe",
-            p -> new HoeItem(VPUToolMaterials.EMERALD, -2.5F, -0.5F, p));
+            p -> new Item(p.hoe(VPUToolMaterials.EMERALD, -2.5F, -0.5F)));
 
     public static final DeferredItem EMERALD_SPEAR = registerItem("emerald_spear",
             p -> new Item(p.spear(VPUToolMaterials.EMERALD, 1.0F, 1.0F, 0.55F, 2.75F, 10.5F, 6.6F, 5.1F, 10.6F, 4.6F)));

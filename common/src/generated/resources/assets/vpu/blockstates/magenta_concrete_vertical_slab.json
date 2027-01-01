@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "type=double": {
+      "model": "minecraft:block/magenta_concrete"
+    },
+    "type=east": {
+      "model": "vpu:block/magenta_concrete_vertical_slab",
+      "y": 90
+    },
+    "type=north": {
+      "model": "vpu:block/magenta_concrete_vertical_slab"
+    },
+    "type=south": {
+      "model": "vpu:block/magenta_concrete_vertical_slab",
+      "y": 180
+    },
+    "type=west": {
+      "model": "vpu:block/magenta_concrete_vertical_slab",
+      "y": 270
+    }
+  }
+}

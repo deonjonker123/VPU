@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:cherry_wall"
+        "recipes": "vpu:cherry_wall"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

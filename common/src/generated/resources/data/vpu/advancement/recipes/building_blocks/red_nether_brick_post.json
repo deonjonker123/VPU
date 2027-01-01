@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:red_nether_brick_post"
+        "recipes": "vpu:red_nether_brick_post"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

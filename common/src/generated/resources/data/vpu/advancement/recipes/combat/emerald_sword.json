@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:emerald_sword"
+        "recipes": "vpu:emerald_sword"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

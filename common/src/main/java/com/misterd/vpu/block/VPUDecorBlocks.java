@@ -23,7 +23,7 @@ public class VPUDecorBlocks {
     public static final List<DeferredBlock> BRAZIERS = new ArrayList<>();
 
     public static final DeferredBlock ROPE = Vanillaplusutils.blocks.register("rope", RopeBlock::new,
-                    p -> p.strength(0.4F).sound(SoundType.WOOL).noCollision().noOcclusion().pushReaction(PushReaction.DESTROY))
+                    p -> p.strength(0.4F).sound(SoundType.WOOL).noCollision().noOcclusion().pushReaction(PushReaction.POPPED))
             .withItem(RopeItem::new)
             .asDeferredBlock();
 
@@ -34,7 +34,7 @@ public class VPUDecorBlocks {
 
     private static DeferredBlock registerBrazier(String name, SoundType sound, Function<BlockBehaviour.Properties, Block> factory) {
         DeferredBlock brazier = VPUBlocks.registerBlock(name, p -> factory.apply(p.strength(2F, 6F).sound(sound).noOcclusion()
-                .pushReaction(PushReaction.DESTROY).lightLevel(state -> state.getValue(BrazierBlock.LIT) ? 15 : 0)));
+                .pushReaction(PushReaction.POPPED).lightLevel(state -> state.getValue(BrazierBlock.LIT) ? 15 : 0)));
         BRAZIERS.add(brazier);
         return brazier;
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:blackstone_post"
+        "recipes": "vpu:blackstone_post"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -2,96 +2,80 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "conditions": [
-        {
-          "block": "vpu:smooth_stone_post",
-          "condition": "minecraft:block_state_property",
-          "properties": {
-            "north_west": "true"
-          }
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "vpu:smooth_stone_post",
+        "state": {
+          "north_west": "true"
         }
-      ],
+      },
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "function": "minecraft:explosion_decay"
-            }
-          ],
+          "modifier": {
+            "type": "minecraft:explosion_decay"
+          },
           "name": "vpu:smooth_stone_post"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     },
     {
-      "conditions": [
-        {
-          "block": "vpu:smooth_stone_post",
-          "condition": "minecraft:block_state_property",
-          "properties": {
-            "north_east": "true"
-          }
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "vpu:smooth_stone_post",
+        "state": {
+          "north_east": "true"
         }
-      ],
+      },
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "function": "minecraft:explosion_decay"
-            }
-          ],
+          "modifier": {
+            "type": "minecraft:explosion_decay"
+          },
           "name": "vpu:smooth_stone_post"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     },
     {
-      "conditions": [
-        {
-          "block": "vpu:smooth_stone_post",
-          "condition": "minecraft:block_state_property",
-          "properties": {
-            "south_east": "true"
-          }
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "vpu:smooth_stone_post",
+        "state": {
+          "south_east": "true"
         }
-      ],
+      },
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "function": "minecraft:explosion_decay"
-            }
-          ],
+          "modifier": {
+            "type": "minecraft:explosion_decay"
+          },
           "name": "vpu:smooth_stone_post"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     },
     {
-      "conditions": [
-        {
-          "block": "vpu:smooth_stone_post",
-          "condition": "minecraft:block_state_property",
-          "properties": {
-            "south_west": "true"
-          }
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "vpu:smooth_stone_post",
+        "state": {
+          "south_west": "true"
         }
-      ],
+      },
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "function": "minecraft:explosion_decay"
-            }
-          ],
+          "modifier": {
+            "type": "minecraft:explosion_decay"
+          },
           "name": "vpu:smooth_stone_post"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ]
 }

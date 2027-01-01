@@ -11,6 +11,7 @@
     "vpu:mangrove_vertical_slab",
     "vpu:oak_vertical_slab",
     "vpu:pale_oak_vertical_slab",
+    "vpu:poplar_vertical_slab",
     "vpu:spruce_vertical_slab",
     "vpu:warped_vertical_slab",
     "vpu:acacia_post",
@@ -24,6 +25,7 @@
     "vpu:mangrove_post",
     "vpu:oak_post",
     "vpu:pale_oak_post",
+    "vpu:poplar_post",
     "vpu:spruce_post",
     "vpu:warped_post",
     "vpu:acacia_wall",
@@ -36,6 +38,7 @@
     "vpu:mangrove_wall",
     "vpu:oak_wall",
     "vpu:pale_oak_wall",
+    "vpu:poplar_wall",
     "vpu:spruce_wall",
     "vpu:warped_wall"
   ]

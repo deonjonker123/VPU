@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:emerald_pickaxe"
+        "recipes": "vpu:emerald_pickaxe"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

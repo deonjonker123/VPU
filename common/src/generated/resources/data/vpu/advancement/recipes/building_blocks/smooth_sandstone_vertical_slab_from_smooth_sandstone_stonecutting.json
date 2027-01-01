@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:smooth_sandstone_vertical_slab_from_smooth_sandstone_stonecutting"
+        "recipes": "vpu:smooth_sandstone_vertical_slab_from_smooth_sandstone_stonecutting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

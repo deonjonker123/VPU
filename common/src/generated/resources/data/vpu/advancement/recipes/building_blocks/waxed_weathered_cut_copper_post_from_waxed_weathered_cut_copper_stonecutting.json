@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:waxed_weathered_cut_copper_post_from_waxed_weathered_cut_copper_stonecutting"
+        "recipes": "vpu:waxed_weathered_cut_copper_post_from_waxed_weathered_cut_copper_stonecutting"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:builders_trowel"
+        "recipes": "vpu:builders_trowel"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

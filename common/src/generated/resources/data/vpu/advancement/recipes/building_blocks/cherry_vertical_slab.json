@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:cherry_vertical_slab"
+        "recipes": "vpu:cherry_vertical_slab"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:red_nether_brick_post_from_red_nether_bricks_stonecutting"
+        "recipes": "vpu:red_nether_brick_post_from_red_nether_bricks_stonecutting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

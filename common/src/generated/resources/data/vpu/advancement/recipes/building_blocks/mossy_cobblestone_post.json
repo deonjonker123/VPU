@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:mossy_cobblestone_post"
+        "recipes": "vpu:mossy_cobblestone_post"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

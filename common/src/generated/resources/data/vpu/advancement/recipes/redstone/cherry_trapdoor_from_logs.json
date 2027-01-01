@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:cherry_trapdoor_from_logs"
+        "recipes": "vpu:cherry_trapdoor_from_logs"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

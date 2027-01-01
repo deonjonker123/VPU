@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:waxed_weathered_copper_brazier"
+        "recipes": "vpu:waxed_weathered_copper_brazier"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:kiln"
+        "recipes": "vpu:kiln"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

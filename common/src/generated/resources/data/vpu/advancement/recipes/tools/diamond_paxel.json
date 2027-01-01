@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:diamond_paxel"
+        "recipes": "vpu:diamond_paxel"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

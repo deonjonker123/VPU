@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:white_concrete",
+  "result": {
+    "count": 4,
+    "id": "vpu:white_concrete_post"
+  }
+}

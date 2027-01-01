@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:sandstone_post_from_sandstone_stonecutting"
+        "recipes": "vpu:sandstone_post_from_sandstone_stonecutting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

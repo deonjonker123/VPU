@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:charcoal_bits"
+        "recipes": "vpu:charcoal_bits"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

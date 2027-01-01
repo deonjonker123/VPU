@@ -5,10 +5,12 @@ import com.misterd.vpu.block.VPUPostBlocks;
 import com.misterd.vpu.block.VPUPostBlocks.CopperPost;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 
@@ -20,8 +22,8 @@ public class VPUPostRecipeProvider extends FabricRecipeProvider {
     }
 
     @Override
-    protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
-        return new Recipes(registries, output);
+    protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+        return new Recipes(recipes, advancements);
     }
 
     @Override
@@ -30,13 +32,14 @@ public class VPUPostRecipeProvider extends FabricRecipeProvider {
     }
 
     private static class Recipes extends RecipeProvider {
-        private Recipes(HolderLookup.Provider registries, RecipeOutput output) {
-            super(registries, output);
+        private Recipes(BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+            super(recipes, advancements);
         }
 
         @Override
         public void buildRecipes() {
             VPUPostBlocks.WOOD_POSTS.forEach((post, slab) -> post(post, slab));
+            VPUPostBlocks.WOOL_POSTS.forEach((post, slab) -> post(post, slab));
             VPUPostBlocks.STONE_POSTS.forEach((post, slab) -> cuttablePost(post, slab, VPUBlocks.STONE_VERTICAL_SLABS.get(slab)));
             VPUPostBlocks.COPPER_POSTS.forEach(copper -> copperPost(copper));
             VPUPostBlocks.CUT_COPPER_POSTS.forEach(copper -> copperPost(copper));

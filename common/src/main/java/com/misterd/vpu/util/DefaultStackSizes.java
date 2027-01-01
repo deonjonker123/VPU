@@ -3,6 +3,9 @@ package com.misterd.vpu.util;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.*;
+import net.minecraft.world.level.block.BedBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SignBlock;
 
 import java.util.Set;
 import java.util.function.BiConsumer;
@@ -58,10 +61,10 @@ public class DefaultStackSizes {
     }
 
     private static boolean isSmallStack(Item item) {
-        return SMALL_STACKS.contains(item) || item instanceof MinecartItem || item instanceof BoatItem || item instanceof BedItem;
+        return SMALL_STACKS.contains(item) || item instanceof MinecartItem || item instanceof BoatItem || Block.byItem(item) instanceof BedBlock;
     }
 
     private static boolean isFullStack(Item item) {
-        return FULL_STACKS.contains(item) || item instanceof SignItem || item instanceof BannerItem;
+        return FULL_STACKS.contains(item) || Block.byItem(item) instanceof SignBlock || item instanceof BannerItem;
     }
 }

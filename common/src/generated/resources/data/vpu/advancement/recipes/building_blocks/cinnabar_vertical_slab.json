@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:cinnabar_vertical_slab"
+        "recipes": "vpu:cinnabar_vertical_slab"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

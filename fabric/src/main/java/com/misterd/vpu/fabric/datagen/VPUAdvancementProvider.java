@@ -30,11 +30,10 @@ public class VPUAdvancementProvider extends FabricAdvancementProvider {
 
     @Override
     public void generateAdvancement(HolderLookup.Provider registries, Consumer<AdvancementHolder> output) {
-        AdvancementHolder root = Advancement.Builder.advancement()
-                .display(VPUItems.BUILDERS_TROWEL.asItem(), title(VPUAdvancements.ROOT), description(VPUAdvancements.ROOT),
+        AdvancementHolder root = save(output, VPUAdvancements.ROOT, Advancement.Builder.advancement()
+                .rootDisplay(VPUItems.BUILDERS_TROWEL.asItem(), title(VPUAdvancements.ROOT), description(VPUAdvancements.ROOT),
                         BACKGROUND, AdvancementType.TASK, false, false, false)
-                .addCriterion(VPUAdvancements.CRITERION, PlayerTrigger.TriggerInstance.tick())
-                .save(output, id(VPUAdvancements.ROOT));
+                .addCriterion(VPUAdvancements.CRITERION, PlayerTrigger.TriggerInstance.tick()));
 
         task(output, root, VPUAdvancements.NAME_TAG, Items.NAME_TAG);
         task(output, root, VPUAdvancements.REROLL_TRADES, Items.EMERALD);
@@ -55,11 +54,16 @@ public class VPUAdvancementProvider extends FabricAdvancementProvider {
     }
 
     private static AdvancementHolder save(Consumer<AdvancementHolder> output, AdvancementHolder parent, String name, ItemLike icon, AdvancementType type, Criterion<?> criterion) {
-        return Advancement.Builder.advancement()
+        return save(output, name, Advancement.Builder.advancement()
                 .parent(parent)
-                .display(icon, title(name), description(name), null, type, true, true, false)
-                .addCriterion(VPUAdvancements.CRITERION, criterion)
-                .save(output, id(name));
+                .display(icon.asItem(), title(name), description(name), type, true, true, false)
+                .addCriterion(VPUAdvancements.CRITERION, criterion));
+    }
+
+    private static AdvancementHolder save(Consumer<AdvancementHolder> output, String name, Advancement.Builder builder) {
+        AdvancementHolder advancement = builder.build(Vanillaplusutils.id(name));
+        output.accept(advancement);
+        return advancement;
     }
 
     private static Criterion<?> awardedByCode() {
@@ -72,9 +76,5 @@ public class VPUAdvancementProvider extends FabricAdvancementProvider {
 
     private static Component description(String name) {
         return Component.translatable("advancements.vpu." + name + ".description");
-    }
-
-    private static String id(String name) {
-        return Vanillaplusutils.id(name).toString();
     }
 }

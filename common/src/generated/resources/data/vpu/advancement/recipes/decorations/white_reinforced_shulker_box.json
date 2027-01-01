@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:white_reinforced_shulker_box"
+        "recipes": "vpu:white_reinforced_shulker_box"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

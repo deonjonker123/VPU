@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:tuff_brick_vertical_slab"
+        "recipes": "vpu:tuff_brick_vertical_slab"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

@@ -2,7 +2,7 @@ Cool and useful vanilla plus stuff and things.
 
 ## Building
 
-**Vertical slabs** - For wood, stone and copper. The copper ones oxidize, and you can wax them.
+**Vertical slabs** - For wood, stone, concrete, wool and copper. The copper ones oxidize, and you can wax them.
 
 **Wooden walls** - Walls, but wood.
 

@@ -45,9 +45,6 @@ public abstract class VillagerMixin extends AbstractVillager implements Rerollab
     @Shadow
     protected abstract void updateSpecialPrices(Player player);
 
-    @Shadow
-    protected abstract void resendOffersToTradingPlayer();
-
     @Inject(method = "customServerAiStep", at = @At("HEAD"))
     private void vpu$followEmeralds(ServerLevel level, CallbackInfo ci) {
         vpu$lured = EmeraldLure.tick(level, (Villager) (Object) this, vpu$lured);
@@ -103,7 +100,6 @@ public abstract class VillagerMixin extends AbstractVillager implements Rerollab
 
         resetSpecialPrices();
         if (getTradingPlayer() != null) updateSpecialPrices(getTradingPlayer());
-        resendOffersToTradingPlayer();
         playWorkSound();
     }
 }

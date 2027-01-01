@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:pale_oak_post_from_logs"
+        "recipes": "vpu:pale_oak_post_from_logs"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

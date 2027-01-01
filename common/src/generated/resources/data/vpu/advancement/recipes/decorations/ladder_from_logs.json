@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:ladder_from_logs"
+        "recipes": "vpu:ladder_from_logs"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

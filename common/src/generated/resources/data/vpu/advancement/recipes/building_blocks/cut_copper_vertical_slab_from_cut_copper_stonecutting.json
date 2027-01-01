@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:cut_copper_vertical_slab_from_cut_copper_stonecutting"
+        "recipes": "vpu:cut_copper_vertical_slab_from_cut_copper_stonecutting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

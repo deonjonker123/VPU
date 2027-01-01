@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:jungle_post"
+        "recipes": "vpu:jungle_post"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

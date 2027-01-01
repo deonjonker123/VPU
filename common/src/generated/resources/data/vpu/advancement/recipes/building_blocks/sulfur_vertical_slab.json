@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:sulfur_vertical_slab"
+        "recipes": "vpu:sulfur_vertical_slab"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

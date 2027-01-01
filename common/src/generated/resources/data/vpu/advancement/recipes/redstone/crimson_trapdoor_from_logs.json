@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:crimson_trapdoor_from_logs"
+        "recipes": "vpu:crimson_trapdoor_from_logs"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

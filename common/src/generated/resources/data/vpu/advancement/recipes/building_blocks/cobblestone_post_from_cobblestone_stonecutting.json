@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:cobblestone_post_from_cobblestone_stonecutting"
+        "recipes": "vpu:cobblestone_post_from_cobblestone_stonecutting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

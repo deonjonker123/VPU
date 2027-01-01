@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:cinnabar_post"
+        "recipes": "vpu:cinnabar_post"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

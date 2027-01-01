@@ -56,10 +56,12 @@ public class VPUCreativeTabs {
                     .title(Component.translatable("creativetab.vpu.building"))
                     .displayItems((parameters, output) -> {
                         VPUBlocks.WOOD_VERTICAL_SLABS.keySet().forEach(output::accept);
+                        VPUBlocks.WOOL_VERTICAL_SLABS.keySet().forEach(output::accept);
                         VPUBlocks.STONE_VERTICAL_SLABS.keySet().forEach(output::accept);
                         VPUCopperBlocks.VERTICAL_SLABS.forEach(copper -> output.accept(copper.slab()));
                         VPUCopperBlocks.VERTICAL_SLABS.forEach(copper -> output.accept(copper.waxedSlab()));
                         VPUPostBlocks.WOOD_POSTS.keySet().forEach(output::accept);
+                        VPUPostBlocks.WOOL_POSTS.keySet().forEach(output::accept);
                         VPUPostBlocks.STONE_POSTS.keySet().forEach(output::accept);
                         VPUPostBlocks.COPPER_POSTS.forEach(copper -> output.accept(copper.post()));
                         VPUPostBlocks.CUT_COPPER_POSTS.forEach(copper -> output.accept(copper.post()));

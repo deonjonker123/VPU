@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:emerald_axe"
+        "recipes": "vpu:emerald_axe"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

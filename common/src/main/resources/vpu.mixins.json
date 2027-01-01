@@ -18,7 +18,7 @@
     "LivingEntityMixin",
     "MerchantMenuMixin",
     "SolidBucketItemMixin",
-    "RecipeManagerMixin",
+    "RecipeMapMixin",
     "ServerAdvancementManagerMixin",
     "ServerPlayerGameModeMixin",
     "ShapedRecipeMixin",

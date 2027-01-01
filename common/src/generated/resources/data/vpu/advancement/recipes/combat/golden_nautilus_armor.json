@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:golden_nautilus_armor"
+        "recipes": "vpu:golden_nautilus_armor"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

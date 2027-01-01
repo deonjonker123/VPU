@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:charcoal_from_charcoal_block"
+        "recipes": "vpu:charcoal_from_charcoal_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

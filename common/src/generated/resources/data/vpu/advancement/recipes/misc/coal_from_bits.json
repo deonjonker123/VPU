@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:coal_from_bits"
+        "recipes": "vpu:coal_from_bits"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

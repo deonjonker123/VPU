@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vpu:exposed_cut_copper_post"
+        "recipes": "vpu:exposed_cut_copper_post"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
