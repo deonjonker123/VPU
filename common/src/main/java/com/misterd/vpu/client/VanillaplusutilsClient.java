@@ -5,7 +5,6 @@ import com.misterd.vpu.block.VPUDecorBlocks;
 import com.misterd.vpu.block.VPUGlassBlocks;
 import com.misterd.vpu.block.VPUUtilityBlocks;
 import com.misterd.vpu.blockentity.VPUBlockEntities;
-import com.misterd.vpu.blockentity.client.ReinforcedChestRenderer;
 import com.misterd.vpu.blockentity.client.ReinforcedShulkerBoxRenderer;
 import com.misterd.vpu.blockentity.client.XpBankRenderer;
 import com.misterd.vpu.compat.bridging.BridgingCompat;
@@ -15,7 +14,7 @@ import com.misterd.vpu.event.LadderSpeed;
 import com.misterd.vpu.gui.VPUMenuTypes;
 import com.misterd.vpu.gui.custom.FilteredHopperScreen;
 import com.misterd.vpu.gui.custom.NameTagScreen;
-import com.misterd.vpu.gui.custom.ReinforcedChestScreen;
+import com.misterd.vpu.gui.custom.ReinforcedShulkerBoxScreen;
 import net.blay09.mods.balm.client.BalmClientRegistrars;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
@@ -31,15 +30,13 @@ public class VanillaplusutilsClient {
 
         registrars.menuScreens(registrar -> {
             registrar.register(VPUMenuTypes.FILTERED_HOPPER_MENU, FilteredHopperScreen::new);
-            registrar.register(VPUMenuTypes.REINFORCED_CHEST_MENU, ReinforcedChestScreen::new);
-            registrar.register(VPUMenuTypes.REINFORCED_SHULKER_BOX_MENU, ReinforcedChestScreen::new);
+            registrar.register(VPUMenuTypes.REINFORCED_SHULKER_BOX_MENU, ReinforcedShulkerBoxScreen::new);
         });
         registrars.entityRenderers(registrar -> {
             registrar.register(VPUEntities.OBSIDIAN_BOAT, context -> new ObsidianBoatRenderer<>(context, false));
             registrar.register(VPUEntities.OBSIDIAN_CHEST_BOAT, context -> new ObsidianBoatRenderer<>(context, true));
         });
         registrars.blockEntityRenderers(registrar -> {
-            registrar.register("reinforced_chest", VPUBlockEntities.REINFORCED_CHEST_BE, ReinforcedChestRenderer::new);
             registrar.register("reinforced_shulker_box", VPUBlockEntities.REINFORCED_SHULKER_BOX_BE, ReinforcedShulkerBoxRenderer::new);
             registrar.register("xp_bank", VPUBlockEntities.XP_BANK_BE, XpBankRenderer::new);
         });

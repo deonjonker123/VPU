@@ -13,7 +13,6 @@
 
   "item.vpu.builders_trowel": "Builder's Trowel",
   "item.vpu.crafting_table_on_a_stick": "Crafting Table on a Stick",
-  "item.vpu.reinforced_upgrade": "Reinforced Upgrade",
 
   "item.vpu.stone_paxel": "Stone Paxel",
   "item.vpu.iron_paxel": "Iron Paxel",
@@ -41,8 +40,6 @@
   "entity.vpu.obsidian_boat": "Obsidian Boat",
   "entity.vpu.obsidian_chest_boat": "Obsidian Chest Boat",
 
-  "block.vpu.reinforced_chest": "Reinforced Chest",
-  "block.vpu.reinforced_barrel": "Reinforced Barrel",
   "block.vpu.reinforced_shulker_box": "Reinforced Shulker Box",
   "block.vpu.white_reinforced_shulker_box": "White Reinforced Shulker Box",
   "block.vpu.orange_reinforced_shulker_box": "Orange Reinforced Shulker Box",
@@ -351,7 +348,6 @@
   "block.vpu.magenta_concrete_post": "Magenta Concrete Post",
   "block.vpu.pink_concrete_post": "Pink Concrete Post",
 
-  "container.vpu.large_chest": "Large %s",
 
   "tooltip.vpu.builders_trowel": "Randomly places blocks from the Hotbar",
   "tooltip.vpu.builders_trowel.length": "Row length: %s",
@@ -366,7 +362,6 @@
   "tooltip.vpu.catalyst.book": "Catalysts don't work on books",
   "tooltip.vpu.catalyst.wrong_item": "Doesn't work on this item",
 
-  "tooltip.vpu.chest_upgrade": "%s → %s",
   "tooltip.vpu.xp_bank": "%s (%s)",
 
   "tooltip.vpu.rope.line1": "Right-click to extend",
@@ -381,7 +376,6 @@
   "message.vpu.builders_trowel.undo_far": "Too far away to undo",
   "message.vpu.builders_trowel.undo_changed": "Those blocks have changed",
 
-  "message.vpu.chest_upgrade.not_enough": "You need %s upgrades to upgrade a double chest",
   "message.vpu.redstone_clock.interval": "Seconds between pulses: %s",
 
   "screen.vpu.enchanting.reroll": "Reroll",
@@ -413,8 +407,6 @@
   "advancements.vpu.root.description": "Cool and useful vanilla plus stuff and things",
   "advancements.vpu.name_tag.title": "Naming Rights",
   "advancements.vpu.name_tag.description": "Right-click a name tag to name it",
-  "advancements.vpu.chest_upgrade.title": "Hoarding Problems",
-  "advancements.vpu.chest_upgrade.description": "Right-click a placed chest, barrel or shulker box with a Reinforced Upgrade",
   "advancements.vpu.trowel_row.title": "Row, Row, Row Your Blocks",
   "advancements.vpu.trowel_row.description": "Sneak + scroll with a Builder's Trowel, then place a whole row in one click",
   "advancements.vpu.trowel_lock.title": "Hands Off My Hotbar",
@@ -442,8 +434,8 @@
   "config.vpu.features": "Features",
   "vpu.configuration.features": "Features",
   "vpu.configuration.features.tooltip": "Turns whole parts of the mod on or off. Needs a restart",
-  "config.vpu.features.chestsAndBarrels": "Chests and Barrels",
-  "config.vpu.features.chestsAndBarrels.tooltip": "Reinforced chests, barrels and shulker boxes, and the upgrade",
+  "config.vpu.features.shulkerBoxes": "Reinforced Shulker Boxes",
+  "config.vpu.features.shulkerBoxes.tooltip": "54 slot shulker boxes, in every color",
   "config.vpu.features.hoppers": "Hoppers",
   "config.vpu.features.hoppers.tooltip": "Filtered and fast hoppers",
   "config.vpu.features.emeraldGear": "Emerald Gear",

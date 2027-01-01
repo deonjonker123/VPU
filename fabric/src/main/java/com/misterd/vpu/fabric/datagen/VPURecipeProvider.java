@@ -78,10 +78,6 @@ public class VPURecipeProvider extends FabricRecipeProvider {
                 .define('H', VPUBlocks.FILTERED_HOPPER)
                 .unlockedBy("has_filtered_hopper", has(VPUBlocks.FILTERED_HOPPER)).save(output);
 
-        storage(VPUBlocks.REINFORCED_CHEST, Items.CHEST, Items.IRON_INGOT, output);
-        storage(VPUBlocks.REINFORCED_BARREL, Items.BARREL, Items.IRON_INGOT, output);
-        chestUpgrade(VPUItems.REINFORCED_UPGRADE, Items.IRON_INGOT, output);
-
         sconce(VPUBlocks.SCONCE, Items.IRON_INGOT, output);
         sconce(VPUBlocks.COPPER_SCONCES.get(WeatherState.UNAFFECTED), Items.COPPER_INGOT, output);
         VPUBlocks.COPPER_SCONCES.forEach((state, sconce) -> waxed(VPUBlocks.WAXED_COPPER_SCONCES.get(state), sconce, output));
@@ -202,14 +198,6 @@ public class VPURecipeProvider extends FabricRecipeProvider {
                 .define('M', material)
                 .define('P', previous)
                 .unlockedBy(getHasName(previous), has(previous)).save(output);
-    }
-
-    private static void chestUpgrade(ItemLike upgrade, ItemLike material, RecipeOutput output) {
-        shaped(RecipeCategory.MISC, upgrade)
-                .pattern("MMM").pattern("MPM").pattern("MMM")
-                .define('M', material)
-                .define('P', ItemTags.PLANKS)
-                .unlockedBy(getHasName(material), has(material)).save(output);
     }
 
     private static void sconce(ItemLike sconce, ItemLike ingot, RecipeOutput output) {

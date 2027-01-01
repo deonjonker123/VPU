@@ -88,7 +88,6 @@ public class Vanillaplusutils {
             VPUCreativeTabs.register();
         });
 
-        ChestUpgradeEvents.register();
         NameTagEvents.register();
         AnvilEvents.register();
         LadderEvents.register();

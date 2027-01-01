@@ -2,12 +2,10 @@ package com.misterd.vpu.gui;
 
 import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.gui.custom.FilteredHopperMenu;
-import com.misterd.vpu.gui.custom.ReinforcedChestMenu;
 import com.misterd.vpu.gui.custom.ReinforcedShulkerBoxMenu;
 import net.blay09.mods.balm.api.menu.BalmMenuFactory;
 import net.minecraft.core.Holder;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.Unit;
 import net.minecraft.world.entity.player.Inventory;
@@ -27,23 +25,10 @@ public class VPUMenuTypes {
                 }
             }).asHolder();
 
-    public static final Holder<MenuType<ReinforcedChestMenu>> REINFORCED_CHEST_MENU =
-            Vanillaplusutils.menuTypes.register("reinforced_chest_menu", new BalmMenuFactory<ReinforcedChestMenu, Integer>() {
+    public static final Holder<MenuType<ReinforcedShulkerBoxMenu>> REINFORCED_SHULKER_BOX_MENU =
+            Vanillaplusutils.menuTypes.register("reinforced_shulker_box_menu", new BalmMenuFactory<ReinforcedShulkerBoxMenu, Unit>() {
                 @Override
-                public ReinforcedChestMenu create(int containerId, Inventory inventory, Integer slotCount) {
-                    return new ReinforcedChestMenu(containerId, inventory, slotCount);
-                }
-
-                @Override
-                public StreamCodec<RegistryFriendlyByteBuf, Integer> getStreamCodec() {
-                    return ByteBufCodecs.VAR_INT.cast();
-                }
-            }).asHolder();
-
-    public static final Holder<MenuType<ReinforcedChestMenu>> REINFORCED_SHULKER_BOX_MENU =
-            Vanillaplusutils.menuTypes.register("reinforced_shulker_box_menu", new BalmMenuFactory<ReinforcedChestMenu, Unit>() {
-                @Override
-                public ReinforcedChestMenu create(int containerId, Inventory inventory, Unit data) {
+                public ReinforcedShulkerBoxMenu create(int containerId, Inventory inventory, Unit data) {
                     return new ReinforcedShulkerBoxMenu(containerId, inventory);
                 }
 

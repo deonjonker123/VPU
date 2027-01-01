@@ -20,11 +20,7 @@ Cool and useful vanilla plus stuff and things.
 
 ## Storage and machines
 
-**Reinforced chests and barrels** - Twice the space of the vanilla ones, so 54 slots each. Put two chests together for a double chest with 104 slots, no scrolling needed.
-
 **Reinforced shulker boxes** - 54 slots, in every color. Craft one from any shulker box and 8 iron, and it keeps its contents, color and name. Dye them or wash them in a cauldron like normal ones.
-
-**Reinforced upgrade** - Right-click a placed chest, barrel or shulker box to turn it into a reinforced one. Your stuff stays inside. Double chests need two.
 
 **Kiln** - Smelts stone, sand, clay and that kind of thing at twice the speed of a furnace.
 
@@ -94,7 +90,7 @@ Cool and useful vanilla plus stuff and things.
 
 ## Config
 
-You can turn off chests and barrels, hoppers, emerald gear, paxels, obsidian boats, the elytra slot, picking up spawners, the enchanting changes, wall carpets, pickaxe torches, ropes, braziers, tree felling, mowing, redstone cogs, redstone clocks, XP banks and washed out spiders. Restart the game after changing one.
+You can turn off reinforced shulker boxes, hoppers, emerald gear, paxels, obsidian boats, the elytra slot, picking up spawners, the enchanting changes, wall carpets, pickaxe torches, ropes, braziers, tree felling, mowing, redstone cogs, redstone clocks, XP banks and washed out spiders. Restart the game after changing one.
 
 Items and blocks you already have stay in your world.
 

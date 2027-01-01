@@ -17,8 +17,6 @@ public class VPUCreativeTabs {
                     .title(Component.translatable("creativetab.vpu"))
                     .displayItems((parameters, tab) -> {
                         Consumer<ItemLike> output = hideDisabled(tab);
-                        output.accept(VPUBlocks.REINFORCED_CHEST);
-                        output.accept(VPUBlocks.REINFORCED_BARREL);
                         VPUShulkerBlocks.REINFORCED_SHULKER_BOXES.keySet().forEach(output::accept);
                         output.accept(VPUBlocks.KILN);
                         output.accept(VPUBlocks.FILTERED_HOPPER);
@@ -46,7 +44,6 @@ public class VPUCreativeTabs {
                         output.accept(VPUItems.EMERALD_LEGGINGS);
                         output.accept(VPUItems.EMERALD_BOOTS);
                         output.accept(VPUItems.EMERALD_HORSE_ARMOR);
-                        output.accept(VPUItems.REINFORCED_UPGRADE);
                         output.accept(VPUItems.BUILDERS_TROWEL);
                         output.accept(VPUItems.CRAFTING_TABLE_ON_A_STICK);
                         output.accept(VPUDecorBlocks.ROPE);

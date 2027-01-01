@@ -35,7 +35,6 @@ public class VPUAdvancementProvider extends FabricAdvancementProvider {
                 .save(output, id(VPUAdvancements.ROOT));
 
         task(output, root, VPUAdvancements.NAME_TAG, Items.NAME_TAG);
-        task(output, root, VPUAdvancements.CHEST_UPGRADE, VPUItems.REINFORCED_UPGRADE.asItem());
         task(output, root, VPUAdvancements.REROLL_TRADES, Items.EMERALD);
         task(output, root, VPUAdvancements.ANVIL_REPAIR, Items.ANVIL);
 

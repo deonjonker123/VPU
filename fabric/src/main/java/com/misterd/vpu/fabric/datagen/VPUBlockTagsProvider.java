@@ -75,12 +75,6 @@ public class VPUBlockTagsProvider extends FabricTagProvider.BlockTagProvider {
         pickaxe.add(VPUBlocks.KILN.asBlock());
         pickaxe.add(VPUBlocks.FILTERED_HOPPER.asBlock());
         pickaxe.add(VPUBlocks.FAST_HOPPER.asBlock());
-        pickaxe.add(VPUBlocks.REINFORCED_CHEST.asBlock());
-        pickaxe.add(VPUBlocks.REINFORCED_BARREL.asBlock());
-
-        getOrCreateTagBuilder(BlockTags.GUARDED_BY_PIGLINS)
-                .add(VPUBlocks.REINFORCED_CHEST.asBlock())
-                .add(VPUBlocks.REINFORCED_BARREL.asBlock());
 
         VPUBlocks.STONE_VERTICAL_SLABS.keySet().forEach(slab -> pickaxe.add(slab.asBlock()));
         VPUPostBlocks.STONE_POSTS.keySet().forEach(post -> pickaxe.add(post.asBlock()));

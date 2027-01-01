@@ -10,7 +10,6 @@ public class VPUAdvancements {
 
     public static final String ROOT = "root";
     public static final String NAME_TAG = "name_tag";
-    public static final String CHEST_UPGRADE = "chest_upgrade";
     public static final String TROWEL_ROW = "trowel_row";
     public static final String TROWEL_LOCK = "trowel_lock";
     public static final String SPAWNER_PICKUP = "spawner_pickup";

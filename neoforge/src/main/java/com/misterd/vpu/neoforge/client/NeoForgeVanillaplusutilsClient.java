@@ -1,7 +1,6 @@
 package com.misterd.vpu.neoforge.client;
 
 import com.misterd.vpu.Vanillaplusutils;
-import com.misterd.vpu.block.VPUBlocks;
 import com.misterd.vpu.block.VPUShulkerBlocks;
 import com.misterd.vpu.client.BackportSpearRenderer;
 import com.misterd.vpu.client.VanillaplusutilsClient;
@@ -25,7 +24,6 @@ public class NeoForgeVanillaplusutilsClient {
 
     private static void registerItemExtensions(RegisterClientExtensionsEvent event) {
         ReinforcedItemExtensions extensions = new ReinforcedItemExtensions();
-        event.registerItem(extensions, VPUBlocks.REINFORCED_CHEST.asItem());
         VPUShulkerBlocks.REINFORCED_SHULKER_BOXES.keySet().forEach(box -> event.registerItem(extensions, box.asItem()));
     }
 }

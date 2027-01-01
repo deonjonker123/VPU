@@ -31,7 +31,7 @@ public class VPUJeiPlugin implements IModPlugin {
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
         if (VPUFeatures.config().enchanting) registration.addRecipes(CatalystCategory.TYPE, Catalysts.ALL);
-        if (VPUFeatures.config().chestsAndBarrels) registration.addRecipes(RecipeTypes.CRAFTING, ShulkerBoxDyeingRecipes.create());
+        if (VPUFeatures.config().shulkerBoxes) registration.addRecipes(RecipeTypes.CRAFTING, ShulkerBoxDyeingRecipes.create());
     }
 
     @Override

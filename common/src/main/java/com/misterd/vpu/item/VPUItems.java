@@ -19,8 +19,6 @@ public class VPUItems {
     public static final DeferredItem OBSIDIAN_CHEST_BOAT = registerItem("obsidian_chest_boat",
             p -> new ObsidianBoatItem(() -> VPUEntities.OBSIDIAN_CHEST_BOAT.value(), p.stacksTo(16).fireResistant()));
 
-    public static final DeferredItem REINFORCED_UPGRADE = registerItem("reinforced_upgrade", ChestUpgradeItem::new);
-
     public static final DeferredItem STONE_PAXEL = registerItem("stone_paxel",
             p -> new PaxelItem(Tiers.STONE, p.attributes(DiggerItem.createAttributes(Tiers.STONE, 7.0F, -3.2F))));
 

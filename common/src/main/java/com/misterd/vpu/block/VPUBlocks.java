@@ -41,12 +41,6 @@ public class VPUBlocks {
     public static final DeferredBlock FAST_HOPPER = registerBlock("fast_hopper",
             p -> new FastHopperBlock(p.strength(3F, 4.8F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion()));
 
-    public static final DeferredBlock REINFORCED_CHEST = registerBlock("reinforced_chest",
-            p -> new ReinforcedChestBlock(p.strength(2.5F, 6F).sound(SoundType.METAL)));
-
-    public static final DeferredBlock REINFORCED_BARREL = registerBlock("reinforced_barrel",
-            p -> new ReinforcedBarrelBlock(p.strength(2.5F, 6F).sound(SoundType.METAL)));
-
     public static final DeferredBlock ACACIA_VERTICAL_SLAB = registerVerticalSlab("acacia_vertical_slab", Blocks.ACACIA_PLANKS, WOOD_VERTICAL_SLABS);
     public static final DeferredBlock BAMBOO_VERTICAL_SLAB = registerVerticalSlab("bamboo_vertical_slab", Blocks.BAMBOO_PLANKS, WOOD_VERTICAL_SLABS);
     public static final DeferredBlock BAMBOO_MOSAIC_VERTICAL_SLAB = registerVerticalSlab("bamboo_mosaic_vertical_slab", Blocks.BAMBOO_MOSAIC, WOOD_VERTICAL_SLABS);

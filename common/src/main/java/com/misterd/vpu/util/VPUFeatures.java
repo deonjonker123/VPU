@@ -4,7 +4,6 @@ import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.VanillaplusutilsConfig;
 import com.misterd.vpu.advancement.VPUAdvancements;
 import com.misterd.vpu.block.custom.*;
-import com.misterd.vpu.item.custom.ChestUpgradeItem;
 import com.misterd.vpu.item.custom.ObsidianBoatItem;
 import com.misterd.vpu.item.custom.PaxelItem;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -22,8 +21,7 @@ public class VPUFeatures {
         VanillaplusutilsConfig.Features features = config();
         Block block = Block.byItem(item);
 
-        if (item instanceof ChestUpgradeItem || block instanceof ReinforcedChestBlock || block instanceof ReinforcedBarrelBlock
-                || block instanceof ReinforcedShulkerBoxBlock) return features.chestsAndBarrels;
+        if (block instanceof ReinforcedShulkerBoxBlock) return features.shulkerBoxes;
         if (block instanceof FilteredHopperBlock) return features.hoppers;
         if (block instanceof RopeBlock) return features.ropes;
         if (block instanceof BrazierBlock) return features.braziers;
@@ -38,7 +36,6 @@ public class VPUFeatures {
     public static boolean isAdvancementEnabled(String name) {
         VanillaplusutilsConfig.Features features = config();
         return switch (name) {
-            case VPUAdvancements.CHEST_UPGRADE -> features.chestsAndBarrels;
             case VPUAdvancements.SPAWNER_PICKUP -> features.spawners;
             case VPUAdvancements.REROLL_ENCHANTMENTS, VPUAdvancements.CATALYST,
                  VPUAdvancements.EXTRACT_ENCHANTMENT, VPUAdvancements.ANVIL_REPAIR -> features.enchanting;

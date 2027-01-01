@@ -19,12 +19,6 @@ public class VPUBlockEntities {
     public static final Supplier<BlockEntityType<FastHopperBlockEntity>> FAST_HOPPER_BE =
             Vanillaplusutils.blockEntityTypes.register("fast_hopper_be", FastHopperBlockEntity::new, VPUBlocks.FAST_HOPPER).asSupplier();
 
-    public static final Supplier<BlockEntityType<ReinforcedChestBlockEntity>> REINFORCED_CHEST_BE =
-            Vanillaplusutils.blockEntityTypes.register("reinforced_chest_be", ReinforcedChestBlockEntity::new, VPUBlocks.REINFORCED_CHEST).asSupplier();
-
-    public static final Supplier<BlockEntityType<ReinforcedBarrelBlockEntity>> REINFORCED_BARREL_BE =
-            Vanillaplusutils.blockEntityTypes.register("reinforced_barrel_be", ReinforcedBarrelBlockEntity::new, VPUBlocks.REINFORCED_BARREL).asSupplier();
-
     public static final Supplier<BlockEntityType<ReinforcedShulkerBoxBlockEntity>> REINFORCED_SHULKER_BOX_BE =
             Vanillaplusutils.blockEntityTypes.register("reinforced_shulker_box_be", ReinforcedShulkerBoxBlockEntity::new, VPUShulkerBlocks.REINFORCED_SHULKER_BOXES.keySet()).asSupplier();
 

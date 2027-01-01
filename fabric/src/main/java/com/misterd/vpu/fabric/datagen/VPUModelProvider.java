@@ -83,20 +83,6 @@ public class VPUModelProvider extends FabricModelProvider {
         };
     }
 
-    private static Variant barrelVariant(ResourceLocation model, Direction facing) {
-        Variant variant = variant(model);
-        if (facing == Direction.UP) return variant;
-        if (facing == Direction.DOWN) return variant.with(VariantProperties.X_ROT, VariantProperties.Rotation.R180);
-
-        variant.with(VariantProperties.X_ROT, VariantProperties.Rotation.R90);
-        return switch (facing) {
-            case EAST -> variant.with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90);
-            case SOUTH -> variant.with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180);
-            case WEST -> variant.with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270);
-            default -> variant;
-        };
-    }
-
     private void createVerticalSlab(BlockModelGenerators gen, Block slabBlock, Block fullBlock) {
         TextureMapping mapping = VERTICAL_SLAB_TEXTURES.getOrDefault(fullBlock, TextureMapping.cube(fullBlock));
         ResourceLocation modelId = VERTICAL_SLAB_TEMPLATE.create(slabBlock, mapping, gen.modelOutput);
@@ -167,22 +153,6 @@ public class VPUModelProvider extends FabricModelProvider {
                         .select(Direction.EAST, variant(side, VariantProperties.Rotation.R90))
                         .select(Direction.SOUTH, variant(side, VariantProperties.Rotation.R180))
                         .select(Direction.WEST, variant(side, VariantProperties.Rotation.R270))));
-    }
-
-    private void createChest(BlockModelGenerators gen, Block chest, Block particle) {
-        ResourceLocation model = ModelTemplates.PARTICLE_ONLY.create(chest, TextureMapping.particle(particle), gen.modelOutput);
-        gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(chest, variant(model)));
-        gen.delegateItemModel(chest, ResourceLocation.withDefaultNamespace("item/chest"));
-    }
-
-    private void createBarrel(BlockModelGenerators gen, Block barrel) {
-        TextureMapping openTextures = TextureMapping.cubeBottomTop(barrel).put(TextureSlot.TOP, TextureMapping.getBlockTexture(barrel, "_top_open"));
-        ResourceLocation closedModel = ModelTemplates.CUBE_BOTTOM_TOP.create(barrel, TextureMapping.cubeBottomTop(barrel), gen.modelOutput);
-        ResourceLocation openModel = ModelTemplates.CUBE_BOTTOM_TOP.createWithSuffix(barrel, "_open", openTextures, gen.modelOutput);
-        gen.blockStateOutput.accept(MultiVariantGenerator.multiVariant(barrel)
-                .with(PropertyDispatch.properties(BlockStateProperties.FACING, BlockStateProperties.OPEN)
-                        .generate((facing, open) -> barrelVariant(open ? openModel : closedModel, facing))));
-        gen.delegateItemModel(barrel, closedModel);
     }
 
     private void createCopperSconce(BlockModelGenerators gen, WeatherState state, Block copper) {
@@ -304,8 +274,6 @@ public class VPUModelProvider extends FabricModelProvider {
         createRope(gen, VPUDecorBlocks.ROPE.asBlock());
         createHopper(gen, VPUBlocks.FILTERED_HOPPER.asBlock());
         createHopper(gen, VPUBlocks.FAST_HOPPER.asBlock());
-        createChest(gen, VPUBlocks.REINFORCED_CHEST.asBlock(), Blocks.IRON_BLOCK);
-        createBarrel(gen, VPUBlocks.REINFORCED_BARREL.asBlock());
         VPUBlocks.WOOD_VERTICAL_SLABS.forEach((slab, fullBlock) -> createVerticalSlab(gen, slab.asBlock(), fullBlock));
         VPUBlocks.STONE_VERTICAL_SLABS.forEach((slab, fullBlock) -> createVerticalSlab(gen, slab.asBlock(), fullBlock));
         VPUCopperBlocks.VERTICAL_SLABS.forEach(copper -> {
@@ -325,7 +293,6 @@ public class VPUModelProvider extends FabricModelProvider {
         gen.generateFlatItem(VPUBlocks.FAST_HOPPER.asItem(), ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(VPUItems.COAL_BITS.asItem(), ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(VPUItems.CHARCOAL_BITS.asItem(), ModelTemplates.FLAT_ITEM);
-        gen.generateFlatItem(VPUItems.REINFORCED_UPGRADE.asItem(), ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(VPUItems.OBSIDIAN_BOAT.asItem(), ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(VPUItems.OBSIDIAN_CHEST_BOAT.asItem(), ModelTemplates.FLAT_ITEM);
         gen.generateFlatItem(VPUItems.STONE_PAXEL.asItem(), ModelTemplates.FLAT_HANDHELD_ITEM);
