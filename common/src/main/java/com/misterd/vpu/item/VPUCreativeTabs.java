@@ -45,7 +45,6 @@ public class VPUCreativeTabs {
                         output.accept(VPUItems.EMERALD_BOOTS);
                         output.accept(VPUItems.EMERALD_HORSE_ARMOR);
                         output.accept(VPUItems.BUILDERS_TROWEL);
-                        output.accept(VPUItems.CRAFTING_TABLE_ON_A_STICK);
                         output.accept(VPUDecorBlocks.ROPE);
                         output.accept(VPUItems.OBSIDIAN_BOAT);
                         output.accept(VPUItems.OBSIDIAN_CHEST_BOAT);

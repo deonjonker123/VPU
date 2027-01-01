@@ -52,9 +52,6 @@ public class VPUItems {
     public static final DeferredItem EMERALD_HOE = registerItem("emerald_hoe",
             p -> new HoeItem(VPUTiers.EMERALD, p.attributes(DiggerItem.createAttributes(VPUTiers.EMERALD, -2.5F, -0.5F))));
 
-    public static final DeferredItem CRAFTING_TABLE_ON_A_STICK = registerItem("crafting_table_on_a_stick",
-            p -> new CraftingStickItem(p.stacksTo(1)));
-
     public static final DeferredItem EMERALD_HELMET = registerEmeraldArmor("emerald_helmet", ArmorItem.Type.HELMET);
     public static final DeferredItem EMERALD_CHESTPLATE = registerEmeraldArmor("emerald_chestplate", ArmorItem.Type.CHESTPLATE);
     public static final DeferredItem EMERALD_LEGGINGS = registerEmeraldArmor("emerald_leggings", ArmorItem.Type.LEGGINGS);

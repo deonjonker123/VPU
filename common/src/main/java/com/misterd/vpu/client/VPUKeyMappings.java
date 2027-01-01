@@ -2,8 +2,6 @@ package com.misterd.vpu.client;
 
 import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.item.custom.BuildersTrowelItem;
-import com.misterd.vpu.item.custom.CraftingStickItem;
-import com.misterd.vpu.network.OpenCraftingStickPacket;
 import com.misterd.vpu.network.UndoTrowelPacket;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.blay09.mods.balm.api.Balm;
@@ -18,7 +16,6 @@ public class VPUKeyMappings {
 
     public static ManagedKeyMapping REROLL_TRADES;
     public static ManagedKeyMapping REROLL_ENCHANTMENTS;
-    public static ManagedKeyMapping OPEN_CRAFTING_STICK;
     public static ManagedKeyMapping UNDO_TROWEL;
 
     private static ManagedKeyMapping registerScreenKey(String name, int key) {
@@ -26,14 +23,6 @@ public class VPUKeyMappings {
                 .withContext(KeyConflictContext.SCREEN)
                 .withDefault(InputBinding.key(key))
                 .build();
-    }
-
-    private static boolean openCraftingStick() {
-        LocalPlayer player = Minecraft.getInstance().player;
-        if (player == null || !CraftingStickItem.isCarriedBy(player)) return false;
-
-        Balm.networking().sendToServer(OpenCraftingStickPacket.INSTANCE);
-        return true;
     }
 
     private static boolean undoTrowel() {
@@ -47,11 +36,6 @@ public class VPUKeyMappings {
     public static void register() {
         REROLL_TRADES = registerScreenKey("reroll_trades", InputConstants.KEY_G);
         REROLL_ENCHANTMENTS = registerScreenKey("reroll_enchantments", InputConstants.KEY_H);
-        OPEN_CRAFTING_STICK = Kuma.createKeyMapping(Vanillaplusutils.id("open_crafting_stick"))
-                .withContext(KeyConflictContext.WORLD)
-                .withDefault(InputBinding.key(InputConstants.KEY_V))
-                .handleWorldInput(event -> openCraftingStick())
-                .build();
         UNDO_TROWEL = Kuma.createKeyMapping(Vanillaplusutils.id("undo_trowel"))
                 .withContext(KeyConflictContext.WORLD)
                 .withDefault(InputBinding.key(InputConstants.KEY_Z))

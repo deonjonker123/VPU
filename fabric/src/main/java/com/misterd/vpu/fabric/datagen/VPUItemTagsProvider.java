@@ -45,8 +45,6 @@ public class VPUItemTagsProvider extends FabricTagProvider.ItemTagProvider {
                 .add(VPUItems.EMERALD_LEGGINGS.asItem())
                 .add(VPUItems.EMERALD_BOOTS.asItem());
         getOrCreateTagBuilder(VPUItemTags.SPEARS).addOptional(Vanillaplusutils.id(VPUBackportItems.EMERALD_SPEAR));
-        getOrCreateTagBuilder(VPUItemTags.CURIOS_CRAFTING_STICK).add(VPUItems.CRAFTING_TABLE_ON_A_STICK.asItem());
-        getOrCreateTagBuilder(VPUItemTags.TRINKETS_CRAFTING_STICK).add(VPUItems.CRAFTING_TABLE_ON_A_STICK.asItem());
 
         var woodenSlabs = getOrCreateTagBuilder(ItemTags.WOODEN_SLABS);
         VPUBlocks.WOOD_VERTICAL_SLABS.keySet().forEach(slab -> woodenSlabs.add(slab.asItem()));

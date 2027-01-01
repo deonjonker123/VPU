@@ -68,7 +68,6 @@ Cool and useful vanilla plus stuff and things.
 - Ender pearls, snowballs, eggs, signs, banners and honey bottles stack to 64
 - Coal and charcoal bits that smelt one item each
 - Block of Charcoal
-- Crafting table on a stick with a dedicated curious/trinkets slot
 - Elytra slot, so you can fly with a chestplate on. Needs Trinkets (Fabric) or Curios (NeoForge), and stays off if you have another elytra slot mod
 - Right-click a ladder with a ladder to extend it. Look up to add to the top, look down to add to the bottom. Climb up and down ladders faster
 - Right-click crops with a hoe to harvest and replant a 3x3. Sneak to harvest just the one

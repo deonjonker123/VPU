@@ -1,5 +1,0 @@
-{
-  "icon": "vpu:slot/crafting_stick_slot",
-  "amount": 1,
-  "validator_predicates": ["trinkets:tag"]
-}

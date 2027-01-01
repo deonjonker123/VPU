@@ -5,14 +5,12 @@
   "key.categories.vpu": "Vanilla Plus Utils",
   "key.vpu.reroll_trades": "Reroll Trades",
   "key.vpu.reroll_enchantments": "Reroll Enchantments",
-  "key.vpu.open_crafting_stick": "Open Crafting Table on a Stick",
   "key.vpu.undo_trowel": "Undo Trowel Placement",
 
   "item.vpu.coal_bits": "Coal Bits",
   "item.vpu.charcoal_bits": "Charcoal Bits",
 
   "item.vpu.builders_trowel": "Builder's Trowel",
-  "item.vpu.crafting_table_on_a_stick": "Crafting Table on a Stick",
 
   "item.vpu.stone_paxel": "Stone Paxel",
   "item.vpu.iron_paxel": "Iron Paxel",
@@ -397,8 +395,6 @@
   "jei.vpu.catalysts": "Enchanting Catalysts",
   "jei.vpu.catalysts.cost": "Costs %s / %s / %s",
 
-  "curios.identifier.crafting_stick": "Crafting Stick",
-  "trinkets.slot.vpu.crafting_stick": "Crafting Stick",
   "curios.identifier.elytra": "Elytra",
   "trinkets.slot.chest.elytra": "Elytra",
   "pack.vpu.elytra_slot": "Vanilla+ Utils Elytra Slot",
