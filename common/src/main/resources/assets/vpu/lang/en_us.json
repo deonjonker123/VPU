@@ -355,6 +355,8 @@
   "block.vpu.magenta_concrete_post": "Magenta Concrete Post",
   "block.vpu.pink_concrete_post": "Pink Concrete Post",
 
+  "block.vpu.repel_candle": "Repel Candle",
+
   "container.vpu.large_chest": "Large %s",
 
   "tooltip.vpu.builders_trowel": "Randomly places blocks from the Hotbar",
@@ -382,6 +384,8 @@
   "tooltip.vpu.berry_compass.found": "Pointing to: %s",
   "tooltip.vpu.berry_compass.not_found": "No %s nearby",
   "tooltip.vpu.berry_compass.disabled": "Turned off in the config",
+
+  "tooltip.vpu.repel_candle": "Stops Pokémon from spawning within %s blocks while lit",
 
   "message.vpu.builders_trowel.length": "Row length: %s",
   "message.vpu.builders_trowel.locked": "Slot %s locked",
@@ -428,6 +432,9 @@
   "curios.identifier.elytra": "Elytra",
   "trinkets.slot.chest.elytra": "Elytra",
   "pack.vpu.elytra_slot": "Vanilla+ Utils Elytra Slot",
+
+  "gui.vpu.pokedex.generation": "Gen %s",
+  "gui.vpu.pokedex.region": "%s · Gen %s",
 
   "advancements.vpu.root.title": "Vanilla Plus Utils",
   "advancements.vpu.root.description": "Cool and useful vanilla plus stuff and things",
@@ -541,6 +548,19 @@
   "config.vpu.deathTrip.tripHomeMinutes": "Trip Home Time",
   "config.vpu.deathTrip.tripHomeMinutes.tooltip": "How long players have to go home, in minutes",
 
-  "config.vpu.features.berryCompass": "Berry Compass",
-  "config.vpu.features.berryCompass.tooltip": "A compass that points to the Cobblemon berry you name it after. Needs Cobblemon"
+  "config.vpu.cobblemon": "Cobblemon",
+  "vpu.configuration.cobblemon": "Cobblemon",
+  "vpu.configuration.cobblemon.tooltip": "Extras for Cobblemon. Only does something when Cobblemon is installed",
+  "config.vpu.cobblemon.allFeatures": "Enable Cobblemon Features",
+  "config.vpu.cobblemon.allFeatures.tooltip": "Turns all the Cobblemon extras below on or off",
+  "config.vpu.cobblemon.pokedexGenerations": "Pokédex Generations",
+  "config.vpu.cobblemon.pokedexGenerations.tooltip": "Shows regions and generations in the Pokédex, including on evolutions. Needs Cobblemon 1.8.2 or newer for the evolutions",
+  "config.vpu.cobblemon.earlyEvolutionTrees": "Early Evolution Trees",
+  "config.vpu.cobblemon.earlyEvolutionTrees.tooltip": "Shows evolution trees once you've encountered a Pokémon, instead of once you've caught it. Needs Cobblemon 1.8.2 or newer",
+  "config.vpu.cobblemon.berryCompass": "Berry Compass",
+  "config.vpu.cobblemon.berryCompass.tooltip": "A compass that points to the berry you name it after. Needs a restart",
+  "config.vpu.cobblemon.repelCandle": "Repel Candle",
+  "config.vpu.cobblemon.repelCandle.tooltip": "Candles that stop Pokémon from spawning nearby while they're lit. Shinies still spawn. Needs a restart",
+  "config.vpu.cobblemon.repelRadius": "Repel Radius",
+  "config.vpu.cobblemon.repelRadius.tooltip": "How far a repel candle reaches in each direction, in blocks. Height doesn't matter"
 }

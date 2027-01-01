@@ -61,7 +61,7 @@ public class BerryCompassItem extends Item {
     @Nullable
     private static GlobalPos findTarget(ServerLevel level, BlockPos origin, ItemStack stack) {
         Block berry = getBerry(stack);
-        if (berry == null || !VPUFeatures.config().berryCompass) return null;
+        if (berry == null || !VPUFeatures.isBerryCompassEnabled()) return null;
 
         BlockPos nearest = findNearest(level, origin, berry);
         return nearest == null ? null : GlobalPos.of(level.dimension(), nearest);
@@ -136,7 +136,7 @@ public class BerryCompassItem extends Item {
     }
 
     private static MutableComponent getStatus(ItemStack stack) {
-        if (!VPUFeatures.config().berryCompass) return Component.translatable("tooltip.vpu.berry_compass.disabled");
+        if (!VPUFeatures.isBerryCompassEnabled()) return Component.translatable("tooltip.vpu.berry_compass.disabled");
         if (!stack.has(DataComponents.CUSTOM_NAME)) return Component.translatable("tooltip.vpu.berry_compass.unnamed");
 
         Block berry = getBerry(stack);

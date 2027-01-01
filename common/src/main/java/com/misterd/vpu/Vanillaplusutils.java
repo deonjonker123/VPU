@@ -1,11 +1,8 @@
 package com.misterd.vpu;
 
-import com.misterd.vpu.block.VPUBackportBlocks;
-import com.misterd.vpu.block.VPUBlocks;
-import com.misterd.vpu.block.VPUCopperBlocks;
-import com.misterd.vpu.block.VPUGlassBlocks;
-import com.misterd.vpu.block.VPUPostBlocks;
+import com.misterd.vpu.block.*;
 import com.misterd.vpu.blockentity.VPUBlockEntities;
+import com.misterd.vpu.compat.cobblemon.RepelCandles;
 import com.misterd.vpu.compat.separatedleaves.SeparatedLeavesCompat;
 import com.misterd.vpu.entity.VPUEntities;
 import com.misterd.vpu.event.*;
@@ -65,6 +62,7 @@ public class Vanillaplusutils {
             VPUPostBlocks.register();
             VPUGlassBlocks.register();
         });
+        registrars.poiTypes(VPUCobblemonBlocks::registerPoiTypes);
         registrars.blockEntityTypes(registrar -> {
             blockEntityTypes = registrar;
             VPUBlockEntities.register();
@@ -104,5 +102,6 @@ public class Vanillaplusutils {
         SeparatedLeavesCompat.register();
         DeathTrip.register();
         Spirits.register();
+        if (Balm.isModLoaded(VPUCobblemonBlocks.COBBLEMON)) RepelCandles.register();
     }
 }

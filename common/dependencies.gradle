@@ -6,4 +6,6 @@ dependencies {
 
     compileOnly("maven.modrinth:jade:${libs.versions.jade.get()}+neoforge")
     compileOnly(libs.jeiCommonApi)
+    compileOnly("maven.modrinth:cobblemon:${libs.versions.cobblemon.get()}NF")
+    compileOnly("org.jetbrains.kotlin:kotlin-stdlib:2.0.21")
 }
