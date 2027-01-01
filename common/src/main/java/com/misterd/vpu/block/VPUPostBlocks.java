@@ -56,7 +56,7 @@ public class VPUPostBlocks {
     }
 
     private static String getPostName(DeferredBlock slab) {
-        return slab.unwrapKey().orElseThrow().identifier().getPath().replace("_vertical_slab", "_post");
+        return slab.asResourceKey().identifier().getPath().replace("_vertical_slab", "_post");
     }
 
     public record CopperPost(DeferredBlock post, DeferredBlock waxedPost, CopperSlab slab) {}

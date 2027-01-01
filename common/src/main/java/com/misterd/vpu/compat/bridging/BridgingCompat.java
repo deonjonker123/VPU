@@ -9,7 +9,6 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Tuple;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.BlockHitResult;
@@ -29,20 +28,25 @@ public class BridgingCompat {
     private static Method targetGetter;
     private static Method configGetter;
     private static Method crouchOnlyGetter;
+    private static Method positionGetter;
+    private static Method sideGetter;
 
     public static void register() {
         if (!Balm.platform().isModLoaded(BRIDGING_MOD)) return;
 
         try {
-            Class<?> handlerType = Class.forName(BRIDGING_PACKAGE + "compat.SpecialBridgingHandler");
+            Class<?> handlerType = Class.forName(BRIDGING_PACKAGE + "compat.type.SpecialBridgingItemHandler");
             Object handler = Proxy.newProxyInstance(handlerType.getClassLoader(), new Class<?>[]{handlerType},
                     (proxy, method, arguments) -> handle(method.getName(), arguments));
             Class.forName(BRIDGING_PACKAGE + "compat.SpecialHandlers")
-                    .getMethod("registerSpecialHandler", Identifier.class, handlerType)
+                    .getMethod("registerSpecialItemHandler", Identifier.class, handlerType)
                     .invoke(null, Vanillaplusutils.id("builders_trowel"), handler);
 
             configGetter = Class.forName(BRIDGING_PACKAGE + "BridgingMod").getMethod("getConfig");
             crouchOnlyGetter = configGetter.getReturnType().getMethod("shouldOnlyBridgeWhenCrouched");
+            Class<?> resultType = Class.forName(BRIDGING_PACKAGE + "raytrace.BridgingResult");
+            positionGetter = resultType.getMethod("blockPos");
+            sideGetter = resultType.getMethod("direction");
             targetGetter = Class.forName(BRIDGING_PACKAGE + "raytrace.BridgingStateTracker").getMethod("getLastTickTarget");
         } catch (ReflectiveOperationException e) {
             LOGGER.error("Failed to connect the Builder's Trowel to Bridging Mod", e);
@@ -56,10 +60,11 @@ public class BridgingCompat {
 
         try {
             if ((boolean) crouchOnlyGetter.invoke(configGetter.invoke(null)) && !player.isCrouching()) return null;
-            if (!(targetGetter.invoke(null) instanceof Tuple<?, ?> target)) return null;
+            Object target = targetGetter.invoke(null);
+            if (target == null) return null;
 
-            BlockPos pos = (BlockPos) target.getA();
-            Direction side = (Direction) target.getB();
+            BlockPos pos = (BlockPos) positionGetter.invoke(target);
+            Direction side = (Direction) sideGetter.invoke(target);
             return new BlockHitResult(Vec3.atCenterOf(pos), side.getOpposite(), pos, true);
         } catch (ReflectiveOperationException e) {
             LOGGER.error("Failed to read the target from Bridging Mod", e);

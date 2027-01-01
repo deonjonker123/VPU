@@ -44,7 +44,7 @@ public class ObsidianBoatItem extends Item {
         boat.setInitialPos(pos.x, pos.y, pos.z);
         boat.setYRot(player.getYRot());
         if (level instanceof ServerLevel serverLevel) {
-            EntityType.<AbstractBoat>createDefaultStackConfig(serverLevel, stack, player).accept(boat);
+            EntityType.<AbstractBoat>createDefaultStackConfig(serverLevel, stack, player).apply(boat);
         }
         if (!level.noCollision(boat, boat.getBoundingBox())) return InteractionResult.FAIL;
 

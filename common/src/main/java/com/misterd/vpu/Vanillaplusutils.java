@@ -47,7 +47,6 @@ public class Vanillaplusutils {
 
         registrars.blocks(registrar -> {
             blocks = registrar;
-            registrar.enableBlockDescriptionPrefixForItems();
             VPUBlocks.register();
             VPUCopperBlocks.register();
             VPUPostBlocks.register();

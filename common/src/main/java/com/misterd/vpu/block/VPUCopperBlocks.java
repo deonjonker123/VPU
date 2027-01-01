@@ -6,26 +6,25 @@ import net.blay09.mods.balm.world.level.block.DeferredBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
+import net.minecraft.world.level.block.WeatheringCopperCollection;
 
 import java.util.List;
 import java.util.stream.Stream;
 
 public class VPUCopperBlocks {
-    public static final List<CopperSlab> COPPER_VERTICAL_SLABS = List.of(
-            registerSlab("copper_vertical_slab", WeatherState.UNAFFECTED, Blocks.COPPER_BLOCK, Blocks.WAXED_COPPER_BLOCK),
-            registerSlab("exposed_copper_vertical_slab", WeatherState.EXPOSED, Blocks.EXPOSED_COPPER, Blocks.WAXED_EXPOSED_COPPER),
-            registerSlab("weathered_copper_vertical_slab", WeatherState.WEATHERED, Blocks.WEATHERED_COPPER, Blocks.WAXED_WEATHERED_COPPER),
-            registerSlab("oxidized_copper_vertical_slab", WeatherState.OXIDIZED, Blocks.OXIDIZED_COPPER, Blocks.WAXED_OXIDIZED_COPPER)
-    );
-
-    public static final List<CopperSlab> CUT_COPPER_VERTICAL_SLABS = List.of(
-            registerSlab("cut_copper_vertical_slab", WeatherState.UNAFFECTED, Blocks.CUT_COPPER, Blocks.WAXED_CUT_COPPER),
-            registerSlab("exposed_cut_copper_vertical_slab", WeatherState.EXPOSED, Blocks.EXPOSED_CUT_COPPER, Blocks.WAXED_EXPOSED_CUT_COPPER),
-            registerSlab("weathered_cut_copper_vertical_slab", WeatherState.WEATHERED, Blocks.WEATHERED_CUT_COPPER, Blocks.WAXED_WEATHERED_CUT_COPPER),
-            registerSlab("oxidized_cut_copper_vertical_slab", WeatherState.OXIDIZED, Blocks.OXIDIZED_CUT_COPPER, Blocks.WAXED_OXIDIZED_CUT_COPPER)
-    );
-
+    public static final List<CopperSlab> COPPER_VERTICAL_SLABS = registerSlabs("copper_vertical_slab", Blocks.COPPER_BLOCK);
+    public static final List<CopperSlab> CUT_COPPER_VERTICAL_SLABS = registerSlabs("cut_copper_vertical_slab", Blocks.CUT_COPPER);
     public static final List<CopperSlab> VERTICAL_SLABS = Stream.concat(COPPER_VERTICAL_SLABS.stream(), CUT_COPPER_VERTICAL_SLABS.stream()).toList();
+
+    private static List<CopperSlab> registerSlabs(String name, WeatheringCopperCollection<Block> blocks) {
+        return Stream.of(WeatherState.values())
+                .map(state -> registerSlab(getAge(state) + name, state, blocks.weathering().pick(state), blocks.waxed().pick(state)))
+                .toList();
+    }
+
+    private static String getAge(WeatherState state) {
+        return state == WeatherState.UNAFFECTED ? "" : state.getSerializedName() + "_";
+    }
 
     private static CopperSlab registerSlab(String name, WeatherState state, Block fullBlock, Block waxedFullBlock) {
         DeferredBlock slab = VPUBlocks.registerCopy(name, p -> new WeatheringVerticalSlabBlock(state, p), () -> fullBlock);

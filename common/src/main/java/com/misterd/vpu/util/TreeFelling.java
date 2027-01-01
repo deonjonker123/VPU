@@ -9,6 +9,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
@@ -57,7 +58,7 @@ public class TreeFelling {
         BlockState state = level.getBlockState(pos);
         if (!state.is(BlockTags.LOGS)) return null;
 
-        boolean fungus = state.is(BlockTags.CRIMSON_STEMS) || state.is(BlockTags.WARPED_STEMS);
+        boolean fungus = state.is(BlockItemTags.CRIMSON_STEMS.block()) || state.is(BlockItemTags.WARPED_STEMS.block());
         BlockPos origin = pos.immutable();
         Set<BlockPos> logs = findLogs(level, origin, state.getBlock());
         if (!hasLeaves(level, logs, fungus)) return null;

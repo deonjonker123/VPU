@@ -11,22 +11,14 @@ import net.minecraft.world.level.material.PushReaction;
 import org.jspecify.annotations.Nullable;
 
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
 
 public class VPUCarpetBlocks {
     public static final Map<DeferredBlock, Block> WALL_CARPETS = new LinkedHashMap<>();
 
-    private static final List<Block> CARPETS = List.of(
-            Blocks.WHITE_CARPET, Blocks.ORANGE_CARPET, Blocks.MAGENTA_CARPET, Blocks.LIGHT_BLUE_CARPET,
-            Blocks.YELLOW_CARPET, Blocks.LIME_CARPET, Blocks.PINK_CARPET, Blocks.GRAY_CARPET,
-            Blocks.LIGHT_GRAY_CARPET, Blocks.CYAN_CARPET, Blocks.PURPLE_CARPET, Blocks.BLUE_CARPET,
-            Blocks.BROWN_CARPET, Blocks.GREEN_CARPET, Blocks.RED_CARPET, Blocks.BLACK_CARPET,
-            Blocks.MOSS_CARPET
-    );
-
     public static void register() {
-        CARPETS.forEach(VPUCarpetBlocks::registerWallCarpet);
+        Blocks.CARPET.forEach(VPUCarpetBlocks::registerWallCarpet);
+        registerWallCarpet(Blocks.MOSS_CARPET);
     }
 
     @Nullable

@@ -282,15 +282,9 @@ public class VPUModelProvider extends FabricModelProvider {
         gen.createFurnace(VPUBlocks.KILN.asBlock(), TexturedModel.ORIENTABLE);
         gen.registerSimpleItemModel(VPUBlocks.KILN.asBlock(), ModelLocationUtils.getModelLocation(VPUBlocks.KILN.asBlock()));
         gen.registerSimpleItemModel(VPUBlocks.SCONCE.asBlock(), Vanillaplusutils.id("block/sconce"));
-        createCopperSconce(gen, WeatherState.UNAFFECTED, Blocks.COPPER_BLOCK);
-        createCopperSconce(gen, WeatherState.EXPOSED, Blocks.EXPOSED_COPPER);
-        createCopperSconce(gen, WeatherState.WEATHERED, Blocks.WEATHERED_COPPER);
-        createCopperSconce(gen, WeatherState.OXIDIZED, Blocks.OXIDIZED_COPPER);
+        for (WeatherState state : WeatherState.values()) createCopperSconce(gen, state, Blocks.COPPER_BLOCK.weathering().pick(state));
         createBrazier(gen, VPUDecorBlocks.BRAZIER.asBlock(), Vanillaplusutils.id("block/brazier"), Vanillaplusutils.id("block/brazier_lit"));
-        createCopperBrazier(gen, WeatherState.UNAFFECTED, Blocks.COPPER_BLOCK);
-        createCopperBrazier(gen, WeatherState.EXPOSED, Blocks.EXPOSED_COPPER);
-        createCopperBrazier(gen, WeatherState.WEATHERED, Blocks.WEATHERED_COPPER);
-        createCopperBrazier(gen, WeatherState.OXIDIZED, Blocks.OXIDIZED_COPPER);
+        for (WeatherState state : WeatherState.values()) createCopperBrazier(gen, state, Blocks.COPPER_BLOCK.weathering().pick(state));
         createRope(gen, VPUDecorBlocks.ROPE.asBlock());
         createHopper(gen, VPUBlocks.FILTERED_HOPPER.asBlock());
         VPUBlocks.WOOD_VERTICAL_SLABS.forEach((slab, fullBlock) -> createVerticalSlab(gen, slab.asBlock(), fullBlock));

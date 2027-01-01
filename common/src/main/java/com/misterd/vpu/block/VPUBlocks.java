@@ -92,6 +92,12 @@ public class VPUBlocks {
     public static final DeferredBlock PURPUR_VERTICAL_SLAB = registerVerticalSlab("purpur_vertical_slab", Blocks.PURPUR_BLOCK, STONE_VERTICAL_SLABS);
     public static final DeferredBlock QUARTZ_VERTICAL_SLAB = registerVerticalSlab("quartz_vertical_slab", Blocks.QUARTZ_BLOCK, STONE_VERTICAL_SLABS);
     public static final DeferredBlock SMOOTH_QUARTZ_VERTICAL_SLAB = registerVerticalSlab("smooth_quartz_vertical_slab", Blocks.SMOOTH_QUARTZ, STONE_VERTICAL_SLABS);
+    public static final DeferredBlock SULFUR_VERTICAL_SLAB = registerVerticalSlab("sulfur_vertical_slab", Blocks.SULFUR, STONE_VERTICAL_SLABS);
+    public static final DeferredBlock POLISHED_SULFUR_VERTICAL_SLAB = registerVerticalSlab("polished_sulfur_vertical_slab", Blocks.POLISHED_SULFUR, STONE_VERTICAL_SLABS);
+    public static final DeferredBlock SULFUR_BRICK_VERTICAL_SLAB = registerVerticalSlab("sulfur_brick_vertical_slab", Blocks.SULFUR_BRICKS, STONE_VERTICAL_SLABS);
+    public static final DeferredBlock CINNABAR_VERTICAL_SLAB = registerVerticalSlab("cinnabar_vertical_slab", Blocks.CINNABAR, STONE_VERTICAL_SLABS);
+    public static final DeferredBlock POLISHED_CINNABAR_VERTICAL_SLAB = registerVerticalSlab("polished_cinnabar_vertical_slab", Blocks.POLISHED_CINNABAR, STONE_VERTICAL_SLABS);
+    public static final DeferredBlock CINNABAR_BRICK_VERTICAL_SLAB = registerVerticalSlab("cinnabar_brick_vertical_slab", Blocks.CINNABAR_BRICKS, STONE_VERTICAL_SLABS);
 
     public static final DeferredBlock ACACIA_WALL = registerWoodWall("acacia_wall", Blocks.ACACIA_PLANKS);
     public static final DeferredBlock BAMBOO_WALL = registerWoodWall("bamboo_wall", Blocks.BAMBOO_PLANKS);

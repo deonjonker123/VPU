@@ -7,6 +7,8 @@ import com.misterd.vpu.tag.VPUItemTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -19,85 +21,74 @@ public class VPUItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
         super(output, registriesFuture);
     }
 
+    private static ResourceKey<Item> key(Item item) {
+        return BuiltInRegistries.ITEM.getResourceKey(item).orElseThrow();
+    }
+
     @Override
     protected void addTags(HolderLookup.Provider provider) {
         addPaxels(ItemTags.PICKAXES);
         addPaxels(ItemTags.AXES);
         addPaxels(ItemTags.SHOVELS);
         addPaxels(ItemTags.CLUSTER_MAX_HARVESTABLES);
-        valueLookupBuilder(ItemTags.SWORDS).add(VPUItems.EMERALD_SWORD.asItem());
-        valueLookupBuilder(ItemTags.SPEARS).add(VPUItems.EMERALD_SPEAR.asItem());
-        valueLookupBuilder(ItemTags.PICKAXES).add(VPUItems.EMERALD_PICKAXE.asItem());
-        valueLookupBuilder(ItemTags.AXES).add(VPUItems.EMERALD_AXE.asItem());
-        valueLookupBuilder(ItemTags.SHOVELS).add(VPUItems.EMERALD_SHOVEL.asItem());
-        valueLookupBuilder(ItemTags.HOES).add(VPUItems.EMERALD_HOE.asItem());
-        valueLookupBuilder(ItemTags.CLUSTER_MAX_HARVESTABLES).add(VPUItems.EMERALD_PICKAXE.asItem());
-        valueLookupBuilder(ItemTags.HEAD_ARMOR).add(VPUItems.EMERALD_HELMET.asItem());
-        valueLookupBuilder(ItemTags.CHEST_ARMOR).add(VPUItems.EMERALD_CHESTPLATE.asItem());
-        valueLookupBuilder(ItemTags.LEG_ARMOR).add(VPUItems.EMERALD_LEGGINGS.asItem());
-        valueLookupBuilder(ItemTags.FOOT_ARMOR).add(VPUItems.EMERALD_BOOTS.asItem());
-        valueLookupBuilder(ItemTags.TRIMMABLE_ARMOR)
-                .add(VPUItems.EMERALD_HELMET.asItem())
-                .add(VPUItems.EMERALD_CHESTPLATE.asItem())
-                .add(VPUItems.EMERALD_LEGGINGS.asItem())
-                .add(VPUItems.EMERALD_BOOTS.asItem());
+        builder(ItemTags.SWORDS).add(key(VPUItems.EMERALD_SWORD.asItem()));
+        builder(ItemTags.SPEARS).add(key(VPUItems.EMERALD_SPEAR.asItem()));
+        builder(ItemTags.PICKAXES).add(key(VPUItems.EMERALD_PICKAXE.asItem()));
+        builder(ItemTags.AXES).add(key(VPUItems.EMERALD_AXE.asItem()));
+        builder(ItemTags.SHOVELS).add(key(VPUItems.EMERALD_SHOVEL.asItem()));
+        builder(ItemTags.HOES).add(key(VPUItems.EMERALD_HOE.asItem()));
+        builder(ItemTags.CLUSTER_MAX_HARVESTABLES).add(key(VPUItems.EMERALD_PICKAXE.asItem()));
+        builder(ItemTags.HEAD_ARMOR).add(key(VPUItems.EMERALD_HELMET.asItem()));
+        builder(ItemTags.CHEST_ARMOR).add(key(VPUItems.EMERALD_CHESTPLATE.asItem()));
+        builder(ItemTags.LEG_ARMOR).add(key(VPUItems.EMERALD_LEGGINGS.asItem()));
+        builder(ItemTags.FOOT_ARMOR).add(key(VPUItems.EMERALD_BOOTS.asItem()));
+        builder(ItemTags.TRIMMABLE_ARMOR)
+                .add(key(VPUItems.EMERALD_HELMET.asItem()))
+                .add(key(VPUItems.EMERALD_CHESTPLATE.asItem()))
+                .add(key(VPUItems.EMERALD_LEGGINGS.asItem()))
+                .add(key(VPUItems.EMERALD_BOOTS.asItem()));
 
-        var woodenSlabs = valueLookupBuilder(ItemTags.WOODEN_SLABS);
-        VPUBlocks.WOOD_VERTICAL_SLABS.keySet().forEach(slab -> woodenSlabs.add(slab.asItem()));
+        var woodenSlabs = builder(ItemTags.WOODEN_SLABS);
+        VPUBlocks.WOOD_VERTICAL_SLABS.keySet().forEach(slab -> woodenSlabs.add(key(slab.asItem())));
 
-        var walls = valueLookupBuilder(ItemTags.WALLS);
-        VPUBlocks.WOOD_WALLS.keySet().forEach(wall -> walls.add(wall.asItem()));
+        var walls = builder(ItemTags.WALLS);
+        VPUBlocks.WOOD_WALLS.keySet().forEach(wall -> walls.add(key(wall.asItem())));
 
-        var nonFlammable = valueLookupBuilder(ItemTags.NON_FLAMMABLE_WOOD)
-                .add(VPUBlocks.CRIMSON_VERTICAL_SLAB.asItem())
-                .add(VPUBlocks.WARPED_VERTICAL_SLAB.asItem())
-                .add(VPUBlocks.CRIMSON_WALL.asItem())
-                .add(VPUBlocks.WARPED_WALL.asItem());
+        var nonFlammable = builder(ItemTags.NON_FLAMMABLE_WOOD)
+                .add(key(VPUBlocks.CRIMSON_VERTICAL_SLAB.asItem()))
+                .add(key(VPUBlocks.WARPED_VERTICAL_SLAB.asItem()))
+                .add(key(VPUBlocks.CRIMSON_WALL.asItem()))
+                .add(key(VPUBlocks.WARPED_WALL.asItem()));
         VPUPostBlocks.WOOD_POSTS.forEach((post, slab) -> {
-            if (slab == VPUBlocks.CRIMSON_VERTICAL_SLAB || slab == VPUBlocks.WARPED_VERTICAL_SLAB) nonFlammable.add(post.asItem());
+            if (slab == VPUBlocks.CRIMSON_VERTICAL_SLAB || slab == VPUBlocks.WARPED_VERTICAL_SLAB) nonFlammable.add(key(post.asItem()));
         });
 
-        valueLookupBuilder(VPUItemTags.KILN_SMELTABLES)
+        builder(VPUItemTags.KILN_SMELTABLES)
                 .addOptionalTag(ItemTags.SMELTS_TO_GLASS)
-                .add(Items.COBBLESTONE)
-                .add(Items.STONE)
-                .add(Items.STONE_BRICKS)
-                .add(Items.COBBLED_DEEPSLATE)
-                .add(Items.DEEPSLATE_BRICKS)
-                .add(Items.DEEPSLATE_TILES)
-                .add(Items.POLISHED_BLACKSTONE_BRICKS)
-                .add(Items.NETHERRACK)
-                .add(Items.NETHER_BRICKS)
-                .add(Items.BASALT)
-                .add(Items.SANDSTONE)
-                .add(Items.RED_SANDSTONE)
-                .add(Items.QUARTZ_BLOCK)
-                .add(Items.CLAY)
-                .add(Items.CLAY_BALL)
-                .add(Items.WHITE_TERRACOTTA)
-                .add(Items.ORANGE_TERRACOTTA)
-                .add(Items.MAGENTA_TERRACOTTA)
-                .add(Items.LIGHT_BLUE_TERRACOTTA)
-                .add(Items.YELLOW_TERRACOTTA)
-                .add(Items.LIME_TERRACOTTA)
-                .add(Items.PINK_TERRACOTTA)
-                .add(Items.GRAY_TERRACOTTA)
-                .add(Items.LIGHT_GRAY_TERRACOTTA)
-                .add(Items.CYAN_TERRACOTTA)
-                .add(Items.PURPLE_TERRACOTTA)
-                .add(Items.BLUE_TERRACOTTA)
-                .add(Items.BROWN_TERRACOTTA)
-                .add(Items.GREEN_TERRACOTTA)
-                .add(Items.RED_TERRACOTTA)
-                .add(Items.BLACK_TERRACOTTA);
+                .add(key(Items.COBBLESTONE))
+                .add(key(Items.STONE))
+                .add(key(Items.STONE_BRICKS))
+                .add(key(Items.COBBLED_DEEPSLATE))
+                .add(key(Items.DEEPSLATE_BRICKS))
+                .add(key(Items.DEEPSLATE_TILES))
+                .add(key(Items.POLISHED_BLACKSTONE_BRICKS))
+                .add(key(Items.NETHERRACK))
+                .add(key(Items.NETHER_BRICKS))
+                .add(key(Items.BASALT))
+                .add(key(Items.SANDSTONE))
+                .add(key(Items.RED_SANDSTONE))
+                .add(key(Items.QUARTZ_BLOCK))
+                .add(key(Items.CLAY))
+                .add(key(Items.CLAY_BALL))
+                .addAll(Items.DYED_TERRACOTTA.asList().stream().map(VPUItemTagsProvider::key));
     }
 
     private void addPaxels(TagKey<Item> tag) {
-        valueLookupBuilder(tag)
-                .add(VPUItems.STONE_PAXEL.asItem())
-                .add(VPUItems.IRON_PAXEL.asItem())
-                .add(VPUItems.EMERALD_PAXEL.asItem())
-                .add(VPUItems.DIAMOND_PAXEL.asItem())
-                .add(VPUItems.NETHERITE_PAXEL.asItem());
+        builder(tag)
+                .add(key(VPUItems.STONE_PAXEL.asItem()))
+                .add(key(VPUItems.IRON_PAXEL.asItem()))
+                .add(key(VPUItems.EMERALD_PAXEL.asItem()))
+                .add(key(VPUItems.DIAMOND_PAXEL.asItem()))
+                .add(key(VPUItems.NETHERITE_PAXEL.asItem()));
     }
 }

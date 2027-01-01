@@ -22,6 +22,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
@@ -65,7 +66,7 @@ public class ReinforcedShulkerBoxBlock extends ShulkerBoxBlock {
 
     private static boolean hasRoomToOpen(BlockState state, Level level, BlockPos pos, ReinforcedShulkerBoxBlockEntity box) {
         if (!box.isClosed()) return true;
-        AABB lidSpace = Shulker.getProgressDeltaAabb(1.0F, state.getValue(FACING), 0.0F, 0.5F, pos.getBottomCenter()).deflate(1.0E-6);
+        AABB lidSpace = Shulker.getProgressDeltaAabb(1.0F, state.getValue(FACING), 0.0F, 0.5F, Vec3.atBottomCenterOf(pos)).deflate(1.0E-6);
         return level.noCollision(lidSpace);
     }
 }

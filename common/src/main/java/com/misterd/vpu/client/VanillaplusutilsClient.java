@@ -36,6 +36,6 @@ public class VanillaplusutilsClient {
     }
 
     public static void openNameTagScreen(ItemStack stack) {
-        Minecraft.getInstance().setScreen(new NameTagScreen(stack));
+        Minecraft.getInstance().gui.setScreen(new NameTagScreen(stack));
     }
 }

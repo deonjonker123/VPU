@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_transmute",
-  "category": "misc",
   "group": "reinforced_shulker_box_dye",
   "input": [
     "vpu:reinforced_shulker_box",

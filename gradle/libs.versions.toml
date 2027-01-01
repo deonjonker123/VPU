@@ -1,14 +1,14 @@
 [versions]
-balm = "26.1.2.16"
-minecraft = "26.1.2"
-neoForm = "26.1.2-2"
-neoForge = "26.1.2.131"
-fabricApi = "0.155.5+26.1.2"
+balm = "26.2.0.10"
+minecraft = "26.2"
+neoForm = "26.2-2"
+neoForge = "26.2.0.96"
+fabricApi = "0.161.2+26.2"
 fabricLoader = "0.20.1"
-kuma = "26.1.2.4"
-jadeFabric = "26.1.11"
-jadeNeoForge = "26.1.12"
-jei = "29.54.0.123"
+kuma = "26.2.0.5"
+jadeFabric = "26.2.11"
+jadeNeoForge = "26.2.10"
+jei = "30.48.0.244"
 
 [libraries]
 minecraft = { module = "com.mojang:minecraft", version.ref = "minecraft" }
@@ -21,8 +21,8 @@ kumaCommon = { module = "net.blay09.mods:kuma-api-common", version.ref = "kuma" 
 kumaNeoForge = { module = "net.blay09.mods:kuma-api-neoforge", version.ref = "kuma" }
 kumaFabric = { module = "net.blay09.mods:kuma-api-fabric", version.ref = "kuma" }
 
-jeiCommonApi = { module = "mezz.jei:jei-26.1.2-common-api", version.ref = "jei" }
-jeiNeoForge = { module = "mezz.jei:jei-26.1.2-neoforge", version.ref = "jei" }
+jeiCommonApi = { module = "mezz.jei:jei-26.2-common-api", version.ref = "jei" }
+jeiNeoForge = { module = "mezz.jei:jei-26.2-neoforge", version.ref = "jei" }
 
 neoForm = { module = "net.neoforged:neoform", version.ref = "neoForm" }
 neoForge = { module = "net.neoforged:neoforge", version.ref = "neoForge" }

@@ -26,7 +26,7 @@ public class TrowelPreview {
     public static void draw() {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
-        if (player == null || !player.mayBuild() || minecraft.options.hideGui) return;
+        if (player == null || !player.mayBuild() || minecraft.gui.hud.isHidden()) return;
 
         InteractionHand hand = getTrowelHand(player);
         if (hand == null) return;

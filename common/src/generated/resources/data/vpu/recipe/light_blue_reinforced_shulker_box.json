@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "M": "minecraft:iron_ingot",
     "P": "minecraft:light_blue_shulker_box"
