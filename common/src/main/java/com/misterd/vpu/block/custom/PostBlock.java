@@ -14,7 +14,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.pathfinder.PathComputationType;
@@ -134,7 +133,7 @@ public class PostBlock extends Block implements SimpleWaterloggedBlock {
 
     @Override
     protected FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     @Override
@@ -143,8 +142,8 @@ public class PostBlock extends Block implements SimpleWaterloggedBlock {
     }
 
     @Override
-    public boolean canPlaceLiquid(@Nullable LivingEntity placer, BlockGetter level, BlockPos pos, BlockState state, Fluid fluid) {
-        return !isFull(state) && SimpleWaterloggedBlock.super.canPlaceLiquid(placer, level, pos, state, fluid);
+    public boolean canPlaceLiquid(@Nullable LivingEntity placer, BlockGetter level, BlockPos pos, BlockState state, FluidState fluidState) {
+        return !isFull(state) && SimpleWaterloggedBlock.super.canPlaceLiquid(placer, level, pos, state, fluidState);
     }
 
     @Override

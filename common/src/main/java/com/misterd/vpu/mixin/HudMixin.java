@@ -2,12 +2,11 @@ package com.misterd.vpu.mixin;
 
 import com.misterd.vpu.Vanillaplusutils;
 import com.misterd.vpu.item.custom.BuildersTrowelItem;
-import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
@@ -27,7 +26,7 @@ public abstract class HudMixin {
     private static final int VPU$LOCK_SIZE = 8;
 
     @Inject(method = "extractItemHotbar", at = @At("TAIL"))
-    private void vpu$drawTrowelLocks(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    private void vpu$drawTrowelLocks(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null) return;
 
@@ -38,7 +37,7 @@ public abstract class HudMixin {
         int top = graphics.guiHeight() - 19;
         for (int slot = 0; slot < Inventory.getSelectionSize(); slot++) {
             if (BuildersTrowelItem.isSlotLocked(trowel, slot)) {
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, VPU$LOCK_SPRITE, left + slot * 20, top, VPU$LOCK_SIZE, VPU$LOCK_SIZE);
+                graphics.blitSprite(GuiPipeline.TEXTURED, VPU$LOCK_SPRITE, left + slot * 20, top, VPU$LOCK_SIZE, VPU$LOCK_SIZE);
             }
         }
     }

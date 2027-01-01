@@ -73,8 +73,11 @@ public class VPUBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
         pickaxe.add(key(VPUBlocks.KILN.asBlock()));
         pickaxe.add(key(VPUBlocks.FILTERED_HOPPER.asBlock()));
 
-        VPUBlocks.STONE_VERTICAL_SLABS.keySet().forEach(slab -> pickaxe.add(key(slab.asBlock())));
-        VPUPostBlocks.STONE_POSTS.keySet().forEach(post -> pickaxe.add(key(post.asBlock())));
+        var shovel = builder(BlockTags.MINEABLE_WITH_SHOVEL);
+        VPUBlocks.STONE_VERTICAL_SLABS.forEach((slab, fullBlock) ->
+                (fullBlock == Blocks.SNOW_BRICKS ? shovel : pickaxe).add(key(slab.asBlock())));
+        VPUPostBlocks.STONE_POSTS.keySet().forEach(post ->
+                (VPUPostBlocks.POSTS.get(post) == Blocks.SNOW_BRICKS ? shovel : pickaxe).add(key(post.asBlock())));
 
         var needsStoneTool = builder(BlockTags.NEEDS_STONE_TOOL);
         VPUCopperBlocks.VERTICAL_SLABS.forEach(copper -> {

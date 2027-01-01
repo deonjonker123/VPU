@@ -12,6 +12,8 @@ import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.ItemLike;
 
 import java.util.concurrent.CompletableFuture;
@@ -40,7 +42,11 @@ public class VPUPostRecipeProvider extends FabricRecipeProvider {
         public void buildRecipes() {
             VPUPostBlocks.WOOD_POSTS.forEach((post, slab) -> post(post, slab));
             VPUPostBlocks.WOOL_POSTS.forEach((post, slab) -> post(post, slab));
-            VPUPostBlocks.STONE_POSTS.forEach((post, slab) -> cuttablePost(post, slab, VPUBlocks.STONE_VERTICAL_SLABS.get(slab)));
+            VPUPostBlocks.STONE_POSTS.forEach((post, slab) -> {
+                Block fullBlock = VPUBlocks.STONE_VERTICAL_SLABS.get(slab);
+                if (fullBlock == Blocks.SNOW_BRICKS) post(post, slab);
+                else cuttablePost(post, slab, fullBlock);
+            });
             VPUPostBlocks.COPPER_POSTS.forEach(copper -> copperPost(copper));
             VPUPostBlocks.CUT_COPPER_POSTS.forEach(copper -> copperPost(copper));
 

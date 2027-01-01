@@ -31,7 +31,7 @@ public class VanillaplusutilsClient {
             registrar.<AbstractBoat>register(VPUEntities.OBSIDIAN_CHEST_BOAT, context -> new ObsidianBoatRenderer(context, true));
         });
         registrars.blockEntityRenderers(registrar -> {
-            registrar.register("reinforced_shulker_box", VPUBlockEntities.REINFORCED_SHULKER_BOX_BE, ReinforcedShulkerBoxRenderer::new);
+            registrar.register("reinforced_shulker_box_be", VPUBlockEntities.REINFORCED_SHULKER_BOX_BE, ReinforcedShulkerBoxRenderer::new);
         });
     }
 

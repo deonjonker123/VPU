@@ -45,7 +45,7 @@ public abstract class EnchantmentScreenMixin extends AbstractContainerScreen<Enc
         vpu$rerollButton = new IconButton(leftPos + 41, topPos + 26, IconButton.REROLL_U, label,
                 button -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, TableReroll.BUTTON_ID));
         vpu$rerollButton.setTooltip(Tooltip.create(Component.empty().append(label).append("\n").append(cost)));
-        vpu$rerollButton.visible = vpu$isEnabled();
+        vpu$rerollButton.setVisible(vpu$isEnabled());
         vpu$rerollButton.active = TableReroll.canReroll(menu, minecraft.player);
         addRenderableWidget(vpu$rerollButton);
     }

@@ -5,13 +5,17 @@ import com.misterd.vpu.client.VPUKeyMappings;
 import com.misterd.vpu.gui.custom.IconButton;
 import com.misterd.vpu.villager.TradeReroll;
 import com.misterd.vpu.villager.TradeRerollMenu;
+import net.minecraft.client.gui.components.ScrollableLayout;
 import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.MerchantScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.MerchantMenu;
+import org.jspecify.annotations.Nullable;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -25,8 +29,15 @@ import java.util.List;
 @Mixin(MerchantScreen.class)
 public abstract class MerchantScreenMixin extends AbstractContainerScreen<MerchantMenu> {
 
+    @Unique
+    private static final int VPU$ROW_HEIGHT = 20;
+
+    @Unique
+    private static final int VPU$TRADES_HEIGHT = 139;
+
     @Shadow
-    private int scrollOff;
+    @Nullable
+    private ScrollableLayout tradeArea;
 
     @Unique
     private final List<IconButton> vpu$lockButtons = new ArrayList<>();
@@ -41,34 +52,34 @@ public abstract class MerchantScreenMixin extends AbstractContainerScreen<Mercha
         super(menu, playerInventory, title);
     }
 
-    @Inject(method = "init", at = @At("TAIL"))
-    private void vpu$addButtons(CallbackInfo ci) {
-        vpu$rerollButton = new IconButton(leftPos + 104, topPos + 19, IconButton.REROLL_U, Component.translatable("screen.vpu.merchant.reroll"),
+    @Override
+    protected void init() {
+        super.init();
+        vpu$rerollButton = new IconButton(0, 0, IconButton.REROLL_U, Component.translatable("screen.vpu.merchant.reroll"),
                 button -> vpu$clickMenuButton(TradeReroll.REROLL_BUTTON_ID));
         vpu$rerollButton.setTooltip(Tooltip.create(Component.translatable("screen.vpu.merchant.reroll.tooltip")));
         addRenderableWidget(vpu$rerollButton);
 
         vpu$lockButtons.clear();
-        for (int i = 0; i < TradeReroll.VISIBLE_OFFERS; i++) {
-            int row = i;
+        for (int i = 0; i < TradeReroll.MAX_LOCKS; i++) {
+            int offer = i;
             Component label = Component.translatable("screen.vpu.merchant.lock");
-            IconButton button = new IconButton(leftPos - 19, topPos + 19 + row * 20, IconButton.UNLOCKED_U, label,
-                    pressed -> vpu$clickMenuButton(TradeReroll.FIRST_LOCK_BUTTON_ID + row + scrollOff));
+            IconButton button = new IconButton(0, 0, IconButton.UNLOCKED_U, label,
+                    pressed -> vpu$clickMenuButton(TradeReroll.FIRST_LOCK_BUTTON_ID + offer));
             button.setTooltip(Tooltip.create(label));
             vpu$lockButtons.add(addRenderableWidget(button));
         }
         vpu$updateButtons();
     }
 
-    @Override
-    protected void containerTick() {
-        super.containerTick();
+    @Inject(method = "extractContents", at = @At("HEAD"))
+    private void vpu$followScrolling(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         vpu$updateButtons();
     }
 
-    @Override
-    public boolean keyPressed(KeyEvent event) {
-        return vpu$rerollKey.press(vpu$rerollButton, event) || super.keyPressed(event);
+    @Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true)
+    private void vpu$pressRerollKey(KeyEvent event, CallbackInfoReturnable<Boolean> cir) {
+        if (vpu$rerollKey.press(vpu$rerollButton, event)) cir.setReturnValue(true);
     }
 
     @Override
@@ -88,10 +99,14 @@ public abstract class MerchantScreenMixin extends AbstractContainerScreen<Mercha
         boolean canReroll = rerollMenu.vpu$canReroll();
         int offers = menu.getOffers().size();
 
-        for (int row = 0; row < vpu$lockButtons.size(); row++) {
-            IconButton button = vpu$lockButtons.get(row);
-            int offer = row + scrollOff;
-            button.visible = canReroll && offer < Math.min(offers, TradeReroll.MAX_LOCKS);
+        int top = topPos + 18;
+        int scroll = tradeArea == null ? 0 : (int) tradeArea.getScrollAmount();
+
+        for (int offer = 0; offer < vpu$lockButtons.size(); offer++) {
+            IconButton button = vpu$lockButtons.get(offer);
+            int y = top + 1 + offer * VPU$ROW_HEIGHT - scroll;
+            button.setPosition(leftPos - 19, y);
+            button.setVisible(canReroll && offer < offers && y >= top && y + IconButton.SIZE <= top + VPU$TRADES_HEIGHT);
             button.setIcon(rerollMenu.vpu$isLocked(offer) ? IconButton.LOCKED_U : IconButton.UNLOCKED_U);
         }
 
@@ -99,13 +114,14 @@ public abstract class MerchantScreenMixin extends AbstractContainerScreen<Mercha
         for (int offer = 0; offer < offers; offer++) {
             if (!rerollMenu.vpu$isLocked(offer)) hasUnlockedOffer = true;
         }
-        vpu$rerollButton.visible = canReroll;
+        vpu$rerollButton.setPosition(leftPos + 104, topPos + 19);
+        vpu$rerollButton.setVisible(canReroll);
         vpu$rerollButton.active = hasUnlockedOffer;
     }
 
     @Override
-    protected boolean hasClickedOutside(double mouseX, double mouseY, int guiLeft, int guiTop) {
-        return super.hasClickedOutside(mouseX, mouseY, guiLeft, guiTop)
+    protected boolean hasClickedOutside(double mouseX, double mouseY) {
+        return super.hasClickedOutside(mouseX, mouseY)
                 && vpu$lockButtons.stream().noneMatch(button -> button.isMouseOver(mouseX, mouseY));
     }
 }

@@ -7,6 +7,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -66,7 +67,7 @@ public abstract class SpawnerBlockMixin extends BaseEntityBlock {
     }
 
     @Inject(method = "spawnAfterBreak", at = @At("HEAD"), cancellable = true)
-    private void vpu$noExperienceWhenPickedUp(BlockState state, ServerLevel level, BlockPos pos, ItemStack stack, boolean dropExperience, CallbackInfo ci) {
+    private void vpu$noExperienceWhenPickedUp(BlockState state, ServerLevel level, BlockPos pos, ItemStack stack, boolean dropExperience, @Nullable Entity breaker, CallbackInfo ci) {
         if (vpu$canPickUpSpawner(level, stack)) ci.cancel();
     }
 

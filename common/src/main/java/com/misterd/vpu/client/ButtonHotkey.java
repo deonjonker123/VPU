@@ -15,7 +15,7 @@ public class ButtonHotkey {
 
     public boolean press(Button button, KeyEvent event) {
         if (!keyMapping.isActiveAndMatchesKey(event)) return false;
-        if (!held && button.visible && button.active) button.onPress(event);
+        if (!held && button.isActive()) button.onPress(event);
         held = true;
         return true;
     }

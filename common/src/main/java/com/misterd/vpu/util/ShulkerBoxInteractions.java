@@ -4,14 +4,12 @@ import com.misterd.vpu.block.VPUShulkerBlocks;
 import com.misterd.vpu.mixin.CauldronDispatcherAccessor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.cauldron.CauldronInteractions;
-import net.minecraft.core.dispenser.ShulkerBoxDispenseBehavior;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUtils;
-import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.Level;
@@ -20,7 +18,6 @@ public class ShulkerBoxInteractions {
 
     public static void register() {
         VPUShulkerBlocks.REINFORCED_SHULKER_BOXES.keySet().forEach(box -> {
-            DispenserBlock.registerBehavior(box, new ShulkerBoxDispenseBehavior());
             if (box != VPUShulkerBlocks.REINFORCED_SHULKER_BOX) {
                 ((CauldronDispatcherAccessor) CauldronInteractions.WATER).vpu$put(box.asItem(), ShulkerBoxInteractions::wash);
             }

@@ -4,6 +4,7 @@ import com.misterd.vpu.block.custom.ReinforcedShulkerBoxBlock;
 import com.misterd.vpu.Vanillaplusutils;
 import net.blay09.mods.balm.world.level.block.DeferredBlock;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.component.ItemContainerContents;
@@ -40,7 +41,7 @@ public class VPUShulkerBlocks {
         Block vanillaBox = getVanillaBox(color);
         DeferredBlock box = Vanillaplusutils.blocks.register(prefix + "reinforced_shulker_box",
                         p -> new ReinforcedShulkerBoxBlock(color, p), p -> BlockBehaviour.Properties.ofFullCopy(vanillaBox))
-                .withDefaultItem(p -> p.stacksTo(1).component(DataComponents.CONTAINER, ItemContainerContents.EMPTY))
+                .withDefaultItem(p -> p.stacksTo(1).component(DataComponents.CONTAINER, ItemContainerContents.EMPTY).dispensed(DispenseBehaviorIds.SHULKER_BOX))
                 .asDeferredBlock();
         REINFORCED_SHULKER_BOXES.put(box, vanillaBox);
         return box;

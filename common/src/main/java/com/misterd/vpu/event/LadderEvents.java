@@ -1,16 +1,15 @@
 package com.misterd.vpu.event;
 
+import com.misterd.vpu.util.BlockSounds;
 import net.blay09.mods.balm.platform.event.callback.BlockCallback;
 import net.blay09.mods.balm.platform.event.callback.InteractionEventResult;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.LadderBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.Level;
@@ -44,8 +43,7 @@ public class LadderEvents {
         if (!level.isClientSide()) {
             level.setBlockAndUpdate(target, ladder);
             level.gameEvent(GameEvent.BLOCK_PLACE, target, GameEvent.Context.of(player, ladder));
-            SoundType sound = ladder.getSoundType();
-            level.playSound(null, target, sound.getPlaceSound(), SoundSource.BLOCKS, (sound.getVolume() + 1.0F) / 2.0F, sound.getPitch() * 0.8F);
+            BlockSounds.playPlace(level, target, ladder);
             stack.consume(1, player);
         }
 

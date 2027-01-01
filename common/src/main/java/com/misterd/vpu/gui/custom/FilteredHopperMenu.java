@@ -32,7 +32,7 @@ public class FilteredHopperMenu extends AbstractContainerMenu {
         this.hopper = hopper;
         this.filter = filter;
 
-        addSlot(new Slot(filter, 0, 26, 20) {
+        addSlot(new Slot(filter, 0, 26, 20, Slot.Section.INPUT) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return false;
@@ -45,7 +45,7 @@ public class FilteredHopperMenu extends AbstractContainerMenu {
         });
 
         for (int i = 0; i < HOPPER_SIZE; i++) {
-            addSlot(new Slot(hopper, i, 62 + i * 18, 20) {
+            addSlot(new Slot(hopper, i, 62 + i * 18, 20, Slot.Section.CONTAINER) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
                     return matchesFilter(stack);
@@ -102,14 +102,14 @@ public class FilteredHopperMenu extends AbstractContainerMenu {
     private void addPlayerInventory(Inventory inventory) {
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 51 + row * 18));
+                addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 51 + row * 18, Slot.Section.INVENTORY));
             }
         }
     }
 
     private void addPlayerHotbar(Inventory inventory) {
         for (int col = 0; col < 9; col++) {
-            addSlot(new Slot(inventory, col, 8 + col * 18, 109));
+            addSlot(new Slot(inventory, col, 8 + col * 18, 109, Slot.Section.HOTBAR));
         }
     }
 }

@@ -198,7 +198,7 @@ public class TreeFelling {
             if (done < logs.size() && !player.getMainHandItem().is(ItemTags.AXES) && waited++ < MAX_WAIT_TICKS) return false;
             if (++ticks <= 0) return false;
 
-            int target = getTarget(logs.size(), Mth.clamp(logs.size() * 2, 1, MAX_LOG_TICKS));
+            int target = getTarget(logs.size(), Math.clamp(logs.size() * 2, 1, MAX_LOG_TICKS));
             while (done < target) {
                 if (getUsesLeft(player.getMainHandItem()) == 0) {
                     done = logs.size();
@@ -219,8 +219,8 @@ public class TreeFelling {
 
         private boolean tickLeaves() {
             ticks++;
-            int target = getTarget(leaves.size(), Mth.clamp(leaves.size() / 4, 1, MAX_LEAF_TICKS));
-            if (done < target) level.playSound(null, leaves.get(done), SoundEvents.GRASS_BREAK, SoundSource.BLOCKS, 0.5F, 0.8F);
+            int target = getTarget(leaves.size(), Math.clamp(leaves.size() / 4, 1, MAX_LEAF_TICKS));
+            if (done < target) SoundEvents.GRASS.breakSound().ifPresent(sound -> level.playSound(null, leaves.get(done), sound, SoundSource.BLOCKS, 0.5F, 0.8F));
             while (done < target) breakLeaf(leaves.get(done++));
             return done >= leaves.size();
         }
@@ -252,7 +252,7 @@ public class TreeFelling {
             BlockState state = level.getBlockState(leaf);
             if (!isLeaf(state, tree.fungus())) return;
 
-            List<ItemStack> drops = Block.getDrops(state, level, leaf, null);
+            List<ItemStack> drops = Block.getDrops(state, level, leaf, null, null, ItemStack.EMPTY);
             if (!level.removeBlock(leaf, false)) return;
 
             level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, state), leaf.getX() + 0.5, leaf.getY() + 0.5, leaf.getZ() + 0.5, 4, 0.25, 0.25, 0.25, 0.05);

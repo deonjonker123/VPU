@@ -15,11 +15,11 @@ public class ObsidianChestBoat extends ChestBoat implements LavaBoat {
     }
 
     @Override
-    protected void checkFallDamage(double y, boolean onGround, BlockState state, BlockPos pos) {
+    protected void checkFallDamage(boolean onGround, BlockState state, BlockPos pos) {
         if (onGround) {
             if (fallDistance > 3.0F) causeFallDamage(fallDistance, 1.0F, damageSources().fall());
             resetFallDistance();
         }
-        super.checkFallDamage(y, onGround, state, pos);
+        super.checkFallDamage(onGround, state, pos);
     }
 }

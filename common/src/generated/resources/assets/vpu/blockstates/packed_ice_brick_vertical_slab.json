@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "type=double": {
+      "model": "minecraft:block/packed_ice_bricks"
+    },
+    "type=east": {
+      "model": "vpu:block/packed_ice_brick_vertical_slab",
+      "y": 90
+    },
+    "type=north": {
+      "model": "vpu:block/packed_ice_brick_vertical_slab"
+    },
+    "type=south": {
+      "model": "vpu:block/packed_ice_brick_vertical_slab",
+      "y": 180
+    },
+    "type=west": {
+      "model": "vpu:block/packed_ice_brick_vertical_slab",
+      "y": 270
+    }
+  }
+}

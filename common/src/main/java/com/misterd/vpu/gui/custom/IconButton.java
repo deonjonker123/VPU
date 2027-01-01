@@ -3,7 +3,7 @@ package com.misterd.vpu.gui.custom;
 import com.misterd.vpu.Vanillaplusutils;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -31,8 +31,8 @@ public class IconButton extends Button {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractContents(GuiGraphicsExtractor graphics) {
         int iconV = active && isHovered() ? HOVERED_ICON_V : ICON_V;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, WIDGETS, getX(), getY(), iconU, iconV, SIZE, SIZE, 256, 256, active ? ENABLED_COLOR : DISABLED_COLOR);
+        graphics.blit(GuiPipeline.TEXTURED, WIDGETS, getX(), getY(), iconU, iconV, SIZE, SIZE, 256, 256, active ? ENABLED_COLOR : DISABLED_COLOR);
     }
 }

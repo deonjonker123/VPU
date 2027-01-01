@@ -1,10 +1,9 @@
 package com.misterd.vpu.block.custom;
 
+import com.misterd.vpu.util.BlockSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Prediction;
 import net.minecraft.util.RandomSource;
@@ -18,7 +17,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
@@ -107,10 +105,6 @@ public class RopeBlock extends Block implements SimpleWaterloggedBlock {
         }
     }
 
-    private static void playSound(Level level, BlockPos pos, SoundType type, SoundEvent sound) {
-        level.playSound(null, pos, sound, SoundSource.BLOCKS, (type.getVolume() + 1.0F) / 2.0F, type.getPitch() * 0.8F);
-    }
-
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING, HOOKED, END, WATERLOGGED);
@@ -157,7 +151,7 @@ public class RopeBlock extends Block implements SimpleWaterloggedBlock {
 
         if (!level.isClientSide() && extend(level, bottom, player, 1) > 0) {
             stack.consume(1, player);
-            playSound(level, target, state.getSoundType(), state.getSoundType().getPlaceSound());
+            BlockSounds.playPlace(level, target, state);
         }
         return InteractionResult.SUCCESS;
     }
@@ -172,7 +166,7 @@ public class RopeBlock extends Block implements SimpleWaterloggedBlock {
 
             if (!player.hasInfiniteMaterials()) giveRope(player, removed);
             level.gameEvent(GameEvent.BLOCK_DESTROY, pos, GameEvent.Context.of(player, state));
-            playSound(level, pos, state.getSoundType(), state.getSoundType().getBreakSound());
+            BlockSounds.playBreak(level, pos, state);
         }
         return InteractionResult.SUCCESS;
     }
@@ -215,7 +209,7 @@ public class RopeBlock extends Block implements SimpleWaterloggedBlock {
 
     @Override
     protected FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     @Override

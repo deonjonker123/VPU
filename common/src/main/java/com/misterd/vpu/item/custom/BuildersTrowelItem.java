@@ -2,16 +2,15 @@ package com.misterd.vpu.item.custom;
 
 import com.misterd.vpu.advancement.VPUAdvancements;
 import com.misterd.vpu.item.VPUDataComponents;
+import com.misterd.vpu.util.BlockSounds;
 import com.misterd.vpu.util.TrowelRow;
 import com.misterd.vpu.util.TrowelUndo;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -24,7 +23,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.Level;
@@ -55,7 +54,7 @@ public class BuildersTrowelItem extends Item {
 
     public static void changeLength(ItemStack stack, boolean longer) {
         int length = getLength(stack) + (longer ? 1 : -1);
-        stack.set(VPUDataComponents.TROWEL_LENGTH.value(), Mth.clamp(length, 1, MAX_LENGTH));
+        stack.set(VPUDataComponents.TROWEL_LENGTH.value(), Math.clamp(length, 1, MAX_LENGTH));
     }
 
     public static boolean isSlotLocked(ItemStack trowel, int slot) {
@@ -116,15 +115,14 @@ public class BuildersTrowelItem extends Item {
 
         TrowelUndo.remember(player, placed);
         if (placed.size() > 1) VPUAdvancements.award(player, VPUAdvancements.TROWEL_ROW);
-        SoundType sound = placed.getFirst().state().getSoundType();
-        playSoundTo(player, sound);
+        playSoundTo(player, placed.getFirst().state().getSounds(level));
         return InteractionResult.CONSUME;
     }
 
-    private static void playSoundTo(Player player, SoundType sound) {
+    private static void playSoundTo(Player player, BlockSoundSet sounds) {
         if (!(player instanceof ServerPlayer serverPlayer)) return;
-        serverPlayer.connection.send(new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(sound.getPlaceSound()), SoundSource.BLOCKS,
-                player.getX(), player.getY(), player.getZ(), (sound.getVolume() + 1.0F) / 2.0F, sound.getPitch() * 0.8F, player.getRandom().nextLong()));
+        sounds.placeSound().ifPresent(sound -> serverPlayer.connection.send(new ClientboundSoundPacket(sound, SoundSource.BLOCKS,
+                player.getX(), player.getY(), player.getZ(), BlockSounds.getVolume(sounds), BlockSounds.getPitch(sounds), player.getRandom().nextLong())));
     }
 
     private static boolean placeRandomBlock(Level level, Player player, InteractionHand hand, ItemStack trowel, BlockHitResult hit, boolean row, List<TrowelUndo.Placement> placed) {

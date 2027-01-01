@@ -16,7 +16,7 @@ public class ExtractionResultSlot extends Slot {
     private final ExtractionMenu menu;
 
     public ExtractionResultSlot(Slot original, Container inputs, ContainerLevelAccess access, ExtractionMenu menu) {
-        super(original.container, original.getContainerSlot(), original.x, original.y);
+        super(original.container, original.getContainerSlot(), original.x, original.y, original.getSection());
         this.original = original;
         this.inputs = inputs;
         this.access = access;

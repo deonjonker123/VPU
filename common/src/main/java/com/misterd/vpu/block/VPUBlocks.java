@@ -7,7 +7,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
@@ -37,22 +37,22 @@ public class VPUBlocks {
     );
 
     public static final DeferredBlock CHARCOAL_BLOCK = Vanillaplusutils.blocks.register("charcoal_block", Block::new,
-                    p -> p.strength(3F, 6F).sound(SoundType.STONE).requiresCorrectToolForDrops())
+                    p -> p.strength(3F, 6F).sound(BlockSoundSets.STONE).requiresCorrectToolForDrops())
             .withDefaultItem(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_COAL_BLOCK))
             .asDeferredBlock();
 
     public static final DeferredBlock SCONCE = registerBlock("sconce",
-            p -> new SconceBlock(p.strength(2F, 6F).sound(SoundType.METAL).noOcclusion().pushReaction(PushReaction.POPPED)));
+            p -> new SconceBlock(p.strength(2F, 6F).sound(BlockSoundSets.METAL).noOcclusion().pushReaction(PushReaction.POPPED)));
 
     public static final Map<WeatherState, DeferredBlock> COPPER_SCONCES = registerCopperSconces("", WeatheringSconceBlock::new);
     public static final Map<WeatherState, DeferredBlock> WAXED_COPPER_SCONCES = registerCopperSconces("waxed_", (state, p) -> new SconceBlock(p));
 
     public static final DeferredBlock KILN = registerBlock("kiln",
-            p -> new KilnBlock(p.strength(3F, 6F).sound(SoundType.STONE).requiresCorrectToolForDrops()
+            p -> new KilnBlock(p.strength(3F, 6F).sound(BlockSoundSets.STONE).requiresCorrectToolForDrops()
                     .lightLevel(state -> state.getValue(KilnBlock.LIT) ? 13 : 0)));
 
     public static final DeferredBlock FILTERED_HOPPER = registerBlock("filtered_hopper",
-            p -> new FilteredHopperBlock(p.strength(3F, 4.8F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion()));
+            p -> new FilteredHopperBlock(p.strength(3F, 4.8F).sound(BlockSoundSets.METAL).requiresCorrectToolForDrops().noOcclusion()));
 
     public static final DeferredBlock ACACIA_VERTICAL_SLAB = registerWoodSlab("acacia_vertical_slab", Blocks.ACACIA_PLANKS);
     public static final DeferredBlock BAMBOO_VERTICAL_SLAB = registerWoodSlab("bamboo_vertical_slab", Blocks.BAMBOO_PLANKS);
@@ -114,6 +114,11 @@ public class VPUBlocks {
     public static final DeferredBlock CINNABAR_VERTICAL_SLAB = registerVerticalSlab("cinnabar_vertical_slab", Blocks.CINNABAR, STONE_VERTICAL_SLABS);
     public static final DeferredBlock POLISHED_CINNABAR_VERTICAL_SLAB = registerVerticalSlab("polished_cinnabar_vertical_slab", Blocks.POLISHED_CINNABAR, STONE_VERTICAL_SLABS);
     public static final DeferredBlock CINNABAR_BRICK_VERTICAL_SLAB = registerVerticalSlab("cinnabar_brick_vertical_slab", Blocks.CINNABAR_BRICKS, STONE_VERTICAL_SLABS);
+    public static final DeferredBlock CALCITE_VERTICAL_SLAB = registerVerticalSlab("calcite_vertical_slab", Blocks.CALCITE, STONE_VERTICAL_SLABS);
+    public static final DeferredBlock POLISHED_CALCITE_VERTICAL_SLAB = registerVerticalSlab("polished_calcite_vertical_slab", Blocks.POLISHED_CALCITE, STONE_VERTICAL_SLABS);
+    public static final DeferredBlock POLISHED_CALCITE_BRICK_VERTICAL_SLAB = registerVerticalSlab("polished_calcite_brick_vertical_slab", Blocks.POLISHED_CALCITE_BRICKS, STONE_VERTICAL_SLABS);
+    public static final DeferredBlock PACKED_ICE_BRICK_VERTICAL_SLAB = registerVerticalSlab("packed_ice_brick_vertical_slab", Blocks.PACKED_ICE_BRICKS, STONE_VERTICAL_SLABS);
+    public static final DeferredBlock SNOW_BRICK_VERTICAL_SLAB = registerVerticalSlab("snow_brick_vertical_slab", Blocks.SNOW_BRICKS, STONE_VERTICAL_SLABS);
 
     public static final DeferredBlock ACACIA_WALL = registerWoodWall("acacia_wall", Blocks.ACACIA_PLANKS);
     public static final DeferredBlock BAMBOO_WALL = registerWoodWall("bamboo_wall", Blocks.BAMBOO_PLANKS);
@@ -152,7 +157,7 @@ public class VPUBlocks {
         for (WeatherState state : WeatherState.values()) {
             String age = state == WeatherState.UNAFFECTED ? "" : state.getSerializedName() + "_";
             sconces.put(state, registerBlock(prefix + age + "copper_sconce",
-                    p -> factory.apply(state, p.strength(2F, 6F).sound(SoundType.COPPER).noOcclusion().pushReaction(PushReaction.POPPED))));
+                    p -> factory.apply(state, p.strength(2F, 6F).sound(BlockSoundSets.COPPER).noOcclusion().pushReaction(PushReaction.POPPED))));
         }
         return sconces;
     }

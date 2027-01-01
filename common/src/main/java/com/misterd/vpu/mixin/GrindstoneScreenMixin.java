@@ -43,12 +43,12 @@ public abstract class GrindstoneScreenMixin extends AbstractContainerScreen<Grin
     @Unique
     private void vpu$updateNextButton() {
         Extraction extraction = ((ExtractionMenu) menu).vpu$getExtraction();
-        vpu$nextButton.visible = extraction != null && extraction.choices() > 1;
+        vpu$nextButton.setVisible(extraction != null && extraction.choices() > 1);
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        super.extractLabels(graphics, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
+        super.extractLabels(graphics);
         Extraction extraction = ((ExtractionMenu) menu).vpu$getExtraction();
         if (extraction == null) return;
 

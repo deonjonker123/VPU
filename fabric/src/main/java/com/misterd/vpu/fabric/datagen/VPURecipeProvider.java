@@ -22,6 +22,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
 
@@ -191,7 +192,10 @@ public class VPURecipeProvider extends FabricRecipeProvider {
 
             VPUBlocks.WOOD_VERTICAL_SLABS.forEach((slab, fullBlock) -> verticalSlab(slab, fullBlock));
             VPUBlocks.WOOL_VERTICAL_SLABS.forEach((slab, fullBlock) -> verticalSlab(slab, fullBlock));
-            VPUBlocks.STONE_VERTICAL_SLABS.forEach((slab, fullBlock) -> cuttableVerticalSlab(slab, fullBlock));
+            VPUBlocks.STONE_VERTICAL_SLABS.forEach((slab, fullBlock) -> {
+                if (fullBlock == Blocks.SNOW_BRICKS) verticalSlab(slab, fullBlock);
+                else cuttableVerticalSlab(slab, fullBlock);
+            });
             copperVerticalSlabs();
             VPUBlocks.WOOD_WALLS.forEach((wall, planks) -> woodWall(wall, planks));
 

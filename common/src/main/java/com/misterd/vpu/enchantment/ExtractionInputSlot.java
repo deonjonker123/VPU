@@ -10,7 +10,7 @@ public class ExtractionInputSlot extends Slot {
     private final Slot original;
 
     public ExtractionInputSlot(Slot original) {
-        super(original.container, original.getContainerSlot(), original.x, original.y);
+        super(original.container, original.getContainerSlot(), original.x, original.y, original.getSection());
         this.original = original;
     }
 
