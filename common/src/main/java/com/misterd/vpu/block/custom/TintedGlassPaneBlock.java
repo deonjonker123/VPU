@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class TintedGlassPaneBlock extends IronBarsBlock {
 
-    public TintedGlassPaneBlock(BlockBehaviour.Properties properties) {
+    public TintedGlassPaneBlock(Properties properties) {
         super(properties);
     }
 

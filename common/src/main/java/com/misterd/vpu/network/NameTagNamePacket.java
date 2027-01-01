@@ -17,14 +17,14 @@ public record NameTagNamePacket(String name) implements CustomPacketPayload {
 
     public static final int MAX_LENGTH = 50;
 
-    public static final CustomPacketPayload.Type<NameTagNamePacket> TYPE =
-            new CustomPacketPayload.Type<>(Vanillaplusutils.id("name_tag_name"));
+    public static final Type<NameTagNamePacket> TYPE =
+            new Type<>(Vanillaplusutils.id("name_tag_name"));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, NameTagNamePacket> STREAM_CODEC =
             StreamCodec.composite(ByteBufCodecs.stringUtf8(MAX_LENGTH), NameTagNamePacket::name, NameTagNamePacket::new);
 
     @Override
-    public CustomPacketPayload.Type<NameTagNamePacket> type() {
+    public Type<NameTagNamePacket> type() {
         return TYPE;
     }
 

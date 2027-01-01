@@ -43,7 +43,7 @@ public class SconceBlock extends Block implements SimpleWaterloggedBlock {
     private static final Map<Direction, VoxelShape> WALL_SHAPES = createShapes(19, 5, 2, 21);
     private static final Map<Direction, VoxelShape> FENCE_SHAPES = createShapes(21, 5, 4, 27);
 
-    public SconceBlock(BlockBehaviour.Properties properties) {
+    public SconceBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(this.defaultBlockState()
                 .setValue(FACING, Direction.NORTH)

@@ -1,10 +1,10 @@
 dependencies {
-    modImplementation(libs.balmFabric) {
+    implementation(libs.balmFabric) {
         changing = libs.versions.balm.get().contains("SNAPSHOT")
     }
-    modImplementation(libs.kumaFabric)
+    implementation(libs.kumaFabric)
 
-    modCompileOnly("maven.modrinth:jade:${libs.versions.jade.get()}+fabric")
-    modLocalRuntime("maven.modrinth:jade:${libs.versions.jade.get()}+fabric")
-    modCompileOnly(libs.jeiCommonApiIntermediary)
+    compileOnly("maven.modrinth:jade:${libs.versions.jadeFabric.get()}+fabric")
+    localRuntime("maven.modrinth:jade:${libs.versions.jadeFabric.get()}+fabric")
+    compileOnly(libs.jeiCommonApi)
 }

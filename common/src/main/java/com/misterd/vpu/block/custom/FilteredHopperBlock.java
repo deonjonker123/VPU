@@ -22,7 +22,7 @@ public class FilteredHopperBlock extends HopperBlock {
 
     public static final MapCodec<HopperBlock> CODEC = simpleCodec(FilteredHopperBlock::new);
 
-    public FilteredHopperBlock(BlockBehaviour.Properties properties) {
+    public FilteredHopperBlock(Properties properties) {
         super(properties);
     }
 

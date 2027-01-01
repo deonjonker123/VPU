@@ -36,7 +36,7 @@ import java.util.List;
 @Mixin(SpawnerBlock.class)
 public abstract class SpawnerBlockMixin extends BaseEntityBlock {
 
-    protected SpawnerBlockMixin(BlockBehaviour.Properties properties) {
+    protected SpawnerBlockMixin(Properties properties) {
         super(properties);
     }
 

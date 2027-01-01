@@ -43,7 +43,7 @@ public class PostBlock extends Block implements SimpleWaterloggedBlock {
     );
     private static final VoxelShape[] SHAPES = createShapes();
 
-    public PostBlock(BlockBehaviour.Properties properties) {
+    public PostBlock(Properties properties) {
         super(properties);
         registerDefaultState(defaultBlockState()
                 .setValue(NORTH_WEST, true)

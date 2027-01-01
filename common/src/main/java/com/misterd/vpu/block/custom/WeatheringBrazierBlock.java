@@ -11,7 +11,7 @@ public class WeatheringBrazierBlock extends BrazierBlock implements WeatheringCo
 
     private final WeatherState weatherState;
 
-    public WeatheringBrazierBlock(WeatherState weatherState, BlockBehaviour.Properties properties) {
+    public WeatheringBrazierBlock(WeatherState weatherState, Properties properties) {
         super(properties);
         this.weatherState = weatherState;
     }

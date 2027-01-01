@@ -12,14 +12,14 @@ import net.minecraft.world.item.ItemStack;
 
 public record TrowelLengthPacket(boolean longer) implements CustomPacketPayload {
 
-    public static final CustomPacketPayload.Type<TrowelLengthPacket> TYPE =
-            new CustomPacketPayload.Type<>(Vanillaplusutils.id("trowel_length"));
+    public static final Type<TrowelLengthPacket> TYPE =
+            new Type<>(Vanillaplusutils.id("trowel_length"));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, TrowelLengthPacket> STREAM_CODEC =
             StreamCodec.composite(ByteBufCodecs.BOOL, TrowelLengthPacket::longer, TrowelLengthPacket::new);
 
     @Override
-    public CustomPacketPayload.Type<TrowelLengthPacket> type() {
+    public Type<TrowelLengthPacket> type() {
         return TYPE;
     }
 

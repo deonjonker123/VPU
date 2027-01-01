@@ -11,7 +11,7 @@ public class WeatheringSconceBlock extends SconceBlock implements WeatheringCopp
 
     private final WeatherState weatherState;
 
-    public WeatheringSconceBlock(WeatherState weatherState, BlockBehaviour.Properties properties) {
+    public WeatheringSconceBlock(WeatherState weatherState, Properties properties) {
         super(properties);
         this.weatherState = weatherState;
     }

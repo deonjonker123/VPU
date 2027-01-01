@@ -43,7 +43,7 @@ public class WallCarpetBlock extends Block {
     private final Block carpet;
     private final ImmutableMap<BlockState, VoxelShape> shapes;
 
-    public WallCarpetBlock(Block carpet, BlockBehaviour.Properties properties) {
+    public WallCarpetBlock(Block carpet, Properties properties) {
         super(properties);
         this.carpet = carpet;
         BlockState state = this.defaultBlockState();

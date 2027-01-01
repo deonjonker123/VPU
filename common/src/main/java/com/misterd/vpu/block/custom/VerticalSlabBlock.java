@@ -36,7 +36,7 @@ public class VerticalSlabBlock extends Block implements SimpleWaterloggedBlock {
     private static final VoxelShape SHAPE_EAST = Block.box(8, 0, 0, 16, 16, 16);
     private static final VoxelShape SHAPE_WEST = Block.box(0, 0, 0, 8, 16, 16);
 
-    public VerticalSlabBlock(BlockBehaviour.Properties properties) {
+    public VerticalSlabBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(this.defaultBlockState()
                 .setValue(TYPE, VerticalSlabType.NORTH)

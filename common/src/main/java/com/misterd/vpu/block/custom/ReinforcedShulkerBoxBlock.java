@@ -36,7 +36,7 @@ public class ReinforcedShulkerBoxBlock extends ShulkerBoxBlock {
             propertiesCodec()
     ).apply(instance, (color, properties) -> new ReinforcedShulkerBoxBlock(color.orElse(null), properties)));
 
-    public ReinforcedShulkerBoxBlock(@Nullable DyeColor color, BlockBehaviour.Properties properties) {
+    public ReinforcedShulkerBoxBlock(@Nullable DyeColor color, Properties properties) {
         super(color, properties);
     }
 

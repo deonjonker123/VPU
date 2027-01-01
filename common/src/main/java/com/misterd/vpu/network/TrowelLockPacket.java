@@ -14,14 +14,14 @@ import net.minecraft.world.item.ItemStack;
 
 public record TrowelLockPacket(int slot) implements CustomPacketPayload {
 
-    public static final CustomPacketPayload.Type<TrowelLockPacket> TYPE =
-            new CustomPacketPayload.Type<>(Vanillaplusutils.id("trowel_lock"));
+    public static final Type<TrowelLockPacket> TYPE =
+            new Type<>(Vanillaplusutils.id("trowel_lock"));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, TrowelLockPacket> STREAM_CODEC =
             StreamCodec.composite(ByteBufCodecs.VAR_INT, TrowelLockPacket::slot, TrowelLockPacket::new);
 
     @Override
-    public CustomPacketPayload.Type<TrowelLockPacket> type() {
+    public Type<TrowelLockPacket> type() {
         return TYPE;
     }
 

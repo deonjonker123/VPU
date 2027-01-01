@@ -23,7 +23,7 @@ public class KilnBlock extends AbstractFurnaceBlock {
 
     public static final MapCodec<KilnBlock> CODEC = simpleCodec(KilnBlock::new);
 
-    public KilnBlock(BlockBehaviour.Properties properties) {
+    public KilnBlock(Properties properties) {
         super(properties);
     }
 

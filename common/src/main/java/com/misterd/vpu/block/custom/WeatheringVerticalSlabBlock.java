@@ -11,7 +11,7 @@ public class WeatheringVerticalSlabBlock extends VerticalSlabBlock implements We
 
     private final WeatherState weatherState;
 
-    public WeatheringVerticalSlabBlock(WeatherState weatherState, BlockBehaviour.Properties properties) {
+    public WeatheringVerticalSlabBlock(WeatherState weatherState, Properties properties) {
         super(properties);
         this.weatherState = weatherState;
     }

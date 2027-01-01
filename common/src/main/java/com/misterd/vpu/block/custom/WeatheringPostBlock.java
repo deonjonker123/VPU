@@ -11,7 +11,7 @@ public class WeatheringPostBlock extends PostBlock implements WeatheringCopper {
 
     private final WeatherState weatherState;
 
-    public WeatheringPostBlock(WeatherState weatherState, BlockBehaviour.Properties properties) {
+    public WeatheringPostBlock(WeatherState weatherState, Properties properties) {
         super(properties);
         this.weatherState = weatherState;
     }

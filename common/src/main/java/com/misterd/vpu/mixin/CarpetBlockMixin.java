@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.Mixin;
 @Mixin(CarpetBlock.class)
 public abstract class CarpetBlockMixin extends Block {
 
-    protected CarpetBlockMixin(BlockBehaviour.Properties properties) {
+    protected CarpetBlockMixin(Properties properties) {
         super(properties);
     }
 

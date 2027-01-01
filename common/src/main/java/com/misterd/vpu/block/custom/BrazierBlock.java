@@ -45,7 +45,7 @@ public class BrazierBlock extends Block implements SimpleWaterloggedBlock {
             Block.box(5, 6, 5, 11, 7, 11),
             Block.box(2, 7, 2, 14, 11, 14));
 
-    public BrazierBlock(BlockBehaviour.Properties properties) {
+    public BrazierBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(this.defaultBlockState()
                 .setValue(LIT, false)

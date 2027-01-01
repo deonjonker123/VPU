@@ -31,7 +31,7 @@ public class RedstoneCogBlock extends Block {
     private static final int DELAY = 1;
     private static final int UNLOADED_RETRY_DELAY = 20;
 
-    public RedstoneCogBlock(BlockBehaviour.Properties properties) {
+    public RedstoneCogBlock(Properties properties) {
         super(properties);
         BlockState state = this.defaultBlockState().setValue(POWERED, false);
         for (BooleanProperty input : INPUTS.values()) {

@@ -1,17 +1,17 @@
 [versions]
-balm = "21.0.68+1.21.1"
-minecraft = "1.21.1"
-neoForm = "1.21.1-20240808.144430"
-neoForge = "21.1.268"
-fabricApi = "0.116.19+1.21.1"
+balm = "26.1.2.16"
+minecraft = "26.1.2"
+neoForm = "26.1.2-2"
+neoForge = "26.1.2.131"
+fabricApi = "0.155.5+26.1.2"
 fabricLoader = "0.20.1"
-kuma = "21.0.8+1.21"
-jade = "15.10.5"
-jei = "19.21.0.247"
+kuma = "26.1.2.4"
+jadeFabric = "26.1.11"
+jadeNeoForge = "26.1.12"
+jei = "29.54.0.123"
 
 [libraries]
 minecraft = { module = "com.mojang:minecraft", version.ref = "minecraft" }
-parchment = { module = "org.parchmentmc.data:parchment-1.21.1", version = "2024.11.17" }
 
 balmCommon = { module = "net.blay09.mods:balm-common", version.ref = "balm" }
 balmNeoForge = { module = "net.blay09.mods:balm-neoforge", version.ref = "balm" }
@@ -21,9 +21,8 @@ kumaCommon = { module = "net.blay09.mods:kuma-api-common", version.ref = "kuma" 
 kumaNeoForge = { module = "net.blay09.mods:kuma-api-neoforge", version.ref = "kuma" }
 kumaFabric = { module = "net.blay09.mods:kuma-api-fabric", version.ref = "kuma" }
 
-jeiCommonApi = { module = "mezz.jei:jei-1.21.1-common-api", version.ref = "jei" }
-jeiCommonApiIntermediary = { module = "mezz.jei:jei-1.21.1-common-api-intermediary", version.ref = "jei" }
-jeiNeoForge = { module = "mezz.jei:jei-1.21.1-neoforge", version.ref = "jei" }
+jeiCommonApi = { module = "mezz.jei:jei-26.1.2-common-api", version.ref = "jei" }
+jeiNeoForge = { module = "mezz.jei:jei-26.1.2-neoforge", version.ref = "jei" }
 
 neoForm = { module = "net.neoforged:neoform", version.ref = "neoForm" }
 neoForge = { module = "net.neoforged:neoforge", version.ref = "neoForge" }
@@ -33,7 +32,7 @@ fabricLoader = { module = "net.fabricmc:fabric-loader", version.ref = "fabricLoa
 mixin = { module = "org.spongepowered:mixin", version = "0.8.7" }
 
 [plugins]
-fabricLoom = { id = "fabric-loom", version = "1.14.10" }
-modDevGradle = { id = "net.neoforged.moddev", version = "2.0.107" }
-curseForgeGradle = { id = "net.darkhax.curseforgegradle", version = "1.1.26" }
+fabricLoom = { id = "net.fabricmc.fabric-loom", version = "1.20.2" }
+modDevGradle = { id = "net.neoforged.moddev", version = "2.0.152" }
+curseForgeGradle = { id = "net.darkhax.curseforgegradle", version = "1.3.37" }
 modrinthMinotaur = { id = "com.modrinth.minotaur", version = "2.+" }

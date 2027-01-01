@@ -51,7 +51,7 @@ public class RopeBlock extends Block implements SimpleWaterloggedBlock {
     private static final VoxelShape EAST_SHAPE = Shapes.or(ROPE_SHAPE, Block.box(0, 11, 6, 6, 16, 10));
     private static final VoxelShape WEST_SHAPE = Shapes.or(ROPE_SHAPE, Block.box(10, 11, 6, 16, 16, 10));
 
-    public RopeBlock(BlockBehaviour.Properties properties) {
+    public RopeBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(this.defaultBlockState()
                 .setValue(FACING, Direction.NORTH)

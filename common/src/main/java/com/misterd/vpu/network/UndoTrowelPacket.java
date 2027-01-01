@@ -12,13 +12,13 @@ public record UndoTrowelPacket() implements CustomPacketPayload {
 
     public static final UndoTrowelPacket INSTANCE = new UndoTrowelPacket();
 
-    public static final CustomPacketPayload.Type<UndoTrowelPacket> TYPE =
-            new CustomPacketPayload.Type<>(Vanillaplusutils.id("undo_trowel"));
+    public static final Type<UndoTrowelPacket> TYPE =
+            new Type<>(Vanillaplusutils.id("undo_trowel"));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, UndoTrowelPacket> STREAM_CODEC = StreamCodec.unit(INSTANCE);
 
     @Override
-    public CustomPacketPayload.Type<UndoTrowelPacket> type() {
+    public Type<UndoTrowelPacket> type() {
         return TYPE;
     }
 
